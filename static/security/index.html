@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Daily Security News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+  Design plan — SRE morning board, 30-second glance
+  Colours: Board Paper / Sheet / Ink / Signal Red / Ochre / Calm Green
+  Type: Noto Sans JP — 900 for product & title, 500 for action, 400 for detail
+  Layout: one flat sheet, hairline dividers, severity rail is the only loud element
+  Principles: one job per element, no filler copy, detail lives behind a tap
+*/
+:root{
+  --paper:#f4f4ef;
+  --sheet:#ffffff;
+  --ink:#1c2321;
+  --muted:#68736d;
+  --faint:#9aa39d;
+  --line:#deded4;
+  --red:#c1271d;
+  --red-ink:#a91f16;
+  --red-soft:#fdf0ee;
+  --ochre:#8a5f08;
+  --ochre-soft:#fdf6dd;
+  --green:#1e6b4a;
+  --green-soft:#eaf5ee;
+  --focus:#175cd3;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#131614;
+    --sheet:#1b1f1d;
+    --ink:#eef0ee;
+    --muted:#a3ada6;
+    --faint:#7d8780;
+    --line:#2c322e;
+    --red:#f07a6d;
+    --red-ink:#f07a6d;
+    --red-soft:#331714;
+    --ochre:#e8bc55;
+    --ochre-soft:#332a0e;
+    --green:#5cc48d;
+    --green-soft:#122e20;
+    --focus:#8ab4ff;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important; animation:none !important}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 44px}
+@media(min-width:720px){.wrap{padding:32px 24px 56px}}
+
+/* Header — date, title, then straight into the meter and the news */
+.date{font-size:13px;font-weight:500;color:var(--muted)}
+h1{font-size:28px;line-height:1.25;font-weight:900;letter-spacing:-.02em;margin:6px 0 0}
+@media(min-width:720px){h1{font-size:34px}}
+
+/* Severity meter — the one visual summary */
+.meter{margin-top:18px}
+.meter-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line)}
+.meter-bar i{display:block;height:100%}
+.meter-bar .m-red{background:var(--red)}
+.meter-bar .m-ochre{background:#d9a62e}
+.meter-bar .m-green{background:var(--green)}
+.meter-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:500}
+.meter-legend b{color:var(--ink);font-weight:700}
+.meter-legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+/* Section label — plain, sentence case, no eyebrow */
+h2{font-size:15px;font-weight:900;margin:26px 0 10px;letter-spacing:0}
+
+/* Top 3 — compact strips */
+.top3{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.top-strip{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;padding:13px 14px;text-decoration:none;color:inherit}
+.top-strip + .top-strip{border-top:1px solid var(--line)}
+.top-strip:hover{background:var(--red-soft)}
+.top-num{font-size:20px;font-weight:900;line-height:1.2;color:var(--red-ink)}
+.top-strip.s3 .top-num{color:var(--ochre)}
+.top-main{min-width:0}
+.top-product{font-size:14.5px;font-weight:900;line-height:1.35}
+.top-headline{font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+.top-action{font-size:13px;font-weight:500;line-height:1.5;margin-top:5px}
+.top-action span{color:var(--muted);font-weight:700;font-size:12px;margin-right:6px}
+.top-overview{font-size:13.5px;font-weight:500;line-height:1.55;margin-top:5px;color:var(--ink)}
+
+/* Severity chip — carries CVSS, nothing else */
+.sev{flex-shrink:0;font-size:11.5px;font-weight:900;line-height:1;padding:6px 8px;border-radius:6px;white-space:nowrap}
+.sev-critical{background:var(--red);color:#fff}
+@media(prefers-color-scheme:dark){.sev-critical{background:#8f1d15;color:#fff}}
+.sev-high{background:var(--ochre-soft);color:var(--ochre);border:1px solid #e3cf8a}
+@media(prefers-color-scheme:dark){.sev-high{border-color:#5a4a1a}}
+.sev-info{background:var(--green-soft);color:var(--green);border:1px solid #bfe3cf}
+@media(prefers-color-scheme:dark){.sev-info{border-color:#1e4d33}}
+
+/* Filters — quiet text tabs */
+.filters{position:sticky;top:0;z-index:10;background:var(--paper);padding:12px 0 10px;display:flex;gap:4px;flex-wrap:wrap}
+.chip{appearance:none;border:0;background:transparent;color:var(--muted);border-radius:8px;padding:8px 12px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:38px;font-family:inherit}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* News list — one sheet, hairline rows, severity rail */
+#list{background:var(--sheet);border:1px solid var(--line);border-radius:10px}
+#list .card:first-child{border-radius:9px 9px 0 0}
+#list .card:last-child{border-radius:0 0 9px 9px}
+.card{padding:15px 16px 14px 18px;position:relative}
+.card + .card{border-top:1px solid var(--line)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--line)}
+.card.sev-c::before{background:var(--red)}
+.card.sev-h::before{background:#d9a62e}
+.card.sev-i::before{background:var(--green)}
+.card-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.card-title{font-size:15.5px;line-height:1.45;margin:0;font-weight:400}
+.card-title .product{font-weight:900}
+.card-title .headline{font-weight:500}
+.action{margin-top:7px;font-size:14px;line-height:1.55;font-weight:500;display:flex;gap:8px}
+.action .a-label{flex-shrink:0;font-size:12px;font-weight:900;color:var(--green);padding-top:2px}
+.card.sev-c .action .a-label{color:var(--red-ink)}
+.card.sev-h .action .a-label{color:var(--ochre)}
+.overview{margin:7px 0 0;font-size:14px;line-height:1.6;font-weight:500;color:var(--ink)}
+.detail-action{display:flex;gap:8px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:14px;line-height:1.6;font-weight:500}
+.detail-action .a-label{flex-shrink:0;font-size:12px;font-weight:900;color:var(--green);padding-top:2px;letter-spacing:.02em}
+.card.sev-c .detail-action .a-label{color:var(--red-ink)}
+.card.sev-h .detail-action .a-label{color:var(--ochre)}
+
+/* Detail — everything else lives here, closed by default */
+details{margin-top:6px}
+details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);list-style:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 0}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:var(--ink)}
+details summary::after{content:"＋";margin-left:6px;font-weight:400}
+details[open ] summary::after{content:"−"}
+.detail{border-top:1px solid var(--line);padding-top:12px;margin-top:2px;display:grid;gap:10px}
+.detail p{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.detail p b{color:var(--ink);font-weight:700}
+.detail .facts{font-size:12.5px;color:var(--muted);display:flex;gap:8px 14px;flex-wrap:wrap}
+.detail .facts b{color:var(--ink)}
+.sublist{display:grid;gap:8px}
+.subitem{border-top:1px solid var(--line);padding-top:8px}
+.subitem:first-child{border-top:0;padding-top:0}
+.subitem b{font-size:13.5px;color:var(--ink)}
+.subitem p{margin-top:2px}
+.source{font-size:13px;min-width:0;max-width:100%}
+.source a{font-weight:700;display:block;overflow-wrap:anywhere;word-break:break-all;max-width:100%;white-space:normal;line-height:1.5}
+.detail{min-width:0}
+.detail p,.facts span{overflow-wrap:anywhere}
+.empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:14px}
+
+/* JSON — collapsed at the very bottom */
+.json-box{margin-top:26px}
+.json-box summary{font-size:13px}
+.json-box pre{margin:10px 0 0;background:#171b19;color:#d8e2da;border-radius:10px;padding:14px;overflow:auto;font-size:11.5px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:300px;white-space:pre-wrap;word-break:break-word}
+/* Day shape — category chart */
+.dayshape{margin-top:16px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px 14px 10px}
+.dayshape .ds-label{font-size:12.5px;font-weight:900;color:var(--muted);margin-bottom:8px}
+.dayshape canvas{width:100%;height:auto;display:block}
+.ds-fallback{display:grid;gap:7px}
+.ds-row{display:grid;grid-template-columns:104px 1fr 26px;gap:8px;align-items:center;font-size:12.5px;font-weight:500}
+.ds-row .ds-name{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-row .ds-track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.ds-row .ds-fill{height:100%;border-radius:99px}
+.ds-row .ds-num{font-weight:900;text-align:right}
+
+/* Category filter — second, quieter row */
+.cat-filters{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:0 0 4px}
+.cat-filters .cf-label{font-size:12px;font-weight:900;color:var(--muted);margin-right:2px}
+.cat-chip{appearance:none;border:1px solid var(--line);background:var(--sheet);color:var(--muted);border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:34px;font-family:inherit}
+.cat-chip:hover{color:var(--ink)}
+.cat-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.cat-chip[aria-pressed="true"]{color:#0d2016}}
+.card{transition:opacity .18s ease}
+.card.dim,.top-strip.dim{opacity:.32}
+.card.dim:hover,.top-strip.dim:hover{opacity:.6}
+
+/* Attack-flow diagram — plain boxes and arrows */
+.flow-wrap{border:1px solid var(--line);border-radius:8px;padding:10px 12px 6px;background:var(--paper)}
+.flow-cap{font-size:12px;font-weight:900;color:var(--muted);margin-bottom:6px}
+.flow-svg{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
+.flow-svg .node{fill:var(--sheet);stroke:var(--line);stroke-width:1.5}
+.flow-svg .node.bad{fill:var(--red-soft);stroke:var(--red)}
+.flow-svg .node.good{fill:var(--green-soft);stroke:var(--green)}
+.flow-svg text{font-family:inherit}
+.flow-svg .t-main{fill:var(--ink);font-weight:700}
+.flow-svg .t-sub{fill:var(--muted)}
+.flow-svg .arrow{stroke:var(--faint);stroke-width:2;fill:none}
+.flow-svg .ahead{fill:var(--faint)}
+
+/* Plain-language term tooltips */
+.term{border-bottom:1px dotted var(--faint);cursor:help;font-weight:700;color:inherit;background:none;border-top:0;border-left:0;border-right:0;padding:0;font:inherit;display:inline}
+.term-wrap{position:relative;display:inline-block}
+.term-pop{position:absolute;left:0;bottom:calc(100% + 7px);z-index:30;width:max-content;max-width:min(250px,72vw);background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:500;line-height:1.55;padding:8px 11px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.22);white-space:normal;text-align:left}
+.term-pop::after{content:"";position:absolute;left:14px;top:100%;border:6px solid transparent;border-top-color:var(--ink)}
+.term-pop[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="date" id="editionDate">2026年12月4日（金）・朝時点</div>
+    <h1>Daily Security News</h1>
+    <div class="meter" id="meter" aria-label="深刻度の内訳"></div>
+    <div class="dayshape" id="dayshape" aria-label="カテゴリ別の件数"></div>
+  </header>
+
+  <section aria-labelledby="top3h">
+    <h2 id="top3h">まず見るべき 3件</h2>
+    <div class="top3" id="top3"></div>
+  </section>
+
+  <div class="filters" id="filters" role="group" aria-label="深刻度で絞り込み"></div>
+  <div class="cat-filters" id="catFilters" role="group" aria-label="自分のスタックで絞り込み"></div>
+
+  <section aria-label="すべてのニュース">
+    <h2>すべて <span id="resultCount" style="font-weight:500;color:var(--muted);font-size:13px"></span></h2>
+    <div id="list"></div>
+  </section>
+
+  <div class="json-box">
+    <details>
+      <summary>元データ（JSON）</summary>
+      <pre id="jsonView"></pre>
+    </details>
+  </div>
+
+</div>
+
+<!-- ===== DATA: フォールバック用の埋め込みJSON（通常はGitHubの security.json を読み込む） ===== -->
+<script type="application/json" id="news-data">
+{"date": "2026-12-04", "items": [
+  {
+    "action": "☐ Acronis BackupのcPanelプラグインを使っている場合は、1.9.3.1031以上に上げる ☐ Plesk拡張機能を使っている場合は、1.8.12.659以上に上げる ☐ 1.9.4を使っている場合は、修正版が出るまで1.9.3へ戻す ☐ 保護プランの変更や、バックアップ設定の見覚えのないコマンドがないか確かめる",
+    "category": "サーバー技術",
+    "cve": "CVE-2026-87887",
+    "cvss": 7.5,
+    "deadline": null,
+    "deadlineLabel": "連邦機関の修正期限は2026-12-17 ／ Acronisが12月3日にアドバイザリSEC-12645を公開",
+    "detail": "対象はcPanel & WHMプラグインの1.9.3.1031未満と、Plesk拡張機能の1.8.12.659未満。修正版はcPanelプラグイン1.9.3.1031とPlesk拡張機能1.8.12.659。1.9.4を使っている場合は、修正版が出るまで1.9.3へ戻すようAcronisが求めている。ランサムウェアでの悪用は未確認。関連する別の欠陥CVE-2026-87886（ローカルの権限昇格、CVSS 7.8）も9月16日にKEV入りしている。",
+    "id": "acronis-backup-plugin-kev",
+    "impact": "",
+    "kev": true,
+    "kevAdded": "2026-12-03",
+    "overview": "Acronis BackupのcPanel & WHM向けプラグインとPlesk向け拡張機能に、不適切な認可の欠陥があり、機密情報が漏れる。Acronisは限定的で標的を絞った攻撃での悪用を確認済みで、CISAが12月3日にKEVへ追加した。",
+    "product": "Acronis Backup",
+    "rank": 1,
+    "severity": "high",
+    "severityLabel": "High",
+    "sourceLabel": "CISA",
+    "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+    "sources": [
+      {
+        "label": "CISA",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+      },
+      {
+        "label": "Cyberpresso",
+        "url": "https://cyberpresso.com/blog/cisa-acronis-backup-plugin-cve-2026-87887-kev"
+      }
+    ],
+    "tags": [],
+    "title": "Acronis Backup Plugin Flaw Added to KEV After Targeted Attacks",
+    "what": "欠陥のあるプラグインを狙う → 認可の不備で機密情報が読める → バックアップの設定やデータベースの情報が漏れる"
+  },
+  {
+    "action": "☐ Q-DirやDesktopOKを使っている場合は、公式サイトの最新版を入れ直す ☐ ソフトを消すだけでは足りないため、身に覚えのない常駐プロセスや起動設定がないか確かめる ☐ 会社の端末で使っている場合は、セキュリティ担当に連絡する",
+    "category": "OS・アプリ",
+    "cve": null,
+    "cvss": null,
+    "deadline": null,
+    "deadlineLabel": "Microsoft Threat Intelligenceが12月2日に公表 ／ 11月9日から調査 ／ KEVなし",
+    "detail": "攻撃者はSoftwareOKの公式ダウンロードを改ざんし、ソフトの更新にまぎれてDeviceSyncを入れた。DeviceSyncはPython 3.9の実行環境ごと入り、攻撃者がパソコンを遠隔で操作できるようにする。2つ目のバックドアは別の指令サーバーとつながり、追加の機能も動かせる。ソフトをアンインストールしても消えず、サインインのたびに起動し直す。攻撃者の特定はされていない。",
+    "id": "softwareok-supply-chain-devicesync",
+    "impact": "",
+    "kev": false,
+    "kevAdded": null,
+    "overview": "Windows用ユーティリティのQ-DirとDesktopOKの公式アップデートに、遠隔操作できるマルウェアが仕込まれていた。Microsoftは12月2日、Python製の遠隔操作ツールDeviceSyncに加え、2つ目のネイティブ製バックドアも見つかったと公表した。",
+    "product": "SoftwareOK",
+    "rank": 2,
+    "severity": "high",
+    "severityLabel": "High",
+    "sourceLabel": "TSN",
+    "sourceUrl": "https://tsnmedia.org/softwareok/",
+    "sources": [
+      {
+        "label": "TSN",
+        "url": "https://tsnmedia.org/softwareok/"
+      },
+      {
+        "label": "Security Online",
+        "url": "https://securityonline.info/softwareok-supply-chain-attack-devicesync-rat/"
+      }
+    ],
+    "tags": [],
+    "title": "SoftwareOK Supply Chain Attack Installed a Second Backdoor",
+    "what": "公式サイトから改ざんされた更新ファイルを入れる → DeviceSyncと2つ目のバックドアが入る → 攻撃者がパソコンを遠隔で操作できる"
+  },
+  {
+    "action": "☐ Foxconnの製品やサービスを使っている場合は、続報を確かめる ☐ 取引先としてFoxconnとデータをやり取りしている場合は、共有した情報の範囲を確かめる",
+    "category": "業界",
+    "cve": null,
+    "cvss": null,
+    "deadline": null,
+    "deadlineLabel": "Foxconnが12月2日に侵害を確認 ／ WhiteArmorが11月29日に55GBを盗んだと主張、12月19日までに1,500万ドルを要求 ／ KEVなし",
+    "detail": "盗まれたとされるのは、応募者の記録、従業員の個人情報、仕入先の情報、工場の入退記録、入札関連の文書など。Foxconnは暗号化はなかったとし、見つかった脆弱性にパッチを当て、侵害されたシステムへのアクセスを遮断したと述べた。データの種類や量は確認していない。",
+    "id": "foxconn-whitearmor-breach",
+    "impact": "",
+    "kev": false,
+    "kevAdded": null,
+    "overview": "世界最大の電子機器受託製造会社Foxconnが、サーバーの一部が侵害されたと12月2日に認めた。WhiteArmorと名乗る集団が55GBのデータを盗んだと主張し、1,500万ドル（ビットコイン）を要求している。",
+    "product": "Foxconn",
+    "rank": 3,
+    "severity": "high",
+    "severityLabel": "High",
+    "sourceLabel": "Neowin",
+    "sourceUrl": "https://www.neowin.net/news/foxconn-discloses-data-breach-after-ransomware-gang-demands-15-million-ransom/",
+    "sources": [
+      {
+        "label": "Neowin",
+        "url": "https://www.neowin.net/news/foxconn-discloses-data-breach-after-ransomware-gang-demands-15-million-ransom/"
+      },
+      {
+        "label": "INCYBER",
+        "url": "https://incyber.org/en/article/foxconn-confirms-breach-of-some-of-its-servers/"
+      }
+    ],
+    "tags": [],
+    "title": "Foxconn Confirms Breach After WhiteArmor Ransom Demand",
+    "what": "サーバーが侵害される → 55GBのデータが盗まれたと集団が主張する → 12月19日までに身代金を払わなければ公開すると脅す"
+  },
+  {
+    "action": "☐ base128-x58を使っている場合は、パッケージを外す ☐ そのパソコンにあった秘密鍵や認証情報を、別のパソコンから入れ替える ☐ package-lock.jsonにbase128-x58が入っていないか確かめる",
+    "category": "AWS・Web",
+    "cve": "GHSA-xwqc-74xr-q6hj",
+    "cvss": null,
+    "deadline": null,
+    "deadlineLabel": "2026-12-02にGitHubアドバイザリを更新 ／ KEVなし",
+    "detail": "このパッケージはbase-xという符号化ライブラリのコピーで、decode()の先頭に難読化した1文が差し込まれている。対象は全バージョンで、修正版はない。GitHubは、パッケージが入ったパソコンは完全に侵害されたものとして扱い、別のパソコンから秘密鍵や認証情報を入れ替えるよう求めている。",
+    "id": "base128-x58-npm-wallet-keys",
+    "impact": "",
+    "kev": false,
+    "kevAdded": null,
+    "overview": "npmパッケージのbase128-x58に、Base58のdecode()を呼ぶたびに、入力した文字列をTelegramのボットへ送る悪意のあるコードが入っていた。Base58のdecode()の入力は、ふつうは暗号資産ウォレットの秘密鍵のため、鍵が盗まれる。",
+    "product": "base128-x58",
+    "rank": null,
+    "severity": "high",
+    "severityLabel": "High",
+    "sourceLabel": "EveryCVE",
+    "sourceUrl": "https://everycve.com/GHSA-xwqc-74xr-q6hj",
+    "sources": [
+      {
+        "label": "EveryCVE",
+        "url": "https://everycve.com/GHSA-xwqc-74xr-q6hj"
+      }
+    ],
+    "tags": [],
+    "title": "Malicious npm Package base128-x58 Stole Wallet Keys",
+    "what": "base128-x58を入れる → decode()を呼ぶ → 入力した文字列がTelegramへ送られる"
+  },
+  {
+    "action": "☐ 12月のWindows更新を当てる ☐ 複数人で使う端末や、対話セッションのあるサーバーを優先して確かめる",
+    "category": "OS・アプリ",
+    "cve": "CVE-2026-50489",
+    "cvss": 8.8,
+    "deadline": null,
+    "deadlineLabel": "ZDI-26-1165 ／ 2026-12-01にMicrosoftが修正、ZDIがアドバイザリを公開 ／ KEVなし ／ 悪用の報告はなし",
+    "detail": "Pwn2Ownで見つかった欠陥で、2026年5月21日に報告され、12月1日に調整済み公開となった。攻撃にはまず低い権限でのコード実行が必要。公開された実証コードはない。",
+    "id": "windows-win32kfull-system",
+    "impact": "",
+    "kev": false,
+    "kevAdded": null,
+    "overview": "Windowsのカーネル側のグラフィックスドライバwin32kfullに、ヒープバッファオーバーフローの欠陥があり、低い権限のコード実行からSYSTEM権限へ昇格できる。Microsoftは12月1日に修正を出し、悪用される可能性を「Exploitation More Likely」と評価している。",
+    "product": "Windows win32kfull",
+    "rank": null,
+    "severity": "high",
+    "severityLabel": "High",
+    "sourceLabel": "ZDI",
+    "sourceUrl": "https://www.zerodayinitiative.com/advisories/ZDI-26-1165/",
+    "sources": [
+      {
+        "label": "ZDI",
+        "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1165/"
+      }
+    ],
+    "tags": [],
+    "title": "Windows Kernel Flaw Let Low-Privileged Code Reach SYSTEM",
+    "what": "低い権限でコードを実行する → win32kfullの欠陥を突く → SYSTEM権限でコードが実行される"
+  },
+  {
+    "action": "☐ 全てのアカウントとリージョンで、Rex-ROとRex-RWのSSMドキュメントを削除する ☐ 削除したあと、SSMドキュメントの一覧に残っていないか確かめる",
+    "category": "AWS・Web",
+    "cve": "CVE-2026-122193",
+    "cvss": 9.9,
+    "deadline": null,
+    "deadlineLabel": "2026-11-07に公開、12月3日に情報更新 ／ KEVなし",
+    "detail": "REXはSSMドキュメント経由でEC2インスタンス上でスクリプトを動かす仕組み。例のヘルパースクリプトは入力を消毒せず、REXのサンドボックスを迂回できた。配布されたREX本体には欠陥はなく、パッチもない。対応はRex-ROとRex-RWのSSMドキュメントを削除すること。",
+    "id": "aws-rex-command-injection",
+    "impact": "",
+    "kev": false,
+    "kevAdded": null,
+    "overview": "AWSのTrusted Remote Execution（REX）のセットアップ例にあったSSMドキュメント（Rex-ROとRex-RW）が、入力のscriptArgsをそのままOSコマンドに渡しており、任意のコマンドを実行できた。影響は公開された手順に従ってこのドキュメントを作ったAWSアカウント。",
+    "product": "AWS REX",
+    "rank": null,
+    "severity": "critical",
+    "severityLabel": "Critical",
+    "sourceLabel": "Badger Signal",
+    "sourceUrl": "https://www.badgersignal.com/articles/amazon-web-services-aws-rex-documentation-os-command-injection-cve2026122193",
+    "sources": [
+      {
+        "label": "Badger Signal",
+        "url": "https://www.badgersignal.com/articles/amazon-web-services-aws-rex-documentation-os-command-injection-cve2026122193"
+      }
+    ],
+    "tags": [
+      "critical"
+    ],
+    "title": "AWS REX Setup Example Allowed OS Command Injection",
+    "what": "細工したscriptArgsを渡す → ヘルパースクリプトがそのままOSコマンドに組み込む → 管理対象インスタンス上で任意のコマンドが実行される"
+  },
+  {
+    "action": "☐ フォーラムに使ったパスワードを、他で使い回していないか確かめる ☐ 使い回しがある場合は、そのサービスのパスワードを入れ替える",
+    "category": "業界",
+    "cve": null,
+    "cvss": null,
+    "deadline": null,
+    "deadlineLabel": "Have I Been Pwnedが2026-12-02に追加 ／ 侵害は12月1日 ／ KEVなし",
+    "detail": "漏洩はライバルのフォーラムによるものとされる。登録者だけでなく、投稿やメッセージに名前が出た人も含まれる。フォーラム側の公式声明はない。データは2026年夏ごろのスナップショットと見られる。",
+    "id": "breachforums-database-leak",
+    "impact": "",
+    "kev": false,
+    "kevAdded": null,
+    "overview": "犯罪フォーラムBreachForumsのデータベースが漏れ、Have I Been Pwnedが71万1,462件のメールアドレスを追加した。漏れたのはメールアドレス、ユーザー名、Argon2でハッシュ化されたパスワード、投稿、プライベートメッセージ。",
+    "product": "BreachForums",
+    "rank": null,
+    "severity": "high",
+    "severityLabel": "Medium",
+    "sourceLabel": "Breach News",
+    "sourceUrl": "https://breachnews.com/breaches/breachforums-database-leak-711000-emails-hibp/",
+    "sources": [
+      {
+        "label": "Breach News",
+        "url": "https://breachnews.com/breaches/breachforums-database-leak-711000-emails-hibp/"
+      }
+    ],
+    "tags": [],
+    "title": "BreachForums Database Leak Exposed 711,000 Email Addresses",
+    "what": "フォーラムのデータベースが盗まれる → ライバルが公開する → HIBPが71万件超のメールアドレスを追加する"
+  }
+]}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  // Fallback — the embedded copy above, used whenever the remote fetch fails
+  var raw = document.getElementById('news-data').textContent;
+  var fallbackData = { date: '', items: [] };
+  try{ fallbackData = JSON.parse(raw); }catch(e){ fallbackData = { date: '', items: [] }; }
+
+  // Remote data must match the embedded schema before it is trusted
+  function isValidData(x){
+    if(!x || typeof x !== 'object' || Array.isArray(x)) return false;
+    if(typeof x.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) return false;
+    if(!Array.isArray(x.items) || !x.items.length) return false;
+    return x.items.every(function(d){
+      return d && typeof d === 'object'
+        && typeof d.id === 'string' && d.id.length > 0
+        && typeof d.product === 'string'
+        && typeof d.title === 'string'
+        && (d.severity === 'critical' || d.severity === 'high' || d.severity === 'info')
+        && typeof d.category === 'string'
+        && Array.isArray(d.tags)
+        && (typeof d.overview === 'string' || typeof d.what === 'string');
+    });
+  }
+
+  var started = false;
+  function start(data){
+    if(started) return;
+    started = true;
+    document.getElementById('jsonView').textContent = JSON.stringify(data, null, 2);
+    render(data);
+  }
+
+  // Cache-buster: today's date in JST, YYYYMMDD
+  function jstStamp(){
+    var d = new Date(Date.now() + 9*60*60*1000);
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return '' + d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate());
+  }
+  var remoteUrl = 'https://raw.githubusercontent.com/Blank-Vulture/Muse/main/security.json?v=' + jstStamp();
+  if(window.fetch){
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+    fetch(remoteUrl, ctrl ? { signal: ctrl.signal } : undefined).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function(remote){
+      start(isValidData(remote) ? remote : fallbackData);
+    }).catch(function(){
+      if(timer) clearTimeout(timer);
+      start(fallbackData);
+    });
+  } else {
+    start(fallbackData);
+  }
+
+  function render(data){
+
+  // Edition date — rendered from the loaded data's date, remote or fallback alike
+  var dateEl = document.getElementById('editionDate');
+  if(dateEl && data && typeof data.date === 'string'){
+    var dm = data.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(dm){
+      var wdays = ['日','月','火','水','木','金','土'];
+      var wday = wdays[new Date(Date.UTC(+dm[1], +dm[2]-1, +dm[3])).getUTCDay()];
+      dateEl.textContent = (+dm[1])+'年'+(+dm[2])+'月'+(+dm[3])+'日（'+wday+'）・朝時点';
+    }
+  }
+  data = (data && Array.isArray(data.items)) ? data.items : [];
+
+  function escapeHtml(s){
+    if(s==null) return '';
+    return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  }
+  function sevChip(d){
+    if(d.severity==='critical') return '<span class="sev sev-critical">Critical'+(d.cvss?' '+d.cvss:'')+'</span>';
+    if(d.severity==='high') return '<span class="sev sev-high">要対応</span>';
+    return '<span class="sev sev-info">良いニュース</span>';
+  }
+  function sevClass(d){
+    return d.severity==='critical' ? 'sev-c' : (d.severity==='high' ? 'sev-h' : 'sev-i');
+  }
+
+  // Plain-language glossary — tap a dotted term to see what it means
+  var GLOSSARY = [
+    ['SSRF','サーバーに、社内の住所へアクセスさせる手口。本来は外から届かない場所を狙われます。'],
+    ['KEV','アメリカ政府（CISA）の「もう実際に悪用されている欠陥」の一覧。載ったら最優先で直す合図です。'],
+    ['CVSS','欠陥の危なさを 0〜10 で表した点数。10 に近いほど深刻です。'],
+    ['root','コンピューターの中で一番強い権限。これを取られると何でもできてしまいます。'],
+    ['RCE','ログインなしで、外部から命令を実行されてしまうこと。最も危ない種類の欠陥です。'],
+    ['認証バイパス','パスワードなどの確認をすり抜けて、正規の利用者のふりをして入ること。'],
+    ['ゼロデイ','直し方がまだ出ていない（または出たばかりの）欠陥を狙う攻撃。'],
+    ['SSO','一度のログインで複数のサービスに入れる仕組み。便利な反面、乗っ取られると全部に広がります。'],
+    ['LDAP','社内の利用者や機器の一覧を引くための仕組み・窓口。']
+  ];
+  function annotate(escaped){
+    var out = escaped;
+    GLOSSARY.forEach(function(g){
+      var term = g[0], tip = g[1];
+      if(out.indexOf(term)===-1) return;
+      var parts = out.split(/(<[^>]+>)/g);
+      for(var i=0;i<parts.length;i++){
+        if(parts[i].charAt(0)==='<') continue;
+        var idx = parts[i].indexOf(term);
+        if(idx===-1) continue;
+        parts[i] = parts[i].substring(0, idx)
+          + '<span class="term-wrap"><button type="button" class="term" aria-expanded="false">' + term + '</button>'
+          + '<span class="term-pop" role="note" hidden>' + tip + '</span></span>'
+          + parts[i].substring(idx + term.length);
+        break;
+      }
+      out = parts.join('');
+    });
+    return out;
+  }
+
+  // Attack-flow diagrams — boxes and arrows, plain words only
+  var FLOWS = {
+    'mitel-micollab': { cap:'攻撃の流れ', nodes:[
+      {t:'細工した入力を送る', s:'外部から送り込む'},
+      {t:'入力チェックをすり抜ける', s:'チェックが弱い', cls:'bad'},
+      {t:'OSのコマンドを実行する', s:'ログインなしで実行できる', cls:'bad'},
+      {t:'サーバーを乗っ取る', s:'乗っ取りが起きる', cls:'bad'}
+    ]},
+    'xen-orchestra': { cap:'攻撃の流れ', nodes:[
+      {t:'空のJSONをCookieに入れて送る', s:'ログイン用Cookieとして送る'},
+      {t:'有効なトークンを受け取る', s:'最初に見つかったトークンが返る', cls:'bad'},
+      {t:'管理者としてログインする', s:'ログインなしに入れる', cls:'bad'},
+      {t:'XCP-ngのノードをrootで操る', s:'rootで操作できる', cls:'bad'}
+    ]},
+    'cisco-expressway': { cap:'攻撃の流れ', nodes:[
+      {t:'細工したリクエストを送る', s:'インターネット側のExpresswayへ'},
+      {t:'固定の認証情報で認証をすり抜ける', s:'組み込まれた認証情報を使う', cls:'bad'},
+      {t:'rootでコマンドを実行する', s:'root権限で実行できる', cls:'bad'},
+      {t:'内部のクラスターへ広がる', s:'内部へ侵入が広がる', cls:'bad'}
+    ]},
+    'azure-apim-classic': { cap:'攻撃の流れ', nodes:[
+      {t:'管理機能へ認証なしで入る', s:'認証なしで入れる欠陥', cls:'bad'},
+      {t:'保存された秘密情報を読む', s:'Named Valuesなどを読める', cls:'bad'},
+      {t:'つながる先のシステムへ入る', s:'盗んだ認証情報を使う', cls:'bad'}
+    ]},
+    '1password-breach': { cap:'攻撃の流れ', nodes:[
+      {t:'社員のGitHubアカウントへ入る', s:'不審なアクセスから始まる', cls:'bad'},
+      {t:'バックエンドへ悪意のあるコードを仕込む', s:'ソースコード経由で仕込む', cls:'bad'},
+      {t:'顧客の管理情報を取り出す', s:'氏名やメールアドレスなど', cls:'bad'}
+    ]},
+    'juniper-session-smart': { cap:'攻撃の流れ', nodes:[
+      {t:'細工したSalt minion IDを送る', s:'細工したIDを送る'},
+      {t:'チェックをすり抜ける', s:'IDのチェックが弱い', cls:'bad'},
+      {t:'rootでOSのコマンドを実行する', s:'rootで実行できる', cls:'bad'}
+    ]},
+    'aws-ssm-agent': { cap:'攻撃の流れ', nodes:[
+      {t:'対象のAMIのインスタンスへローカルで入る', s:'管理者でないローカルユーザー'},
+      {t:'共有された登録用の鍵を使う', s:'同じAMIで鍵を共有', cls:'bad'},
+      {t:'ロールの認証情報を取る', s:'インスタンスの認証情報を取る', cls:'bad'}
+    ]}
+  };
+  function flowSvg(flow){
+    var W=320, X=10, BW=300, BH=46, GAP=24;
+    var H = flow.nodes.length*BH + (flow.nodes.length-1)*GAP + 4;
+    var s = '<svg class="flow-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapeHtml(flow.cap)+'">';
+    flow.nodes.forEach(function(n, i){
+      var y = 2 + i*(BH+GAP);
+      if(i>0){
+        var ay = y - GAP;
+        s += '<line class="arrow" x1="'+(W/2)+'" y1="'+ay+'" x2="'+(W/2)+'" y2="'+(y-3)+'"/>'
+           + '<path class="ahead" d="M '+(W/2-5)+' '+(y-8)+' L '+(W/2+5)+' '+(y-8)+' L '+W/2+' '+y+' Z"/>';
+      }
+      s += '<rect class="node '+(n.cls||'')+'" x="'+X+'" y="'+y+'" width="'+BW+'" height="'+BH+'" rx="8"/>';
+      if(n.s){
+        s += '<text class="t-main" x="'+(W/2)+'" y="'+(y+21)+'" font-size="13.5" text-anchor="middle">'+escapeHtml(n.t)+'</text>'
+           + '<text class="t-sub" x="'+(W/2)+'" y="'+(y+37)+'" font-size="11" text-anchor="middle">'+escapeHtml(n.s)+'</text>';
+      } else {
+        s += '<text class="t-main" x="'+(W/2)+'" y="'+(y+29)+'" font-size="13.5" text-anchor="middle">'+escapeHtml(n.t)+'</text>';
+      }
+    });
+    return s + '</svg>';
+  }
+
+  // Meter — counts only, no paragraph
+  var cCrit = data.filter(function(d){return d.severity==='critical'}).length;
+  var cHigh = data.filter(function(d){return d.severity==='high'}).length;
+  var cInfo = data.filter(function(d){return d.severity==='info'}).length;
+  var total = data.length || 1;
+  document.getElementById('meter').innerHTML =
+    '<div class="meter-bar">'
+    + '<i class="m-red" style="width:'+(cCrit/total*100)+'%"></i>'
+    + '<i class="m-ochre" style="width:'+(cHigh/total*100)+'%"></i>'
+    + '<i class="m-green" style="width:'+(cInfo/total*100)+'%"></i>'
+    + '</div>'
+    + '<div class="meter-legend">'
+    + '<span><span class="dot" style="background:var(--red)"></span>Critical <b>'+cCrit+'件</b></span>'
+    + '<span><span class="dot" style="background:#d9a62e"></span>要対応 <b>'+cHigh+'件</b></span>'
+    + '<span><span class="dot" style="background:var(--green)"></span>良いニュース <b>'+cInfo+'件</b></span>'
+    + '<span>全 <b>'+data.length+'件</b></span>'
+    + '</div>';
+
+  // Day shape — items per stack category; works with or without Chart.js
+  var CAT_ORDER = ['ネットワーク境界','サーバー技術','AWS・Web','OS・アプリ','業界'];
+  var CAT_COLORS = {'ネットワーク境界':'#c1271d','サーバー技術':'#d9a62e','AWS・Web':'#175cd3','OS・アプリ':'#68736d','業界':'#1e6b4a'};
+  var catCounts = {};
+  data.forEach(function(d){ catCounts[d.category] = (catCounts[d.category]||0)+1; });
+  var catLabels = CAT_ORDER.filter(function(c){ return catCounts[c]; });
+  Object.keys(catCounts).forEach(function(c){ if(catLabels.indexOf(c)===-1) catLabels.push(c); });
+  var shapeEl = document.getElementById('dayshape');
+  var maxCat = Math.max.apply(null, catLabels.map(function(c){ return catCounts[c]; }).concat([1]));
+  function fallbackBars(){
+    shapeEl.innerHTML = '<div class="ds-label">カテゴリ別</div><div class="ds-fallback">'
+      + catLabels.map(function(c){
+          return '<div class="ds-row"><span class="ds-name">'+escapeHtml(c)+'</span>'
+            + '<span class="ds-track"><span class="ds-fill" style="display:block;width:'+(catCounts[c]/maxCat*100)+'%;background:'+(CAT_COLORS[c]||'#68736d')+'"></span></span>'
+            + '<span class="ds-num">'+catCounts[c]+'件</span></div>';
+        }).join('') + '</div>';
+  }
+  if(window.Chart && catLabels.length){
+    shapeEl.innerHTML = '<div class="ds-label">カテゴリ別</div><canvas id="catChart" height="104" aria-label="カテゴリ別の件数グラフ"></canvas>';
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var noAnim = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{
+      new window.Chart(document.getElementById('catChart').getContext('2d'), {
+        type:'bar',
+        data:{ labels: catLabels, datasets:[{ data: catLabels.map(function(c){ return catCounts[c]; }),
+          backgroundColor: catLabels.map(function(c){ return CAT_COLORS[c]||'#68736d'; }), borderRadius:5, barThickness:16 }]},
+        options:{ indexAxis:'y', responsive:true, animation: noAnim ? false : undefined,
+          plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:function(ctx){ return ctx.parsed.x + '件'; } } } },
+          scales:{ x:{ beginAtZero:true, ticks:{ stepSize:1, precision:0, color: dark ? '#a3ada6' : '#68736d', font:{ size:11 } }, grid:{ color: dark ? '#2c322e' : '#e6e6dc' } },
+                   y:{ ticks:{ color: dark ? '#eef0ee' : '#1c2321', font:{ size:12, weight:'bold' } }, grid:{ display:false } } } }
+      });
+    }catch(e){ fallbackBars(); }
+  } else {
+    fallbackBars();
+  }
+
+  // Top 3 — strips: number, product + headline, one overview sentence, chip
+  var top3 = data.filter(function(d){return d.rank}).sort(function(a,b){return a.rank-b.rank});
+  document.getElementById('top3').innerHTML = top3.map(function(d){
+    return '<a class="top-strip s'+d.rank+'" href="#card-'+d.id+'" data-cat-item="'+escapeHtml(d.category)+'">'
+      + '<div class="top-num">'+d.rank+'</div>'
+      + '<div class="top-main">'
+      +   '<div class="top-product">'+escapeHtml(d.product)+'</div>'
+      +   '<div class="top-headline">'+escapeHtml(d.title)+'</div>'
+      +   '<div class="top-overview">'+annotate(escapeHtml(d.overview || d.what || ''))+'</div>'
+      + '</div>'
+      + sevChip(d)
+      + '</a>';
+  }).join('');
+
+  // Filters
+  var filters = [
+    {key:'all', label:'すべて'},
+    {key:'critical', label:'Critical'},
+    {key:'high', label:'要対応'},
+    {key:'kev', label:'KEV入り'},
+    {key:'mac', label:'Mac・身近'}
+  ];
+  var current = 'all';
+  var filterEl = document.getElementById('filters');
+  function countFor(key){
+    if(key==='all') return data.length;
+    if(key==='critical') return data.filter(function(d){return d.severity==='critical'}).length;
+    if(key==='high') return data.filter(function(d){return d.severity==='high'}).length;
+    if(key==='kev') return data.filter(function(d){return d.kev}).length;
+    if(key==='mac') return data.filter(function(d){return d.tags.indexOf('mac')!==-1}).length;
+    return data.length;
+  }
+  function matches(d){
+    if(current==='all') return true;
+    if(current==='critical') return d.severity==='critical';
+    if(current==='high') return d.severity==='high';
+    if(current==='kev') return !!d.kev;
+    if(current==='mac') return d.tags.indexOf('mac')!==-1;
+    return true;
+  }
+  function renderFilters(){
+    filterEl.innerHTML = filters.map(function(f){
+      return '<button class="chip" data-filter="'+f.key+'" aria-pressed="'+(current===f.key)+'">'+f.label+' '+countFor(f.key)+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(filterEl.querySelectorAll('button'), function(btn){
+      btn.addEventListener('click', function(){ current = btn.getAttribute('data-filter'); renderFilters(); renderList(); });
+    });
+  }
+
+  // Category filter — highlights your stack, dims the rest (nothing is hidden)
+  var catCurrent = 'all';
+  var catEl = document.getElementById('catFilters');
+  function renderCatFilters(){
+    var cats = ['all'].concat(catLabels);
+    catEl.innerHTML = '<span class="cf-label">自分の領域</span>' + cats.map(function(c){
+      var label = c==='all' ? '全部' : c;
+      var n = c==='all' ? data.length : (catCounts[c]||0);
+      return '<button class="cat-chip" data-cat="'+escapeHtml(c)+'" aria-pressed="'+(catCurrent===c)+'">'+escapeHtml(label)+' '+n+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(catEl.querySelectorAll('button'), function(btn){
+      btn.addEventListener('click', function(){
+        var c = btn.getAttribute('data-cat');
+        catCurrent = (catCurrent===c) ? 'all' : c;
+        renderCatFilters(); applyCatDim();
+      });
+    });
+  }
+  function applyCatDim(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cat-item]'), function(el){
+      var on = catCurrent==='all' || el.getAttribute('data-cat-item')===catCurrent;
+      el.classList.toggle('dim', !on);
+    });
+  }
+
+  function detailHtml(d){
+    var h = '<div class="detail">';
+    if(d.action) h += '<div class="detail-action"><span class="a-label">やること</span><span>'+escapeHtml(d.action)+'</span></div>';
+    if(FLOWS[d.id]) h += '<div class="flow-wrap"><div class="flow-cap">'+escapeHtml(FLOWS[d.id].cap)+'</div>'+flowSvg(FLOWS[d.id])+'</div>';
+    if(d.what) h += '<p><b>何が起きたか　</b>'+annotate(escapeHtml(d.what))+'</p>';
+    if(d.impact) h += '<p><b>影響　</b>'+annotate(escapeHtml(d.impact))+'</p>';
+    if(d.batch && d.batch.length){
+      h += '<div class="sublist">'+ d.batch.map(function(b){
+        return '<div class="subitem"><b>'+annotate(escapeHtml(b.name))+'</b><p>'+annotate(escapeHtml(b.text))+'</p></div>';
+      }).join('') + '</div>';
+    } else if(d.detail){
+      h += '<p>'+annotate(escapeHtml(d.detail))+'</p>';
+    }
+    var facts = '';
+    if(d.cve) facts += '<span>CVE　<b>'+escapeHtml(d.cve)+'</b></span>';
+    if(d.cvss) facts += '<span>'+annotate('CVSS')+'　<b>'+d.cvss+'</b></span>';
+    if(d.kev) facts += '<span><b>CISA '+annotate('KEV')+'入り</b>'+(d.kevAdded?'（'+escapeHtml(d.kevAdded)+'）':'')+'</span>';
+    if(d.deadlineLabel) facts += '<span>'+escapeHtml(d.deadlineLabel)+'</span>';
+    facts += '<span>'+escapeHtml(d.category)+'</span>';
+    h += '<div class="facts">'+facts+'</div>';
+    if(d.sources && d.sources.length){
+      d.sources.forEach(function(s){
+        h += '<div class="source"><a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener">出典： '+escapeHtml(s.label)+'</a></div>';
+      });
+    } else {
+      h += '<div class="source"><a href="'+escapeHtml(d.sourceUrl)+'" target="_blank" rel="noopener">出典： '+escapeHtml(d.sourceLabel)+'</a></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function renderList(){
+    var filtered = data.filter(matches);
+    document.getElementById('resultCount').textContent = '— '+filtered.length+'件';
+    var list = document.getElementById('list');
+    if(!filtered.length){ list.innerHTML='<div class="empty">該当するニュースはありません。</div>'; return; }
+    list.innerHTML = filtered.map(function(d){
+      return '<article class="card '+sevClass(d)+'" id="card-'+d.id+'" data-cat-item="'+escapeHtml(d.category)+'">'
+        + '<div class="card-head"><h3 class="card-title"><span class="product">'+escapeHtml(d.product)+'</span><br><span class="headline">'+escapeHtml(d.title)+'</span></h3>'+sevChip(d)+'</div>'
+        + '<p class="overview">'+annotate(escapeHtml(d.overview || d.what || ''))+'</p>'
+        + '<details><summary>詳細・やること</summary>'+detailHtml(d)+'</details>'
+        + '</article>';
+    }).join('');
+    applyCatDim();
+  }
+
+  // Term tooltips — tap toggles, hover/focus shows on desktop pointers
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.term') : null;
+    Array.prototype.forEach.call(document.querySelectorAll('.term-pop'), function(p){ p.hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('.term'), function(b){ b.setAttribute('aria-expanded','false'); });
+    if(btn){
+      var pop = btn.parentNode.querySelector('.term-pop');
+      if(pop){ pop.hidden = false; btn.setAttribute('aria-expanded','true'); }
+    }
+  });
+  if(window.matchMedia && window.matchMedia('(hover: hover)').matches){
+    document.addEventListener('mouseover', function(e){
+      var btn = e.target.closest ? e.target.closest('.term') : null;
+      if(!btn) return;
+      var pop = btn.parentNode.querySelector('.term-pop');
+      if(pop) pop.hidden = false;
+    });
+    document.addEventListener('mouseout', function(e){
+      var btn = e.target.closest ? e.target.closest('.term') : null;
+      if(!btn) return;
+      var pop = btn.parentNode.querySelector('.term-pop');
+      if(pop && btn.getAttribute('aria-expanded')!=='true') pop.hidden = true;
+    });
+  }
+  document.addEventListener('focusin', function(e){
+    if(e.target.classList && e.target.classList.contains('term')){
+      var pop = e.target.parentNode.querySelector('.term-pop');
+      if(pop) pop.hidden = false;
+    }
+  });
+  document.addEventListener('focusout', function(e){
+    if(e.target.classList && e.target.classList.contains('term') && e.target.getAttribute('aria-expanded')!=='true'){
+      var pop = e.target.parentNode.querySelector('.term-pop');
+      if(pop) pop.hidden = true;
+    }
+  });
+
+  renderFilters();
+  renderCatFilters();
+  renderList();
+  applyCatDim();
+  }
+})();
+</script>
+</body>
+</html>

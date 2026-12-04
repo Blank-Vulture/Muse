@@ -1,0 +1,24 @@
+{
+  "security": [
+    {
+      "date": "2026-12-04",
+      "count": 7,
+      "top": [
+        "Acronis Backup",
+        "SoftwareOK",
+        "Foxconn"
+      ]
+    }
+  ],
+  "ai": [
+    {
+      "date": "2026-12-04",
+      "count": 7,
+      "top": [
+        "Anthropic",
+        "Google",
+        "Meta"
+      ]
+    }
+  ]
+}

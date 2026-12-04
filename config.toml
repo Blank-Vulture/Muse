@@ -1,0 +1,9 @@
+base_url = "https://blank-vulture.github.io/Muse"
+title = "Muse News"
+description = "Daily Security News / Daily AI News"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+highlight_code = false
