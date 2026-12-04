@@ -1,0 +1,53 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate news JSON
+        run: |
+          python3 - <<'EOF'
+          import json, re
+          for name in ("security", "ai"):
+              d = json.load(open(f"{name}.json"))
+              assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", d["date"]), name
+              assert isinstance(d["items"], list) and d["items"], name
+              for it in d["items"]:
+                  assert it.get("id"), (name, it)
+          idx = json.load(open("archive/index.json"))
+          assert "security" in idx and "ai" in idx
+          print("JSON OK")
+          EOF
+      - name: Install Zola
+        run: |
+          curl -sL https://github.com/getzola/zola/releases/download/v0.21.0/zola-v0.21.0-x86_64-unknown-linux-gnu.tar.gz | tar xz -C /usr/local/bin zola
+          zola --version
+      - name: Build site
+        run: zola build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
