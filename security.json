@@ -1,219 +1,222 @@
-[
-  {
-    "action": "☐ Acronis BackupのcPanelプラグインを使っている場合は、1.9.3.1031以上に上げる ☐ Plesk拡張機能を使っている場合は、1.8.12.659以上に上げる ☐ 1.9.4を使っている場合は、修正版が出るまで1.9.3へ戻す ☐ 保護プランの変更や、バックアップ設定の見覚えのないコマンドがないか確かめる",
-    "category": "サーバー技術",
-    "cve": "CVE-2026-87887",
-    "cvss": 7.5,
-    "deadline": null,
-    "deadlineLabel": "連邦機関の修正期限は2026-12-17 ／ Acronisが12月3日にアドバイザリSEC-12645を公開",
-    "detail": "対象はcPanel & WHMプラグインの1.9.3.1031未満と、Plesk拡張機能の1.8.12.659未満。修正版はcPanelプラグイン1.9.3.1031とPlesk拡張機能1.8.12.659。1.9.4を使っている場合は、修正版が出るまで1.9.3へ戻すようAcronisが求めている。ランサムウェアでの悪用は未確認。関連する別の欠陥CVE-2026-87886（ローカルの権限昇格、CVSS 7.8）も9月16日にKEV入りしている。",
-    "id": "acronis-backup-plugin-kev",
-    "impact": "",
-    "kev": true,
-    "kevAdded": "2026-12-03",
-    "overview": "Acronis BackupのcPanel & WHM向けプラグインとPlesk向け拡張機能に、不適切な認可の欠陥があり、機密情報が漏れる。Acronisは限定的で標的を絞った攻撃での悪用を確認済みで、CISAが12月3日にKEVへ追加した。",
-    "product": "Acronis Backup",
-    "rank": 1,
-    "severity": "high",
-    "severityLabel": "High",
-    "sourceLabel": "CISA",
-    "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
-    "sources": [
-      {
-        "label": "CISA",
-        "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
-      },
-      {
-        "label": "Cyberpresso",
-        "url": "https://cyberpresso.com/blog/cisa-acronis-backup-plugin-cve-2026-87887-kev"
-      }
-    ],
-    "tags": [],
-    "title": "Acronis Backup Plugin Flaw Added to KEV After Targeted Attacks",
-    "what": "欠陥のあるプラグインを狙う → 認可の不備で機密情報が読める → バックアップの設定やデータベースの情報が漏れる"
-  },
-  {
-    "action": "☐ Q-DirやDesktopOKを使っている場合は、公式サイトの最新版を入れ直す ☐ ソフトを消すだけでは足りないため、身に覚えのない常駐プロセスや起動設定がないか確かめる ☐ 会社の端末で使っている場合は、セキュリティ担当に連絡する",
-    "category": "OS・アプリ",
-    "cve": null,
-    "cvss": null,
-    "deadline": null,
-    "deadlineLabel": "Microsoft Threat Intelligenceが12月2日に公表 ／ 11月9日から調査 ／ KEVなし",
-    "detail": "攻撃者はSoftwareOKの公式ダウンロードを改ざんし、ソフトの更新にまぎれてDeviceSyncを入れた。DeviceSyncはPython 3.9の実行環境ごと入り、攻撃者がパソコンを遠隔で操作できるようにする。2つ目のバックドアは別の指令サーバーとつながり、追加の機能も動かせる。ソフトをアンインストールしても消えず、サインインのたびに起動し直す。攻撃者の特定はされていない。",
-    "id": "softwareok-supply-chain-devicesync",
-    "impact": "",
-    "kev": false,
-    "kevAdded": null,
-    "overview": "Windows用ユーティリティのQ-DirとDesktopOKの公式アップデートに、遠隔操作できるマルウェアが仕込まれていた。Microsoftは12月2日、Python製の遠隔操作ツールDeviceSyncに加え、2つ目のネイティブ製バックドアも見つかったと公表した。",
-    "product": "SoftwareOK",
-    "rank": 2,
-    "severity": "high",
-    "severityLabel": "High",
-    "sourceLabel": "TSN",
-    "sourceUrl": "https://tsnmedia.org/softwareok/",
-    "sources": [
-      {
-        "label": "TSN",
-        "url": "https://tsnmedia.org/softwareok/"
-      },
-      {
-        "label": "Security Online",
-        "url": "https://securityonline.info/softwareok-supply-chain-attack-devicesync-rat/"
-      }
-    ],
-    "tags": [],
-    "title": "SoftwareOK Supply Chain Attack Installed a Second Backdoor",
-    "what": "公式サイトから改ざんされた更新ファイルを入れる → DeviceSyncと2つ目のバックドアが入る → 攻撃者がパソコンを遠隔で操作できる"
-  },
-  {
-    "action": "☐ Foxconnの製品やサービスを使っている場合は、続報を確かめる ☐ 取引先としてFoxconnとデータをやり取りしている場合は、共有した情報の範囲を確かめる",
-    "category": "業界",
-    "cve": null,
-    "cvss": null,
-    "deadline": null,
-    "deadlineLabel": "Foxconnが12月2日に侵害を確認 ／ WhiteArmorが11月29日に55GBを盗んだと主張、12月19日までに1,500万ドルを要求 ／ KEVなし",
-    "detail": "盗まれたとされるのは、応募者の記録、従業員の個人情報、仕入先の情報、工場の入退記録、入札関連の文書など。Foxconnは暗号化はなかったとし、見つかった脆弱性にパッチを当て、侵害されたシステムへのアクセスを遮断したと述べた。データの種類や量は確認していない。",
-    "id": "foxconn-whitearmor-breach",
-    "impact": "",
-    "kev": false,
-    "kevAdded": null,
-    "overview": "世界最大の電子機器受託製造会社Foxconnが、サーバーの一部が侵害されたと12月2日に認めた。WhiteArmorと名乗る集団が55GBのデータを盗んだと主張し、1,500万ドル（ビットコイン）を要求している。",
-    "product": "Foxconn",
-    "rank": 3,
-    "severity": "high",
-    "severityLabel": "High",
-    "sourceLabel": "Neowin",
-    "sourceUrl": "https://www.neowin.net/news/foxconn-discloses-data-breach-after-ransomware-gang-demands-15-million-ransom/",
-    "sources": [
-      {
-        "label": "Neowin",
-        "url": "https://www.neowin.net/news/foxconn-discloses-data-breach-after-ransomware-gang-demands-15-million-ransom/"
-      },
-      {
-        "label": "INCYBER",
-        "url": "https://incyber.org/en/article/foxconn-confirms-breach-of-some-of-its-servers/"
-      }
-    ],
-    "tags": [],
-    "title": "Foxconn Confirms Breach After WhiteArmor Ransom Demand",
-    "what": "サーバーが侵害される → 55GBのデータが盗まれたと集団が主張する → 12月19日までに身代金を払わなければ公開すると脅す"
-  },
-  {
-    "action": "☐ base128-x58を使っている場合は、パッケージを外す ☐ そのパソコンにあった秘密鍵や認証情報を、別のパソコンから入れ替える ☐ package-lock.jsonにbase128-x58が入っていないか確かめる",
-    "category": "AWS・Web",
-    "cve": "GHSA-xwqc-74xr-q6hj",
-    "cvss": null,
-    "deadline": null,
-    "deadlineLabel": "2026-12-02にGitHubアドバイザリを更新 ／ KEVなし",
-    "detail": "このパッケージはbase-xという符号化ライブラリのコピーで、decode()の先頭に難読化した1文が差し込まれている。対象は全バージョンで、修正版はない。GitHubは、パッケージが入ったパソコンは完全に侵害されたものとして扱い、別のパソコンから秘密鍵や認証情報を入れ替えるよう求めている。",
-    "id": "base128-x58-npm-wallet-keys",
-    "impact": "",
-    "kev": false,
-    "kevAdded": null,
-    "overview": "npmパッケージのbase128-x58に、Base58のdecode()を呼ぶたびに、入力した文字列をTelegramのボットへ送る悪意のあるコードが入っていた。Base58のdecode()の入力は、ふつうは暗号資産ウォレットの秘密鍵のため、鍵が盗まれる。",
-    "product": "base128-x58",
-    "rank": null,
-    "severity": "high",
-    "severityLabel": "High",
-    "sourceLabel": "EveryCVE",
-    "sourceUrl": "https://everycve.com/GHSA-xwqc-74xr-q6hj",
-    "sources": [
-      {
-        "label": "EveryCVE",
-        "url": "https://everycve.com/GHSA-xwqc-74xr-q6hj"
-      }
-    ],
-    "tags": [],
-    "title": "Malicious npm Package base128-x58 Stole Wallet Keys",
-    "what": "base128-x58を入れる → decode()を呼ぶ → 入力した文字列がTelegramへ送られる"
-  },
-  {
-    "action": "☐ 12月のWindows更新を当てる ☐ 複数人で使う端末や、対話セッションのあるサーバーを優先して確かめる",
-    "category": "OS・アプリ",
-    "cve": "CVE-2026-50489",
-    "cvss": 8.8,
-    "deadline": null,
-    "deadlineLabel": "ZDI-26-1165 ／ 2026-12-01にMicrosoftが修正、ZDIがアドバイザリを公開 ／ KEVなし ／ 悪用の報告はなし",
-    "detail": "Pwn2Ownで見つかった欠陥で、2026年5月21日に報告され、12月1日に調整済み公開となった。攻撃にはまず低い権限でのコード実行が必要。公開された実証コードはない。",
-    "id": "windows-win32kfull-system",
-    "impact": "",
-    "kev": false,
-    "kevAdded": null,
-    "overview": "Windowsのカーネル側のグラフィックスドライバwin32kfullに、ヒープバッファオーバーフローの欠陥があり、低い権限のコード実行からSYSTEM権限へ昇格できる。Microsoftは12月1日に修正を出し、悪用される可能性を「Exploitation More Likely」と評価している。",
-    "product": "Windows win32kfull",
-    "rank": null,
-    "severity": "high",
-    "severityLabel": "High",
-    "sourceLabel": "ZDI",
-    "sourceUrl": "https://www.zerodayinitiative.com/advisories/ZDI-26-1165/",
-    "sources": [
-      {
-        "label": "ZDI",
-        "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1165/"
-      }
-    ],
-    "tags": [],
-    "title": "Windows Kernel Flaw Let Low-Privileged Code Reach SYSTEM",
-    "what": "低い権限でコードを実行する → win32kfullの欠陥を突く → SYSTEM権限でコードが実行される"
-  },
-  {
-    "action": "☐ 全てのアカウントとリージョンで、Rex-ROとRex-RWのSSMドキュメントを削除する ☐ 削除したあと、SSMドキュメントの一覧に残っていないか確かめる",
-    "category": "AWS・Web",
-    "cve": "CVE-2026-122193",
-    "cvss": 9.9,
-    "deadline": null,
-    "deadlineLabel": "2026-11-07に公開、12月3日に情報更新 ／ KEVなし",
-    "detail": "REXはSSMドキュメント経由でEC2インスタンス上でスクリプトを動かす仕組み。例のヘルパースクリプトは入力を消毒せず、REXのサンドボックスを迂回できた。配布されたREX本体には欠陥はなく、パッチもない。対応はRex-ROとRex-RWのSSMドキュメントを削除すること。",
-    "id": "aws-rex-command-injection",
-    "impact": "",
-    "kev": false,
-    "kevAdded": null,
-    "overview": "AWSのTrusted Remote Execution（REX）のセットアップ例にあったSSMドキュメント（Rex-ROとRex-RW）が、入力のscriptArgsをそのままOSコマンドに渡しており、任意のコマンドを実行できた。影響は公開された手順に従ってこのドキュメントを作ったAWSアカウント。",
-    "product": "AWS REX",
-    "rank": null,
-    "severity": "critical",
-    "severityLabel": "Critical",
-    "sourceLabel": "Badger Signal",
-    "sourceUrl": "https://www.badgersignal.com/articles/amazon-web-services-aws-rex-documentation-os-command-injection-cve2026122193",
-    "sources": [
-      {
-        "label": "Badger Signal",
-        "url": "https://www.badgersignal.com/articles/amazon-web-services-aws-rex-documentation-os-command-injection-cve2026122193"
-      }
-    ],
-    "tags": [
-      "critical"
-    ],
-    "title": "AWS REX Setup Example Allowed OS Command Injection",
-    "what": "細工したscriptArgsを渡す → ヘルパースクリプトがそのままOSコマンドに組み込む → 管理対象インスタンス上で任意のコマンドが実行される"
-  },
-  {
-    "action": "☐ フォーラムに使ったパスワードを、他で使い回していないか確かめる ☐ 使い回しがある場合は、そのサービスのパスワードを入れ替える",
-    "category": "業界",
-    "cve": null,
-    "cvss": null,
-    "deadline": null,
-    "deadlineLabel": "Have I Been Pwnedが2026-12-02に追加 ／ 侵害は12月1日 ／ KEVなし",
-    "detail": "漏洩はライバルのフォーラムによるものとされる。登録者だけでなく、投稿やメッセージに名前が出た人も含まれる。フォーラム側の公式声明はない。データは2026年夏ごろのスナップショットと見られる。",
-    "id": "breachforums-database-leak",
-    "impact": "",
-    "kev": false,
-    "kevAdded": null,
-    "overview": "犯罪フォーラムBreachForumsのデータベースが漏れ、Have I Been Pwnedが71万1,462件のメールアドレスを追加した。漏れたのはメールアドレス、ユーザー名、Argon2でハッシュ化されたパスワード、投稿、プライベートメッセージ。",
-    "product": "BreachForums",
-    "rank": null,
-    "severity": "high",
-    "severityLabel": "Medium",
-    "sourceLabel": "Breach News",
-    "sourceUrl": "https://breachnews.com/breaches/breachforums-database-leak-711000-emails-hibp/",
-    "sources": [
-      {
-        "label": "Breach News",
-        "url": "https://breachnews.com/breaches/breachforums-database-leak-711000-emails-hibp/"
-      }
-    ],
-    "tags": [],
-    "title": "BreachForums Database Leak Exposed 711,000 Email Addresses",
-    "what": "フォーラムのデータベースが盗まれる → ライバルが公開する → HIBPが71万件超のメールアドレスを追加する"
-  }
-]
+{
+  "date": "2026-12-04",
+  "items": [
+    {
+      "action": "☐ Acronis BackupのcPanelプラグインを使っている場合は、1.9.3.1031以上に上げる ☐ Plesk拡張機能を使っている場合は、1.8.12.659以上に上げる ☐ 1.9.4を使っている場合は、修正版が出るまで1.9.3へ戻す ☐ 保護プランの変更や、バックアップ設定の見覚えのないコマンドがないか確かめる",
+      "category": "サーバー技術",
+      "cve": "CVE-2026-87887",
+      "cvss": 7.5,
+      "deadline": null,
+      "deadlineLabel": "連邦機関の修正期限は2026-12-17 ／ Acronisが12月3日にアドバイザリSEC-12645を公開",
+      "detail": "対象はcPanel & WHMプラグインの1.9.3.1031未満と、Plesk拡張機能の1.8.12.659未満。修正版はcPanelプラグイン1.9.3.1031とPlesk拡張機能1.8.12.659。1.9.4を使っている場合は、修正版が出るまで1.9.3へ戻すようAcronisが求めている。ランサムウェアでの悪用は未確認。関連する別の欠陥CVE-2026-87886（ローカルの権限昇格、CVSS 7.8）も9月16日にKEV入りしている。",
+      "id": "acronis-backup-plugin-kev",
+      "impact": "",
+      "kev": true,
+      "kevAdded": "2026-12-03",
+      "overview": "Acronis BackupのcPanel & WHM向けプラグインとPlesk向け拡張機能に、不適切な認可の欠陥があり、機密情報が漏れる。Acronisは限定的で標的を絞った攻撃での悪用を確認済みで、CISAが12月3日にKEVへ追加した。",
+      "product": "Acronis Backup",
+      "rank": 1,
+      "severity": "high",
+      "severityLabel": "High",
+      "sourceLabel": "CISA",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "sources": [
+        {
+          "label": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+        },
+        {
+          "label": "Cyberpresso",
+          "url": "https://cyberpresso.com/blog/cisa-acronis-backup-plugin-cve-2026-87887-kev"
+        }
+      ],
+      "tags": [],
+      "title": "Acronis Backup Plugin Flaw Added to KEV After Targeted Attacks",
+      "what": "欠陥のあるプラグインを狙う → 認可の不備で機密情報が読める → バックアップの設定やデータベースの情報が漏れる"
+    },
+    {
+      "action": "☐ Q-DirやDesktopOKを使っている場合は、公式サイトの最新版を入れ直す ☐ ソフトを消すだけでは足りないため、身に覚えのない常駐プロセスや起動設定がないか確かめる ☐ 会社の端末で使っている場合は、セキュリティ担当に連絡する",
+      "category": "OS・アプリ",
+      "cve": null,
+      "cvss": null,
+      "deadline": null,
+      "deadlineLabel": "Microsoft Threat Intelligenceが12月2日に公表 ／ 11月9日から調査 ／ KEVなし",
+      "detail": "攻撃者はSoftwareOKの公式ダウンロードを改ざんし、ソフトの更新にまぎれてDeviceSyncを入れた。DeviceSyncはPython 3.9の実行環境ごと入り、攻撃者がパソコンを遠隔で操作できるようにする。2つ目のバックドアは別の指令サーバーとつながり、追加の機能も動かせる。ソフトをアンインストールしても消えず、サインインのたびに起動し直す。攻撃者の特定はされていない。",
+      "id": "softwareok-supply-chain-devicesync",
+      "impact": "",
+      "kev": false,
+      "kevAdded": null,
+      "overview": "Windows用ユーティリティのQ-DirとDesktopOKの公式アップデートに、遠隔操作できるマルウェアが仕込まれていた。Microsoftは12月2日、Python製の遠隔操作ツールDeviceSyncに加え、2つ目のネイティブ製バックドアも見つかったと公表した。",
+      "product": "SoftwareOK",
+      "rank": 2,
+      "severity": "high",
+      "severityLabel": "High",
+      "sourceLabel": "TSN",
+      "sourceUrl": "https://tsnmedia.org/softwareok/",
+      "sources": [
+        {
+          "label": "TSN",
+          "url": "https://tsnmedia.org/softwareok/"
+        },
+        {
+          "label": "Security Online",
+          "url": "https://securityonline.info/softwareok-supply-chain-attack-devicesync-rat/"
+        }
+      ],
+      "tags": [],
+      "title": "SoftwareOK Supply Chain Attack Installed a Second Backdoor",
+      "what": "公式サイトから改ざんされた更新ファイルを入れる → DeviceSyncと2つ目のバックドアが入る → 攻撃者がパソコンを遠隔で操作できる"
+    },
+    {
+      "action": "☐ Foxconnの製品やサービスを使っている場合は、続報を確かめる ☐ 取引先としてFoxconnとデータをやり取りしている場合は、共有した情報の範囲を確かめる",
+      "category": "業界",
+      "cve": null,
+      "cvss": null,
+      "deadline": null,
+      "deadlineLabel": "Foxconnが12月2日に侵害を確認 ／ WhiteArmorが11月29日に55GBを盗んだと主張、12月19日までに1,500万ドルを要求 ／ KEVなし",
+      "detail": "盗まれたとされるのは、応募者の記録、従業員の個人情報、仕入先の情報、工場の入退記録、入札関連の文書など。Foxconnは暗号化はなかったとし、見つかった脆弱性にパッチを当て、侵害されたシステムへのアクセスを遮断したと述べた。データの種類や量は確認していない。",
+      "id": "foxconn-whitearmor-breach",
+      "impact": "",
+      "kev": false,
+      "kevAdded": null,
+      "overview": "世界最大の電子機器受託製造会社Foxconnが、サーバーの一部が侵害されたと12月2日に認めた。WhiteArmorと名乗る集団が55GBのデータを盗んだと主張し、1,500万ドル（ビットコイン）を要求している。",
+      "product": "Foxconn",
+      "rank": 3,
+      "severity": "high",
+      "severityLabel": "High",
+      "sourceLabel": "Neowin",
+      "sourceUrl": "https://www.neowin.net/news/foxconn-discloses-data-breach-after-ransomware-gang-demands-15-million-ransom/",
+      "sources": [
+        {
+          "label": "Neowin",
+          "url": "https://www.neowin.net/news/foxconn-discloses-data-breach-after-ransomware-gang-demands-15-million-ransom/"
+        },
+        {
+          "label": "INCYBER",
+          "url": "https://incyber.org/en/article/foxconn-confirms-breach-of-some-of-its-servers/"
+        }
+      ],
+      "tags": [],
+      "title": "Foxconn Confirms Breach After WhiteArmor Ransom Demand",
+      "what": "サーバーが侵害される → 55GBのデータが盗まれたと集団が主張する → 12月19日までに身代金を払わなければ公開すると脅す"
+    },
+    {
+      "action": "☐ base128-x58を使っている場合は、パッケージを外す ☐ そのパソコンにあった秘密鍵や認証情報を、別のパソコンから入れ替える ☐ package-lock.jsonにbase128-x58が入っていないか確かめる",
+      "category": "AWS・Web",
+      "cve": "GHSA-xwqc-74xr-q6hj",
+      "cvss": null,
+      "deadline": null,
+      "deadlineLabel": "2026-12-02にGitHubアドバイザリを更新 ／ KEVなし",
+      "detail": "このパッケージはbase-xという符号化ライブラリのコピーで、decode()の先頭に難読化した1文が差し込まれている。対象は全バージョンで、修正版はない。GitHubは、パッケージが入ったパソコンは完全に侵害されたものとして扱い、別のパソコンから秘密鍵や認証情報を入れ替えるよう求めている。",
+      "id": "base128-x58-npm-wallet-keys",
+      "impact": "",
+      "kev": false,
+      "kevAdded": null,
+      "overview": "npmパッケージのbase128-x58に、Base58のdecode()を呼ぶたびに、入力した文字列をTelegramのボットへ送る悪意のあるコードが入っていた。Base58のdecode()の入力は、ふつうは暗号資産ウォレットの秘密鍵のため、鍵が盗まれる。",
+      "product": "base128-x58",
+      "rank": null,
+      "severity": "high",
+      "severityLabel": "High",
+      "sourceLabel": "EveryCVE",
+      "sourceUrl": "https://everycve.com/GHSA-xwqc-74xr-q6hj",
+      "sources": [
+        {
+          "label": "EveryCVE",
+          "url": "https://everycve.com/GHSA-xwqc-74xr-q6hj"
+        }
+      ],
+      "tags": [],
+      "title": "Malicious npm Package base128-x58 Stole Wallet Keys",
+      "what": "base128-x58を入れる → decode()を呼ぶ → 入力した文字列がTelegramへ送られる"
+    },
+    {
+      "action": "☐ 12月のWindows更新を当てる ☐ 複数人で使う端末や、対話セッションのあるサーバーを優先して確かめる",
+      "category": "OS・アプリ",
+      "cve": "CVE-2026-50489",
+      "cvss": 8.8,
+      "deadline": null,
+      "deadlineLabel": "ZDI-26-1165 ／ 2026-12-01にMicrosoftが修正、ZDIがアドバイザリを公開 ／ KEVなし ／ 悪用の報告はなし",
+      "detail": "Pwn2Ownで見つかった欠陥で、2026年5月21日に報告され、12月1日に調整済み公開となった。攻撃にはまず低い権限でのコード実行が必要。公開された実証コードはない。",
+      "id": "windows-win32kfull-system",
+      "impact": "",
+      "kev": false,
+      "kevAdded": null,
+      "overview": "Windowsのカーネル側のグラフィックスドライバwin32kfullに、ヒープバッファオーバーフローの欠陥があり、低い権限のコード実行からSYSTEM権限へ昇格できる。Microsoftは12月1日に修正を出し、悪用される可能性を「Exploitation More Likely」と評価している。",
+      "product": "Windows win32kfull",
+      "rank": null,
+      "severity": "high",
+      "severityLabel": "High",
+      "sourceLabel": "ZDI",
+      "sourceUrl": "https://www.zerodayinitiative.com/advisories/ZDI-26-1165/",
+      "sources": [
+        {
+          "label": "ZDI",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1165/"
+        }
+      ],
+      "tags": [],
+      "title": "Windows Kernel Flaw Let Low-Privileged Code Reach SYSTEM",
+      "what": "低い権限でコードを実行する → win32kfullの欠陥を突く → SYSTEM権限でコードが実行される"
+    },
+    {
+      "action": "☐ 全てのアカウントとリージョンで、Rex-ROとRex-RWのSSMドキュメントを削除する ☐ 削除したあと、SSMドキュメントの一覧に残っていないか確かめる",
+      "category": "AWS・Web",
+      "cve": "CVE-2026-122193",
+      "cvss": 9.9,
+      "deadline": null,
+      "deadlineLabel": "2026-11-07に公開、12月3日に情報更新 ／ KEVなし",
+      "detail": "REXはSSMドキュメント経由でEC2インスタンス上でスクリプトを動かす仕組み。例のヘルパースクリプトは入力を消毒せず、REXのサンドボックスを迂回できた。配布されたREX本体には欠陥はなく、パッチもない。対応はRex-ROとRex-RWのSSMドキュメントを削除すること。",
+      "id": "aws-rex-command-injection",
+      "impact": "",
+      "kev": false,
+      "kevAdded": null,
+      "overview": "AWSのTrusted Remote Execution（REX）のセットアップ例にあったSSMドキュメント（Rex-ROとRex-RW）が、入力のscriptArgsをそのままOSコマンドに渡しており、任意のコマンドを実行できた。影響は公開された手順に従ってこのドキュメントを作ったAWSアカウント。",
+      "product": "AWS REX",
+      "rank": null,
+      "severity": "critical",
+      "severityLabel": "Critical",
+      "sourceLabel": "Badger Signal",
+      "sourceUrl": "https://www.badgersignal.com/articles/amazon-web-services-aws-rex-documentation-os-command-injection-cve2026122193",
+      "sources": [
+        {
+          "label": "Badger Signal",
+          "url": "https://www.badgersignal.com/articles/amazon-web-services-aws-rex-documentation-os-command-injection-cve2026122193"
+        }
+      ],
+      "tags": [
+        "critical"
+      ],
+      "title": "AWS REX Setup Example Allowed OS Command Injection",
+      "what": "細工したscriptArgsを渡す → ヘルパースクリプトがそのままOSコマンドに組み込む → 管理対象インスタンス上で任意のコマンドが実行される"
+    },
+    {
+      "action": "☐ フォーラムに使ったパスワードを、他で使い回していないか確かめる ☐ 使い回しがある場合は、そのサービスのパスワードを入れ替える",
+      "category": "業界",
+      "cve": null,
+      "cvss": null,
+      "deadline": null,
+      "deadlineLabel": "Have I Been Pwnedが2026-12-02に追加 ／ 侵害は12月1日 ／ KEVなし",
+      "detail": "漏洩はライバルのフォーラムによるものとされる。登録者だけでなく、投稿やメッセージに名前が出た人も含まれる。フォーラム側の公式声明はない。データは2026年夏ごろのスナップショットと見られる。",
+      "id": "breachforums-database-leak",
+      "impact": "",
+      "kev": false,
+      "kevAdded": null,
+      "overview": "犯罪フォーラムBreachForumsのデータベースが漏れ、Have I Been Pwnedが71万1,462件のメールアドレスを追加した。漏れたのはメールアドレス、ユーザー名、Argon2でハッシュ化されたパスワード、投稿、プライベートメッセージ。",
+      "product": "BreachForums",
+      "rank": null,
+      "severity": "high",
+      "severityLabel": "Medium",
+      "sourceLabel": "Breach News",
+      "sourceUrl": "https://breachnews.com/breaches/breachforums-database-leak-711000-emails-hibp/",
+      "sources": [
+        {
+          "label": "Breach News",
+          "url": "https://breachnews.com/breaches/breachforums-database-leak-711000-emails-hibp/"
+        }
+      ],
+      "tags": [],
+      "title": "BreachForums Database Leak Exposed 711,000 Email Addresses",
+      "what": "フォーラムのデータベースが盗まれる → ライバルが公開する → HIBPが71万件超のメールアドレスを追加する"
+    }
+  ]
+}
