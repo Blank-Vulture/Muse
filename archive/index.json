@@ -1,6 +1,15 @@
 {
   "ai": [
     {
+      "date": "2026-12-13",
+      "count": 7,
+      "top": [
+        "Claude Code 2.1.346",
+        "Google AI Ultra 外部エージェント",
+        "Agent SDK サブエージェント"
+      ]
+    },
+    {
       "date": "2026-12-12",
       "count": 7,
       "top": [
@@ -83,6 +92,15 @@
     }
   ],
   "security": [
+    {
+      "date": "2026-12-13",
+      "count": 7,
+      "top": [
+        "Vite",
+        "HashiCorp HCP Terraform",
+        "Ledger"
+      ]
+    },
     {
       "date": "2026-12-12",
       "count": 7,
