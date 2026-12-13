@@ -1,6 +1,15 @@
 {
   "ai": [
     {
+      "date": "2026-12-14",
+      "count": 7,
+      "top": [
+        "Claude Duet Teamプラン",
+        "WhatsApp 外部AI",
+        "GPT-6.3 Astra 警告"
+      ]
+    },
+    {
       "date": "2026-12-13",
       "count": 7,
       "top": [
@@ -92,6 +101,15 @@
     }
   ],
   "security": [
+    {
+      "date": "2026-12-14",
+      "count": 7,
+      "top": [
+        "Vite",
+        "Microsoft ASP.NET / IIS",
+        "Salesforce / Cloudworx"
+      ]
+    },
     {
       "date": "2026-12-13",
       "count": 7,
