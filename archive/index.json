@@ -1,6 +1,15 @@
 {
   "ai": [
     {
+      "date": "2026-12-15",
+      "count": 7,
+      "top": [
+        "Claude Code 2.1.347",
+        "Claude Code 要約の先回り",
+        "Gemini agent"
+      ]
+    },
+    {
       "date": "2026-12-14",
       "count": 7,
       "top": [
@@ -101,6 +110,15 @@
     }
   ],
   "security": [
+    {
+      "date": "2026-12-15",
+      "count": 7,
+      "top": [
+        "Mitel MiCollab / MiVB SVI",
+        "Apache CXF",
+        "AWS Systems Manager"
+      ]
+    },
     {
       "date": "2026-12-14",
       "count": 7,
