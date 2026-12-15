@@ -1,6 +1,15 @@
 {
   "ai": [
     {
+      "date": "2026-12-16",
+      "count": 7,
+      "top": [
+        "Claude Code 2.1.348",
+        "エージェントのチーム規模",
+        "Sakana Code"
+      ]
+    },
+    {
       "date": "2026-12-15",
       "count": 7,
       "top": [
@@ -110,6 +119,15 @@
     }
   ],
   "security": [
+    {
+      "date": "2026-12-16",
+      "count": 7,
+      "top": [
+        "VMware vCenter Server",
+        "ONLYOFFICE Workspace",
+        "GitHub / AIコーディングエージェント"
+      ]
+    },
     {
       "date": "2026-12-15",
       "count": 7,
