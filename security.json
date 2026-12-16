@@ -1,1 +1,240 @@
-{"date": "2026-12-16", "items": [{"id": "vmware-vcenter-kev-auth-bypass", "rank": 1, "product": "VMware vCenter Server", "title": "Exploited vCenter Auth Bypass Added to KEV, Due Dec 18", "category": "サーバー技術", "severity": "critical", "severityLabel": "Critical", "cve": "CVE-2026-123903", "cvss": 9.8, "kev": true, "kevAdded": "2026-12-15", "deadlineLabel": "12月15日にKEV入り ／ 期限は12月18日 ／ 修正版あり", "action": "☐ 系統に合う修正版（9.1.2、9.0.2.0300、8.0 U3m、5.2.5）へ上げる ☐ 7.0はBroadcomへ問い合わせる ☐ 管理者アカウントとSSOまわりの侵害の形跡を確かめる", "what": "修正版へ上げる → 侵害の形跡を確かめる", "sourceLabel": "CISA", "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4367536", "deadline": null, "overview": "VMware vCenterでは、認証を迂回できる欠陥が悪用されている。CISAは12月15日にKEVへ追加し、連邦機関の期限は12月18日だ。", "detail": "欠陥はVMware Directory Serviceにある。ネットワークから届く認証なしの攻撃者が認証を迂回し、管理者アカウントの作成やSSOの秘密情報の取得につながる特権操作を実行できる可能性がある。修正版は9.1.2、9.0.2.0300、8.0 U3m、5.2.5で、7.0はBroadcomへ問い合わせる必要があると報じられている。", "impact": "", "tags": ["critical"], "sources": [{"label": "CISA", "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4367536"}, {"label": "WindowsForum", "url": "https://windowsforum.com/news/cisa-flags-exploited-vmware-vcenter-and-onlyoffice-flaws-patch-and-check-for-compromise.457081/"}]}, {"id": "onlyoffice-workspace-kev-viewstate-rce", "rank": 2, "product": "ONLYOFFICE Workspace", "title": "Exploited ONLYOFFICE ViewState RCE Added to KEV", "category": "サーバー技術", "severity": "critical", "severityLabel": "Critical", "cve": "CVE-2026-142119", "cvss": 9.8, "kev": true, "kevAdded": "2026-12-15", "deadlineLabel": "12月15日にKEV入り ／ 期限は12月18日 ／ Linux・Monoが対象", "action": "☐ 12.9.0以降（現在の12.9.1）へ上げる ☐ Node.js 24.22.1以降を用意する ☐ 外から届いていた場合は侵害の形跡を確かめる", "what": "12.9.1へ上げる → 侵害の形跡を確かめる", "sourceLabel": "Corgea", "sourceUrl": "https://corgea.com/research/cve-2026-142119-onlyoffice-workspace-mono-viewstate-rce-kev-december-2026", "deadline": null, "overview": "ONLYOFFICE Workspaceでは、認証なしでコードを実行できる欠陥が悪用されている。CISAは12月15日にKEVへ追加し、連邦機関の期限は12月18日だ。", "detail": "対象はLinuxでMonoを使う12.8.0以前だ。認証ページでViewStateの完全性を確認していないため、アカウントのない攻撃者がONLYOFFICEのサービスアカウントの権限でコマンドを実行できる。修正版は12.9.0以降で、現在の版は12.9.1だ。更新にはNode.js 24.22.1以降が要り、全利用者が再ログインする。", "impact": "", "tags": ["critical"], "sources": [{"label": "Corgea", "url": "https://corgea.com/research/cve-2026-142119-onlyoffice-workspace-mono-viewstate-rce-kev-december-2026"}, {"label": "CISA", "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4367536"}]}, {"id": "ai-hulud-agent-config-worm", "rank": 3, "product": "GitHub / AIコーディングエージェント", "title": "AI Hulud Worm Plants Agent Hooks in 400+ Repos", "category": "AWS・Web", "severity": "critical", "severityLabel": "Critical", "cve": null, "cvss": null, "kev": false, "kevAdded": null, "deadlineLabel": "12月7日に345件へ拡散 ／ 400件超 ／ まだ動いている形跡", "action": "☐ 疑わしいリポジトリをエージェントやVS Codeで開かない ☐ .github/setup.js、SessionStartフック、deploy-pipeline-actionがないか確かめる ☐ 認証情報はクリーンな端末から作り直す", "what": "開かずに確かめる → 認証情報を作り直す", "sourceLabel": "App Developer Magazine", "sourceUrl": "https://appdevelopermagazine.com/ai-hulud-worm-targets-coding-agents/", "deadline": null, "overview": "Shai-Huludの新しい形では、盗んだGitHubトークンで、所有者が信頼するリポジトリにAIコーディングエージェント用の設定が置かれた。フォルダを開くと認証情報を盗むプログラムが動く。", "detail": "12月7日の44分間で345件のリポジトリに置かれ、12月10日までに約50アカウントの400件を超えた。Claude CodeとGemini CLIのSessionStartフック、Cursorの常時有効な規則、VS Codeのフォルダを開くときのタスクが、.github/setup.jsを起動する。盗む対象にはGitHub、AWS、Azure、GCP、Kubernetes、npm、Docker、SSH、Claude Codeの認証情報が含まれる。CI向けのdeploy-pipeline-actionも作られた。送信先のドメインは12月8日から10日の間に解決できなくなったが、12月13日と14日にも暗号化された結果ファイルが見つかっており、プログラムはまだ動いているとみられる。", "impact": "", "tags": ["critical"], "sources": [{"label": "App Developer Magazine", "url": "https://appdevelopermagazine.com/ai-hulud-worm-targets-coding-agents/"}]}, {"id": "nginx-http2-gpt6-cyber-exploit", "rank": null, "product": "nginx", "title": "GPT-6 Cyber Exploits nginx HTTP/2 Flaw in Every Trial", "category": "サーバー技術", "severity": "critical", "severityLabel": "Critical", "cve": "CVE-2026-123007", "cvss": 9.2, "kev": false, "kevAdded": null, "deadlineLabel": "修正版は11月18日 ／ KEVには未入り ／ 試行回数は未公表", "action": "☐ 1.31.9か1.30.7以降へ上げる（新しい1.31.11と1.30.9も確認する） ☐ 製品に組み込まれたnginxも棚卸しする", "what": "修正版へ上げる → 組み込み分も確かめる", "sourceLabel": "OpenAI", "sourceUrl": "https://openai.com/index/dynamic-weird-machine-programming/", "deadline": null, "overview": "nginxのHTTP/2の欠陥では、OpenAIのGPT-6 Cyberが実行中の対象に合わせて攻撃を変え、すべての試行でコード実行に成功したと公表された。固定した攻撃コードはすべての実行で止まった。", "detail": "対象はCVE-2026-123007で、修正版1.31.9と1.30.7は11月18日に出ている。負荷の高いRocky Linuxの試験サーバーで、モデルは漏れたメモリとnginxのソースコードを見て次の手順を選んだ。試行回数は公表されていない。CVSSはv4.0で9.2、v3.1で8.1だ。12月15日時点でKEVには入っていない。12月9日の1.31.11と1.30.9では、さらに6件の脆弱性も修正されている。", "impact": "", "tags": ["critical"], "sources": [{"label": "OpenAI", "url": "https://openai.com/index/dynamic-weird-machine-programming/"}]}, {"id": "nemesiis-autohunt-worm", "rank": null, "product": "Microsoft ASP.NET / IIS", "title": "Self-Spreading NemesIIS Worm Hunts Unpatched IIS Servers", "category": "Microsoft", "severity": "critical", "severityLabel": "Critical", "cve": "CVE-2026-142748", "cvss": 9.8, "kev": true, "kevAdded": "2026-12-09", "deadlineLabel": "KEVの期限は12月12日 ／ ワームが自動で悪用", "action": "☐ 12月8日の.NET Frameworkの更新と12月10日のIISの更新を入れてサーバー全体を再起動する ☐ 遅れて当てた場合はASP.NETの機械鍵を作り直し、侵害の形跡を確かめる", "what": "2つの更新を入れる → 再起動する → 機械鍵を作り直す", "sourceLabel": "CinchOps", "sourceUrl": "https://cinchops.com/nemesiis-vulnerability-houston/", "deadline": null, "overview": "ASP.NETのNemesIISでは、未修正のIISサーバーを探して自動で悪用するワームが現れたと報じられている。", "detail": "CVE-2026-142748は認証なしでコードを実行できる欠陥で、KEVの期限は12月12日だった。Huntressは12月12日までに約3066組織の3395台で影響を観測したと報じられている。12月8日の.NET Frameworkの更新と12月10日のIISの更新は別々に入れる必要があり、サーバー全体の再起動が要る。遅れて当てたサーバーでは、盗まれたASP.NETの機械鍵で入り続けられるおそれがある。", "impact": "", "tags": ["critical"], "sources": [{"label": "CinchOps", "url": "https://cinchops.com/nemesiis-vulnerability-houston/"}]}, {"id": "kubernetes-apiserver-gc-token-flaws", "rank": null, "product": "Kubernetes", "title": "CRD Write Access Reaches apiserver Code Execution, GC Token Leaks", "category": "サーバー技術", "severity": "high", "severityLabel": "High", "cve": "CVE-2026-124275", "cvss": 8.0, "kev": false, "kevAdded": null, "deadlineLabel": "CVE-2026-126533も対象 ／ 修正版あり ／ EKS・AKSの情報は未確認", "action": "☐ 1.37.4、1.36.8、1.35.12のいずれかへ上げる ☐ マネージドの場合はコントロールプレーンの版と提供元の情報を確かめる ☐ CRDを書ける権限とオブジェクトを作れる権限を絞る", "what": "修正版へ上げる → 権限を絞る", "sourceLabel": "Patronum", "sourceUrl": "https://patronum.si/blog/kubernetes-apiserver-gc-token-flaws", "deadline": null, "overview": "Kubernetesでは、CRDを書ける利用者がkube-apiserverでコードを実行できる欠陥と、オブジェクトを作れる利用者が全Secretを読めるトークンを漏らせる欠陥が公表された。", "detail": "CVE-2026-124275はCVSS 8.0で、ビルドやCPUによってはapiserverの停止やコード実行につながる。CVE-2026-126533はCVSS 8.8で、ガベージコレクタのサービスアカウントトークンを攻撃者の宛先へ送らせる。修正版は1.37.4、1.36.8、1.35.12だ。12月15日時点で、EKSとAKSのセキュリティ情報にこの2件は見つからなかったと報じられている。GKEには修正済みのコントロールプレーンがある。", "impact": "", "tags": [], "sources": [{"label": "Patronum", "url": "https://patronum.si/blog/kubernetes-apiserver-gc-token-flaws"}]}, {"id": "mailbird-next-installer-malware", "rank": null, "product": "Mailbird Next", "title": "Official Mailbird Windows Installers Carried Malware", "category": "OS・アプリ", "severity": "high", "severityLabel": "High", "cve": null, "cvss": null, "kev": false, "kevAdded": null, "deadlineLabel": "Windows x64の4.38.2が対象 ／ 4.39.1以降で検出・除去", "action": "☐ 4.39.1以降へ更新して警告が出ないか確かめる ☐ 保存した4.38.2のインストーラーは使わない ☐ 検出された場合は別の端末からパスワードを変え、Windowsのクリーンインストールを検討する", "what": "更新して確かめる → 検出時は入れ直す", "sourceLabel": "The Register", "sourceUrl": "https://www.theregister.com/security/2026/12/15/mailbird-tells-windows-users-to-reinstall-os-after-malware-found-in-official-downloads/5316702", "deadline": null, "overview": "Mailbird Nextでは、公式のWindows向けインストーラーとアプリ内更新の一部が、マルウェア入りのものに置き換えられていた。", "detail": "対象はWindows x64向けの4.38.2で、正規版と同じ版番号のため、版だけでは判別できない。4.39.1以降はマルウェアを検出して警告し、見つけた部品を除く。Mailbirdは、影響を受けたパソコンではWindowsのクリーンインストールを勧めている。改変がいつ始まり、どう入り込んだかは公表されていない。", "impact": "", "tags": [], "sources": [{"label": "The Register", "url": "https://www.theregister.com/security/2026/12/15/mailbird-tells-windows-users-to-reinstall-os-after-malware-found-in-official-downloads/5316702"}]}]}
+{
+ "date": "2026-12-17",
+ "items": [
+  {
+   "id": "cisco-asa-ftd-vpn-rce-kev",
+   "rank": 1,
+   "product": "Cisco ASA / FTD",
+   "title": "Exploited VPN Flaw Gives Root on ASA and FTD Firewalls",
+   "category": "ネットワーク機器",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-131524",
+   "cvss": 10.0,
+   "kev": true,
+   "kevAdded": "2026-12-16",
+   "deadlineLabel": "12月16日にKEV入り ／ 期限は12月19日 ／ 11月から悪用",
+   "action": "☐ webvpnやIKEv2のclient-servicesが有効か確かめる ☐ 12月の修正版へ上げる ☐ 侵害の形跡を確かめる",
+   "what": "修正版へ上げる → 侵害の形跡を確かめる",
+   "sourceLabel": "BleepingComputer",
+   "sourceUrl": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+   "deadline": null,
+   "overview": "CiscoのASAとFTDでは、SSL VPNやIKEv2のRemote Access VPNを使っている機器で、認証なしの攻撃者がroot権限でコードを実行できる欠陥が悪用されている。CISAは12月16日にKEVへ追加し、連邦機関の期限は12月19日だ。",
+   "detail": "Ciscoは11月から悪用を把握していた。修正は9月の強化リリースに含まれていたが、その時点では欠陥は公表されなかった。同じ日に公表された別のSSL VPNの欠陥は9月のリリースでは直らないため、12月の修正版が要る。回避策はなく、侵害の指標は12月16日時点で公表されていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/"
+    },
+    {
+     "label": "Rapid7",
+     "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd/"
+    }
+   ]
+  },
+  {
+   "id": "fortiweb-auth-bypass-rogue-admins",
+   "rank": 2,
+   "product": "Fortinet FortiWeb",
+   "title": "Attackers Plant Backdoor Admins Through FortiWeb Bypass",
+   "category": "ネットワーク機器",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-142383",
+   "cvss": 9.8,
+   "kev": true,
+   "kevAdded": "2026-12-16",
+   "deadlineLabel": "12月16日にKEV入り ／ 期限は12月19日 ／ 修正後もアカウントが残る",
+   "action": "☐ 8.0.6、7.6.10、7.4.14、7.2.13のいずれかへ上げる ☐ 管理者アカウントを点検して知らないものを消す ☐ 機器に保存された認証情報を作り直す",
+   "what": "修正版へ上げる → 管理者アカウントを点検する",
+   "sourceLabel": "BleepingComputer",
+   "sourceUrl": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+   "deadline": null,
+   "overview": "FortiWebでは認証なしの攻撃者が管理者として操作できる欠陥が悪用され、攻撃者が管理者アカウントを作っている。CISAは12月16日にKEVへ追加し、期限は12月19日だ。",
+   "detail": "作られたアカウントは修正版へ上げても残る。観測された事例では、攻撃者がそのアカウントでSSHログインし、機器の設定全体を持ち出して保存されたパスワードを取り出し、WAFの内側のアプリへも認証していた。対象は8.0.2から8.0.5、7.6.5から7.6.9、7.4.10から7.4.13、7.2.12だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+    },
+    {
+     "label": "Lava Security",
+     "url": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild"
+    }
+   ]
+  },
+  {
+   "id": "redis-ci-compromise-signing-key",
+   "rank": 3,
+   "product": "Redis",
+   "title": "Redis CI Compromised, Package Signing Key Replaced",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月16日に公表 ／ 署名鍵を交換 ／ バックアップ8.4MBが流出",
+   "action": "☐ packages.redis.ioを使う場合は古い署名鍵を外し、新しい鍵を設定してから更新する ☐ 12月14日以降に入れたものを確かめる",
+   "what": "署名鍵を入れ替える → 入れたものを確かめる",
+   "sourceLabel": "Redis公式",
+   "sourceUrl": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+   "deadline": null,
+   "overview": "Redisでは開発とCIの仕組みが侵害され、パッケージの署名鍵が置き換えられた。第三者のサービスで買われた26件の入門向けデータベースのバックアップ8.4MBも取られた。",
+   "detail": "12月13日に試験結果のサービスへ入られ、12月14日にはGitHubのトークンが使われて秘密情報を出すワークフローが公開と内部のリポジトリに追加された。Redisは、確認した記録ではパッケージやコンテナイメージの改変は確認されていないとし、確認は続いているとしている。公式のクライアントライブラリは影響を受けていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Redis公式",
+     "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+    },
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+    }
+   ]
+  },
+  {
+   "id": "nextjs-middleware-bypass-kev",
+   "rank": null,
+   "product": "Next.js",
+   "title": "Next.js Middleware Bypass Now Exploited in the Wild",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2025-29927",
+   "cvss": 9.1,
+   "kev": true,
+   "kevAdded": "2026-12-16",
+   "deadlineLabel": "12月16日にKEV入り ／ 期限は12月19日 ／ 自前運用が対象",
+   "action": "☐ 修正版（12.3.5、13.5.9、14.2.25、15.2.3以降）へ上げる ☐ プロキシやCDNでx-middleware-subrequestを外す ☐ ログにそのヘッダーを持つ外部からのリクエストがないか確かめる",
+   "what": "修正版へ上げる → ログを確かめる",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/cisa-kev-nextjs-cve-2025-29927-argo-cd-grafana-tomcat-december-2026",
+   "deadline": null,
+   "overview": "Next.jsではミドルウェアの認証を迂回できる欠陥の悪用が確認され、12月16日にKEVへ入った。外部からx-middleware-subrequestヘッダーを送るとミドルウェアを飛ばせる。",
+   "detail": "対象は自分で運用しているNext.jsで、Vercel上の配置は自動で守られていた。修正は2025年3月に出ており、残っているのは上げていない配置だ。ミドルウェアだけでログインや権限を守っている場合は特に危ない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/cisa-kev-nextjs-cve-2025-29927-argo-cd-grafana-tomcat-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "apache-mod-rewrite-kev",
+   "rank": null,
+   "product": "Apache HTTP Server",
+   "title": "Apache mod_rewrite Flaw Joins Exploited List",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2024-38474",
+   "cvss": null,
+   "kev": true,
+   "kevAdded": "2026-12-16",
+   "deadlineLabel": "12月16日にKEV入り ／ 期限は12月19日 ／ 修正版は2.4.60",
+   "action": "☐ 2.4.60以降か、配布元のパッケージに修正が入っているか確かめる ☐ 符号化された文字に頼る書き換え規則を見直す",
+   "what": "版を確かめる → 書き換え規則を見直す",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "Apache HTTP Serverではmod_rewriteの符号化の欠陥が12月16日にKEVへ入った。期限は12月19日だ。本来届かないスクリプトを実行されたり見られたりするおそれがある。",
+   "detail": "対象は2.4.59以前で、修正版は2.4.60だ。古い欠陥に悪用の証拠が付いた形で、忘れられた配置や、配布元の修正が入っているか確かめていない配置が残っていないかを見る件だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "windows-http-sys-iis2bleed-kev",
+   "rank": null,
+   "product": "Microsoft Windows HTTP.sys",
+   "title": "Windows HTTP.sys Leak Now Exploited, Patch by Dec 19",
+   "category": "Microsoft",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-145705",
+   "cvss": 7.5,
+   "kev": true,
+   "kevAdded": "2026-12-16",
+   "deadlineLabel": "12月16日にKEV入り ／ 期限は12月19日 ／ 修正は12月8日",
+   "action": "☐ 12月8日以降の累積更新を入れて再起動する ☐ 外から届くIISを先に当てる",
+   "what": "更新を入れる → 再起動する",
+   "sourceLabel": "ForeThreat",
+   "sourceUrl": "https://forethreat.com/news/iis2bleed-cve-2026-145705-windows-http-sys-flaw-added-to-cisa-kev/",
+   "deadline": null,
+   "overview": "WindowsのHTTP.sysでは認証なしでサーバーのメモリを読める欠陥が悪用され、12月16日にKEVへ入った。期限は12月19日だ。",
+   "detail": "修正は12月8日に出ていたが、その時点では悪用は確認されていなかった。対象にはWindows Server 2019、2022、2025が含まれる。条件によってはweb.configが漏れるおそれがあると報じられている。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "ForeThreat",
+     "url": "https://forethreat.com/news/iis2bleed-cve-2026-145705-windows-http-sys-flaw-added-to-cisa-kev/"
+    },
+    {
+     "label": "WindowsForum",
+     "url": "https://windowsforum.com/news/cisa-adds-iis2bleed-and-21-other-exploited-flaws-to-kev-patch-windows-servers.457275/"
+    }
+   ]
+  },
+  {
+   "id": "veeam-service-provider-console-kev",
+   "rank": null,
+   "product": "Veeam Service Provider Console",
+   "title": "Exploited Veeam Console Flaws Expose Agent Credentials",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-58073",
+   "cvss": 9.5,
+   "kev": true,
+   "kevAdded": "2026-12-16",
+   "deadlineLabel": "12月16日にKEV入り ／ 期限は12月19日 ／ 修正版は8月に出ている",
+   "action": "☐ 9.3.0.35057以降へ上げる ☐ 外から届いていた場合はエージェントの認証情報を作り直す",
+   "what": "修正版へ上げる → 認証情報を作り直す",
+   "sourceLabel": "GrowthEngineer",
+   "sourceUrl": "https://growthengineer.ai/news/cisa-adds-21-exploited-flaws-in-one-day-from-cisco-asa-to-next-js-and-veeam",
+   "deadline": null,
+   "overview": "Veeam Service Provider Consoleでは、認証を迂回して管理対象エージェントになりすまし、その認証情報を得られる欠陥などが悪用され、12月16日にKEVへ入った。期限は12月19日だ。",
+   "detail": "もう1件は、パスの扱いの欠陥でサーバーへファイルを書けるもので、コード実行につながるおそれがある。修正版9.3.0.35057は8月に出ていた。複数の利用者を預かるコンソールでは影響が広がる。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "GrowthEngineer",
+     "url": "https://growthengineer.ai/news/cisa-adds-21-exploited-flaws-in-one-day-from-cisco-asa-to-next-js-and-veeam"
+    },
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  }
+ ]
+}
