@@ -1,0 +1,224 @@
+{
+ "date": "2026-12-18",
+ "items": [
+  {
+   "id": "barracuda-esg-command-injection-kev",
+   "rank": 1,
+   "product": "Barracuda Email Security Gateway",
+   "title": "Exploited Barracuda Gateway Flaw Gives Root, Erases Logs",
+   "category": "ネットワーク機器",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-151754",
+   "cvss": 9.2,
+   "kev": true,
+   "kevAdded": "2026-12-17",
+   "deadlineLabel": "12月17日にKEV入り ／ 期限は12月20日 ／ ログ削除を確認",
+   "action": "☐ パッチBNSF-40690が入っているか確かめる ☐ 9.1系以前は9.4.0.033へ上げる ☐ 侵害の形跡を確かめる",
+   "what": "パッチを確かめる → 侵害の形跡を見る",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "http://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+   "deadline": null,
+   "overview": "Barracuda Email Security Gatewayでは認証なしの攻撃者がOSのコマンドを実行できる欠陥が悪用され、root権限の取得や永続するファイルの設置、ログの削除が確認された。CISAは12月17日にKEVへ追加し、期限は12月20日だ。",
+   "detail": "対象は9.4.0.033より前のすべての版だ。9.2系から9.4系はパッチBNSF-40690、9.1系以前は9.4.0.033への更新が要る。パッチは攻撃者が置いたファイルや設定を消さないため、適用後も侵害の形跡を確かめる必要がある。11月のパッチでは直らない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "http://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
+    },
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "pingam-reserved-username-kev",
+   "rank": 2,
+   "product": "Ping Identity PingAM",
+   "title": "PingAM Registration Trick Grants Elevated Access",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-133146",
+   "cvss": 9.5,
+   "kev": true,
+   "kevAdded": "2026-12-17",
+   "deadlineLabel": "12月17日にKEV入り ／ 期限は12月20日 ／ 自己登録が条件",
+   "action": "☐ 最上位の領域で自己登録を公開していないか確かめる ☐ Pingの顧客向け案内で修正版を確かめる ☐ 予約された名前のアカウントがないか見る",
+   "what": "自己登録を確かめる → 修正版へ上げる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "PingAMでは予約された名前に一致するユーザー名を登録し、一時的に高い権限を得られる欠陥が悪用されている。CISAは12月17日にKEVへ追加し、期限は12月20日だ。",
+   "detail": "対象は最上位の領域で自己登録を公開している、固めていない自前運用の構成だ。PingIDMやForgeOpsを使う一部の構成も含まれる。修正版の案内は顧客向けの情報にあるため、使っている版と自己登録の公開範囲を確かめ、Pingの案内に従う必要がある。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "php-critical-security-release",
+   "rank": 3,
+   "product": "PHP",
+   "title": "PHP Fixes Five Critical Flaws, mod_php First",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-151113",
+   "cvss": 9.2,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月17日に修正版 ／ 重大5件 ／ 通常でない構成が条件",
+   "action": "☐ 8.6.1、8.5.14、8.4.29、8.3.38、8.2.37のいずれかへ上げる ☐ mod_phpを使っている場合は先に当てる ☐ 配布元のパッケージを使う場合はその修正を確かめる",
+   "what": "修正版へ上げる → mod_phpを先に見る",
+   "sourceLabel": "CloudLinux",
+   "sourceUrl": "https://cloudlinux.com/security/php-december-2026-security-releases",
+   "deadline": null,
+   "overview": "PHPでは15件の脆弱性を直す版が出た。うち5件は重大で、Apacheのモジュールとして動かす構成では認証なしでコードを実行できるおそれがある。",
+   "detail": "重大な5件はいずれも通常でない構成が条件になる。mod_phpの2件はPHP-FPMやPHP-CGIには当てはまらない。修正版は8.6.1、8.5.14、8.4.29、8.3.38、8.2.37だ。8.1以前にはPHPの開発元から修正が出ない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CloudLinux",
+     "url": "https://cloudlinux.com/security/php-december-2026-security-releases"
+    }
+   ]
+  },
+  {
+   "id": "drupal-jsonapi-data-leak-kev",
+   "rank": null,
+   "product": "Drupal core",
+   "title": "Exploited Drupal JSON:API Flaw Exposes Restricted Data",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-154269",
+   "cvss": null,
+   "kev": true,
+   "kevAdded": "2026-12-17",
+   "deadlineLabel": "12月17日にKEV入り ／ 期限は12月20日 ／ JSON:APIが対象",
+   "action": "☐ 12.0.1、11.5.1、11.4.15、10.6.24のいずれかへ上げる ☐ 上げられない場合はJSON:APIを外す",
+   "what": "修正版へ上げる → JSON:APIを確かめる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "DrupalではJSON:APIが制限されたデータへのアクセスを十分に止めていない欠陥が悪用されている。CISAは12月17日にKEVへ追加し、期限は12月20日だ。",
+   "detail": "JSON:APIを使っていないサイトは対象外だ。修正版は12.0.1、11.5.1、11.4.15、10.6.24だ。すぐに上げられない場合はJSON:APIを外す方法が示されている。Drupal 10はサポート終了後だが、今回は例外として修正が出た。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "linux-dirty-wrap-root",
+   "rank": null,
+   "product": "Linux kernel",
+   "title": "Dirty Wrap Gives Local Users Root, Exploit Is Public",
+   "category": "Linux",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-145930",
+   "cvss": 7.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月16日に公表 ／ 攻撃コード公開 ／ 配布元の修正待ちあり",
+   "action": "☐ 配布元の修正カーネルが出ているか確かめる ☐ 多人数で使うホストとコンテナのホストを先に当てる",
+   "what": "修正カーネルを確かめる → ホストを先に当てる",
+   "sourceLabel": "Kodem",
+   "sourceUrl": "https://www.kodemsecurity.com/resources/dirty-wrap-cve-2026-145930",
+   "deadline": null,
+   "overview": "Linuxカーネルでは読み取りだけできるファイルのメモリ上の写しを書き換え、一般ユーザーがrootになれる欠陥が公表された。動く攻撃コードも公開されている。",
+   "detail": "対象は4.20以降のカーネルで、配布元が古い版へ欠陥のあるコードを取り込んだ場合も含まれる。UbuntuやDebian、RHEL、Amazon Linux 2023などでroot取得が確認されたと報告されている。条件が合えばDockerコンテナからホストのrootへ出ることも示された。攻撃への利用は12月17日時点で報告されていない。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Kodem",
+     "url": "https://www.kodemsecurity.com/resources/dirty-wrap-cve-2026-145930"
+    }
+   ]
+  },
+  {
+   "id": "aws-kiro-crew-sandbox-escape",
+   "rank": null,
+   "product": "AWS Kiro Crew",
+   "title": "Crafted Content Escapes Kiro Crew Agent Sandbox",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-149931",
+   "cvss": 9.6,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月16日に公表 ／ 0.8.0で修正 ／ 認証情報の作り直し",
+   "action": "☐ 0.8.0以降へ上げる ☐ 古い版を使っていた場合は署名鍵と届く認証情報を作り直す",
+   "what": "更新する → 認証情報を作り直す",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/kiro-crew-cve-2026-149931-workflow-sandbox-escape-gateway-rce-december-2026",
+   "deadline": null,
+   "overview": "AWSのKiro Crewでは外部の内容を読んだエージェントが細工されたワークフローを実行し、サンドボックスの外でゲートウェイのアカウントとしてコマンドを実行できる欠陥が公表された。",
+   "detail": "対象は0.8.0より前の版だ。修正は0.8.0に入っている。古い版を使っていた場合は、更新に加えてダッシュボードの署名鍵と、ゲートウェイのアカウントから届く認証情報を作り直すようAWSが求めている。悪用の確認は公表されていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/kiro-crew-cve-2026-149931-workflow-sandbox-escape-gateway-rce-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "oracle24shell-preauth-rce",
+   "rank": null,
+   "product": "Oracle Database",
+   "title": "Oracle24Shell: Pre-Auth RCE in XML DB",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-127507",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月15日に修正 ／ 認証なしRCE ／ 悪用は未確認",
+   "action": "☐ 19.33、23.26.4、または21c向け12月更新を当てる ☐ 直すまでは1521番ポートへの接続元を絞る",
+   "what": "12月更新を当てる → 接続元を絞る",
+   "sourceLabel": "Orca",
+   "sourceUrl": "https://orca.security/resources/blog/cve-2026-127507-oracle24shell-24-year-old-oracle-database-flaw-enables-pre-auth-remote-code-execution/",
+   "deadline": null,
+   "overview": "Oracle Databaseでは認証前の攻撃者がXML DBの処理の欠陥を使い、oracleアカウントでコマンドを実行できるおそれがある。同じコードは2002年の版までさかのぼると報告されている。",
+   "detail": "対象は19.3から19.32、21.3から21.24、23.4.0から23.26.3だ。修正は19.33、23.26.4、21c向けの12月の更新にある。悪用の確認は12月16日時点で報告されておらず、KEVにも入っていない。直すまでは1521番ポートへの接続元を絞る。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Orca",
+     "url": "https://orca.security/resources/blog/cve-2026-127507-oracle24shell-24-year-old-oracle-database-flaw-enables-pre-auth-remote-code-execution/"
+    }
+   ]
+  }
+ ]
+}

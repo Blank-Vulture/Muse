@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-18",
+   "count": 7,
+   "top": [
+    "Claude Code 2.1.352",
+    "4州のAI提訴",
+    "Gemini Live 1"
+   ]
+  },
+  {
    "date": "2026-12-17",
    "count": 7,
    "top": [
@@ -128,6 +137,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-18",
+   "count": 7,
+   "top": [
+    "Barracuda Email Security Gateway",
+    "Ping Identity PingAM",
+    "PHP"
+   ]
+  },
   {
    "date": "2026-12-17",
    "count": 7,
