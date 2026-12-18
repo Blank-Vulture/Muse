@@ -1,222 +1,214 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "items": [
   {
-   "id": "barracuda-esg-command-injection-kev",
+   "id": "mitel-micollab-kev-eight",
    "rank": 1,
-   "product": "Barracuda Email Security Gateway",
-   "title": "Exploited Barracuda Gateway Flaw Gives Root, Erases Logs",
+   "product": "Mitel MiCollab / MiVoice",
+   "title": "Eight Exploited Mitel Flaws Enter KEV, Due Dec. 21",
    "category": "ネットワーク機器",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-151754",
-   "cvss": 9.2,
+   "cve": "CVE-2026-146868",
+   "cvss": 9.9,
    "kev": true,
-   "kevAdded": "2026-12-17",
-   "deadlineLabel": "12月17日にKEV入り ／ 期限は12月20日 ／ ログ削除を確認",
-   "action": "☐ パッチBNSF-40690が入っているか確かめる ☐ 9.1系以前は9.4.0.033へ上げる ☐ 侵害の形跡を確かめる",
-   "what": "パッチを確かめる → 侵害の形跡を見る",
-   "sourceLabel": "The Hacker News",
-   "sourceUrl": "http://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+   "kevAdded": "2026-12-18",
+   "deadlineLabel": "12月18日にKEV入り ／ 期限は12月21日 ／ 8件が悪用済み",
+   "action": "☐ MiCollab 10.3 HF1（10.3.0.105）以降へ上げる ☐ MiVB SVIはR2.1.0.9-6以降へ上げる ☐ 侵害の形跡を確かめる",
+   "what": "修正版へ上げる → 侵害の形跡を見る",
+   "sourceLabel": "Carthage Electronics",
+   "sourceUrl": "https://carthageelectronics.com/december-18-2026-cve-threat-brief/",
    "deadline": null,
-   "overview": "Barracuda Email Security Gatewayでは認証なしの攻撃者がOSのコマンドを実行できる欠陥が悪用され、root権限の取得や永続するファイルの設置、ログの削除が確認された。CISAは12月17日にKEVへ追加し、期限は12月20日だ。",
-   "detail": "対象は9.4.0.033より前のすべての版だ。9.2系から9.4系はパッチBNSF-40690、9.1系以前は9.4.0.033への更新が要る。パッチは攻撃者が置いたファイルや設定を消さないため、適用後も侵害の形跡を確かめる必要がある。11月のパッチでは直らない。",
+   "overview": "Mitel MiCollabとMiVoiceでは、悪用が確認された8件の脆弱性が12月18日にKEVへ追加された。期限は12月21日だ。",
+   "detail": "最も深刻な件はCVSS 9.9の危険なファイルのアップロードで、MiCollabとMiVoiceの両方に影響する。ほかにもOSのコマンド実行やSQLインジェクションなどが含まれる。Mitelの案内MISA-2026-0015で修正版を確かめる必要がある。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "The Hacker News",
-     "url": "http://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
-    },
-    {
-     "label": "CISA",
-     "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+     "label": "Carthage Electronics",
+     "url": "https://carthageelectronics.com/december-18-2026-cve-threat-brief/"
     }
    ]
   },
   {
-   "id": "pingam-reserved-username-kev",
+   "id": "servicenow-ai-platform-sandbox-escape",
    "rank": 2,
-   "product": "Ping Identity PingAM",
-   "title": "PingAM Registration Trick Grants Elevated Access",
+   "product": "ServiceNow AI Platform",
+   "title": "Exploited Sandbox Escape Allows Unauthenticated Code Execution",
    "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-133146",
-   "cvss": 9.5,
-   "kev": true,
-   "kevAdded": "2026-12-17",
-   "deadlineLabel": "12月17日にKEV入り ／ 期限は12月20日 ／ 自己登録が条件",
-   "action": "☐ 最上位の領域で自己登録を公開していないか確かめる ☐ Pingの顧客向け案内で修正版を確かめる ☐ 予約された名前のアカウントがないか見る",
-   "what": "自己登録を確かめる → 修正版へ上げる",
-   "sourceLabel": "CISA",
-   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-   "deadline": null,
-   "overview": "PingAMでは予約された名前に一致するユーザー名を登録し、一時的に高い権限を得られる欠陥が悪用されている。CISAは12月17日にKEVへ追加し、期限は12月20日だ。",
-   "detail": "対象は最上位の領域で自己登録を公開している、固めていない自前運用の構成だ。PingIDMやForgeOpsを使う一部の構成も含まれる。修正版の案内は顧客向けの情報にあるため、使っている版と自己登録の公開範囲を確かめ、Pingの案内に従う必要がある。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "CISA",
-     "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
-    }
-   ]
-  },
-  {
-   "id": "php-critical-security-release",
-   "rank": 3,
-   "product": "PHP",
-   "title": "PHP Fixes Five Critical Flaws, mod_php First",
-   "category": "AWS・Web",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-151113",
-   "cvss": 9.2,
+   "cve": "CVE-2026-138442",
+   "cvss": 9.3,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月17日に修正版 ／ 重大5件 ／ 通常でない構成が条件",
-   "action": "☐ 8.6.1、8.5.14、8.4.29、8.3.38、8.2.37のいずれかへ上げる ☐ mod_phpを使っている場合は先に当てる ☐ 配布元のパッケージを使う場合はその修正を確かめる",
-   "what": "修正版へ上げる → mod_phpを先に見る",
-   "sourceLabel": "CloudLinux",
-   "sourceUrl": "https://cloudlinux.com/security/php-december-2026-security-releases",
+   "deadlineLabel": "12月17日に公表 ／ 限られた悪用を確認 ／ 回避策なし",
+   "action": "☐ 自前運用のインスタンスに修正パッチを当てる ☐ KB3241765で対象の版を確かめる ☐ 認証なしのスクリプト実行がないか見る",
+   "what": "修正パッチを当てる → 実行記録を見る",
+   "sourceLabel": "Kyberkit",
+   "sourceUrl": "https://kyberkit.com/en/articles/servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited",
    "deadline": null,
-   "overview": "PHPでは15件の脆弱性を直す版が出た。うち5件は重大で、Apacheのモジュールとして動かす構成では認証なしでコードを実行できるおそれがある。",
-   "detail": "重大な5件はいずれも通常でない構成が条件になる。mod_phpの2件はPHP-FPMやPHP-CGIには当てはまらない。修正版は8.6.1、8.5.14、8.4.29、8.3.38、8.2.37だ。8.1以前にはPHPの開発元から修正が出ない。",
+   "overview": "ServiceNow AI Platformでは、認証なしの攻撃者がスクリプトの制限を抜けて任意のコードを実行できる欠陥が公表された。修正前に限られた悪用があったとされる。",
+   "detail": "対象はYokohama、Zurich、Australia、Brazilの各系統で、修正パッチより前の版だ。ServiceNowが運用するインスタンスは更新済みだが、自前運用では自分で当てる必要がある。回避策は示されていない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "CloudLinux",
-     "url": "https://cloudlinux.com/security/php-december-2026-security-releases"
+     "label": "Kyberkit",
+     "url": "https://kyberkit.com/en/articles/servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited"
     }
    ]
   },
   {
-   "id": "drupal-jsonapi-data-leak-kev",
-   "rank": null,
-   "product": "Drupal core",
-   "title": "Exploited Drupal JSON:API Flaw Exposes Restricted Data",
-   "category": "AWS・Web",
+   "id": "sonicwall-sma1000-auth-bypass",
+   "rank": 3,
+   "product": "SonicWall SMA 1000",
+   "title": "Suspected Attacks Target SMA 1000 Auth Bypass",
+   "category": "ネットワーク機器",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-154269",
-   "cvss": null,
-   "kev": true,
-   "kevAdded": "2026-12-17",
-   "deadlineLabel": "12月17日にKEV入り ／ 期限は12月20日 ／ JSON:APIが対象",
-   "action": "☐ 12.0.1、11.5.1、11.4.15、10.6.24のいずれかへ上げる ☐ 上げられない場合はJSON:APIを外す",
-   "what": "修正版へ上げる → JSON:APIを確かめる",
-   "sourceLabel": "CISA",
-   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "cve": "CVE-2026-152654",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月17日に公表 ／ 悪用の試みが疑われる ／ 12.4系が対象",
+   "action": "☐ 12.4.3-04052以降へ上げる ☐ 直すまでは8443番と22番への接続元を絞る",
+   "what": "修正版へ上げる → 管理画面への接続を絞る",
+   "sourceLabel": "Ostorlab",
+   "sourceUrl": "https://blog.ostorlab.co/sonicwall-sma-1000-auth-bypass-cve-2026-152654.html",
    "deadline": null,
-   "overview": "DrupalではJSON:APIが制限されたデータへのアクセスを十分に止めていない欠陥が悪用されている。CISAは12月17日にKEVへ追加し、期限は12月20日だ。",
-   "detail": "JSON:APIを使っていないサイトは対象外だ。修正版は12.0.1、11.5.1、11.4.15、10.6.24だ。すぐに上げられない場合はJSON:APIを外す方法が示されている。Drupal 10はサポート終了後だが、今回は例外として修正が出た。",
+   "overview": "SonicWall SMA 1000では、管理画面のREST APIで認証を回避できる欠陥が公表された。悪用の試みが疑われているが、顧客環境での侵害は確認されていない。",
+   "detail": "対象は6210、7210、8200vで12.4.3-03670以前の12.4系だ。12.5系とSMA 100シリーズは対象外だ。修正版は12.4.3-04052で、管理画面とSSHへの接続元を絞ることも求められている。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "CISA",
-     "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+     "label": "Ostorlab",
+     "url": "https://blog.ostorlab.co/sonicwall-sma-1000-auth-bypass-cve-2026-152654.html"
     }
    ]
   },
   {
-   "id": "linux-dirty-wrap-root",
+   "id": "acronis-backup-cpanel-kev",
    "rank": null,
-   "product": "Linux kernel",
-   "title": "Dirty Wrap Gives Local Users Root, Exploit Is Public",
-   "category": "Linux",
+   "product": "Acronis Backup for cPanel & WHM",
+   "title": "Two Exploited Acronis Backup Flaws Enter KEV",
+   "category": "サーバー技術",
    "severity": "high",
    "severityLabel": "High",
-   "cve": "CVE-2026-145930",
-   "cvss": 7.8,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月16日に公表 ／ 攻撃コード公開 ／ 配布元の修正待ちあり",
-   "action": "☐ 配布元の修正カーネルが出ているか確かめる ☐ 多人数で使うホストとコンテナのホストを先に当てる",
-   "what": "修正カーネルを確かめる → ホストを先に当てる",
-   "sourceLabel": "Kodem",
-   "sourceUrl": "https://www.kodemsecurity.com/resources/dirty-wrap-cve-2026-145930",
+   "cve": "CVE-2026-152079",
+   "cvss": 8.8,
+   "kev": true,
+   "kevAdded": "2026-12-18",
+   "deadlineLabel": "12月18日にKEV入り ／ 期限は2027年1月1日 ／ 権限昇格",
+   "action": "☐ プラグインを1.9.3.1039へ上げる ☐ Agent C26.11と組み合わせる ☐ Linuxホストの侵害の形跡を確かめる",
+   "what": "修正版へ上げる → ホストを確かめる",
+   "sourceLabel": "Carthage Electronics",
+   "sourceUrl": "https://carthageelectronics.com/december-18-2026-cve-threat-brief/",
    "deadline": null,
-   "overview": "Linuxカーネルでは読み取りだけできるファイルのメモリ上の写しを書き換え、一般ユーザーがrootになれる欠陥が公表された。動く攻撃コードも公開されている。",
-   "detail": "対象は4.20以降のカーネルで、配布元が古い版へ欠陥のあるコードを取り込んだ場合も含まれる。UbuntuやDebian、RHEL、Amazon Linux 2023などでroot取得が確認されたと報告されている。条件が合えばDockerコンテナからホストのrootへ出ることも示された。攻撃への利用は12月17日時点で報告されていない。",
+   "overview": "Acronis BackupのcPanelとWHM向けプラグインでは、権限を上げられる2件の欠陥が悪用され、12月18日にKEVへ追加された。",
+   "detail": "2件ともCVSS 8.8で、OSのコマンド実行と不適切な認可が原因だ。限られた標的型の攻撃で使われたとされる。修正はプラグイン1.9.3.1039とAgent C26.11の組み合わせで、期限は2027年1月1日だ。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "Kodem",
-     "url": "https://www.kodemsecurity.com/resources/dirty-wrap-cve-2026-145930"
+     "label": "Carthage Electronics",
+     "url": "https://carthageelectronics.com/december-18-2026-cve-threat-brief/"
     }
    ]
   },
   {
-   "id": "aws-kiro-crew-sandbox-escape",
+   "id": "microsoft-purview-dataverse-critical",
    "rank": null,
-   "product": "AWS Kiro Crew",
-   "title": "Crafted Content Escapes Kiro Crew Agent Sandbox",
-   "category": "AWS・Web",
+   "product": "Microsoft Purview / Dataverse",
+   "title": "Microsoft Fixes Critical Purview and Dataverse Flaws in Service",
+   "category": "Microsoft",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-149931",
-   "cvss": 9.6,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月16日に公表 ／ 0.8.0で修正 ／ 認証情報の作り直し",
-   "action": "☐ 0.8.0以降へ上げる ☐ 古い版を使っていた場合は署名鍵と届く認証情報を作り直す",
-   "what": "更新する → 認証情報を作り直す",
-   "sourceLabel": "Corgea",
-   "sourceUrl": "https://corgea.com/research/kiro-crew-cve-2026-149931-workflow-sandbox-escape-gateway-rce-december-2026",
-   "deadline": null,
-   "overview": "AWSのKiro Crewでは外部の内容を読んだエージェントが細工されたワークフローを実行し、サンドボックスの外でゲートウェイのアカウントとしてコマンドを実行できる欠陥が公表された。",
-   "detail": "対象は0.8.0より前の版だ。修正は0.8.0に入っている。古い版を使っていた場合は、更新に加えてダッシュボードの署名鍵と、ゲートウェイのアカウントから届く認証情報を作り直すようAWSが求めている。悪用の確認は公表されていない。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Corgea",
-     "url": "https://corgea.com/research/kiro-crew-cve-2026-149931-workflow-sandbox-escape-gateway-rce-december-2026"
-    }
-   ]
-  },
-  {
-   "id": "oracle24shell-preauth-rce",
-   "rank": null,
-   "product": "Oracle Database",
-   "title": "Oracle24Shell: Pre-Auth RCE in XML DB",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-127507",
+   "cve": "CVE-2026-125148",
    "cvss": 9.8,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月15日に修正 ／ 認証なしRCE ／ 悪用は未確認",
-   "action": "☐ 19.33、23.26.4、または21c向け12月更新を当てる ☐ 直すまでは1521番ポートへの接続元を絞る",
-   "what": "12月更新を当てる → 接続元を絞る",
-   "sourceLabel": "Orca",
-   "sourceUrl": "https://orca.security/resources/blog/cve-2026-127507-oracle24shell-24-year-old-oracle-database-flaw-enables-pre-auth-remote-code-execution/",
+   "deadlineLabel": "12月17日に公表 ／ サービス側で修正済み ／ 対応は不要",
+   "action": "☐ 利用者側の更新は不要であることを確かめる",
+   "what": "対応不要を確認する",
+   "sourceLabel": "TrustyCrouton",
+   "sourceUrl": "https://trustycrouton.com/blog/purview-dataverse-cve-2026-125148/",
    "deadline": null,
-   "overview": "Oracle Databaseでは認証前の攻撃者がXML DBの処理の欠陥を使い、oracleアカウントでコマンドを実行できるおそれがある。同じコードは2002年の版までさかのぼると報告されている。",
-   "detail": "対象は19.3から19.32、21.3から21.24、23.4.0から23.26.3だ。修正は19.33、23.26.4、21c向けの12月の更新にある。悪用の確認は12月16日時点で報告されておらず、KEVにも入っていない。直すまでは1521番ポートへの接続元を絞る。",
+   "overview": "Microsoft Purviewでは認証を偽って権限を上げられる欠陥、DataverseではSQLインジェクションで権限を上げられる欠陥が公表された。どちらもサービス側で修正済みだ。",
+   "detail": "Purviewの件はCVSS 9.8、Dataverseの件はCVSS 9.3だ。Microsoftは悪用も公表もなかったとし、利用者が当てる更新はないとしている。いつ見つけて直したかは示されていない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Orca",
-     "url": "https://orca.security/resources/blog/cve-2026-127507-oracle24shell-24-year-old-oracle-database-flaw-enables-pre-auth-remote-code-execution/"
+     "label": "TrustyCrouton",
+     "url": "https://trustycrouton.com/blog/purview-dataverse-cve-2026-125148/"
+    }
+   ]
+  },
+  {
+   "id": "redis-breach-signing-key-replaced",
+   "rank": null,
+   "product": "Redis",
+   "title": "Redis Says No Software Was Modified, Signing Keys Replaced",
+   "category": "サーバー技術",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月17日に更新 ／ ソフトウェアの改変なし ／ 署名鍵を交換",
+   "action": "☐ packages.redis.ioから入れる場合は新しい署名鍵へ替える ☐ 12月14日以降に入れた場合は案内を確かめる",
+   "what": "署名鍵を替える → 導入時期を確かめる",
+   "sourceLabel": "UrduPoint",
+   "sourceUrl": "https://www.urdupoint.com/technology/en/detail/cybersecurity/redis-security-incident-no-software-was-modified-signing-keys-replaced-8288.html",
+   "deadline": null,
+   "overview": "Redisでは開発環境への侵入について、ソフトウェアは改変されなかったとする確認結果が出た。予防としてパッケージの署名鍵は交換された。",
+   "detail": "攻撃者は盗んだGitHubトークンで悪意のあるワークフローを追加し、26件のデータベースのバックアップ8.4MBを持ち出した。packages.redis.ioから入れる場合は、次回の導入や更新の前に新しい署名鍵を設定する必要がある。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "UrduPoint",
+     "url": "https://www.urdupoint.com/technology/en/detail/cybersecurity/redis-security-incident-no-software-was-modified-signing-keys-replaced-8288.html"
+    }
+   ]
+  },
+  {
+   "id": "ai-assisted-kev-old-flaws",
+   "rank": null,
+   "product": "Next.js / Apache / Argo CDほか",
+   "title": "AI-Assisted Campaigns Push Old Web Flaws Into KEV",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": true,
+   "kevAdded": "2026-12-17",
+   "deadlineLabel": "KEVへ追加 ／ AIを使った攻撃と関連 ／ 古い欠陥が中心",
+   "action": "☐ Next.js、Apache、Tomcat、Argo CDの未修正版が残っていないか確かめる",
+   "what": "古い未修正版を探す",
+   "sourceLabel": "Network Security Magazine",
+   "sourceUrl": "https://www.network-security-magazine.com/network-security/top-network-security-news/cisa-kev-21-flaws-pingam-barracuda-drupal-ai-campaigns/",
+   "deadline": null,
+   "overview": "AIを使った攻撃と関連する古い脆弱性が、まとめてKEVへ追加された。Next.jsやApache HTTP Server、Tomcat、Argo CDなどが含まれる。",
+   "detail": "追加された件の多くは2022年から2025年の既知の欠陥で、新しい欠陥ではない。イタリアのCSIRTが報告したAIを使った攻撃の流れを受けたものだ。古い版を残したままのWeb基盤が狙われている。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Network Security Magazine",
+     "url": "https://www.network-security-magazine.com/network-security/top-network-security-news/cisa-kev-21-flaws-pingam-barracuda-drupal-ai-campaigns/"
     }
    ]
   }

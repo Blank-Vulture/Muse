@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-19",
+   "count": 7,
+   "top": [
+    "Claude Code 2.1.353",
+    "Mistral 5 Nano/Flash",
+    "acumenのスキル評価"
+   ]
+  },
+  {
    "date": "2026-12-18",
    "count": 7,
    "top": [
@@ -137,6 +146,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-19",
+   "count": 7,
+   "top": [
+    "Mitel MiCollab / MiVoice",
+    "ServiceNow AI Platform",
+    "SonicWall SMA 1000"
+   ]
+  },
   {
    "date": "2026-12-18",
    "count": 7,
