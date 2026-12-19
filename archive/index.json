@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-20",
+   "count": 7,
+   "top": [
+    "Claude Code auto mode",
+    "Gemini Helium",
+    "Codexの判断と確認"
+   ]
+  },
+  {
    "date": "2026-12-19",
    "count": 7,
    "top": [
@@ -146,6 +155,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-20",
+   "count": 7,
+   "top": [
+    "Microsoft .NET / IIS",
+    "Linux kernel",
+    "GitHub / Claude Code・Codex"
+   ]
+  },
   {
    "date": "2026-12-19",
    "count": 7,

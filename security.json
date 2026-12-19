@@ -1,214 +1,218 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "items": [
   {
-   "id": "mitel-micollab-kev-eight",
+   "id": "microsoft-nemesiis-ransomware-22h",
    "rank": 1,
-   "product": "Mitel MiCollab / MiVoice",
-   "title": "Eight Exploited Mitel Flaws Enter KEV, Due Dec. 21",
-   "category": "ネットワーク機器",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-146868",
-   "cvss": 9.9,
-   "kev": true,
-   "kevAdded": "2026-12-18",
-   "deadlineLabel": "12月18日にKEV入り ／ 期限は12月21日 ／ 8件が悪用済み",
-   "action": "☐ MiCollab 10.3 HF1（10.3.0.105）以降へ上げる ☐ MiVB SVIはR2.1.0.9-6以降へ上げる ☐ 侵害の形跡を確かめる",
-   "what": "修正版へ上げる → 侵害の形跡を見る",
-   "sourceLabel": "Carthage Electronics",
-   "sourceUrl": "https://carthageelectronics.com/december-18-2026-cve-threat-brief/",
-   "deadline": null,
-   "overview": "Mitel MiCollabとMiVoiceでは、悪用が確認された8件の脆弱性が12月18日にKEVへ追加された。期限は12月21日だ。",
-   "detail": "最も深刻な件はCVSS 9.9の危険なファイルのアップロードで、MiCollabとMiVoiceの両方に影響する。ほかにもOSのコマンド実行やSQLインジェクションなどが含まれる。Mitelの案内MISA-2026-0015で修正版を確かめる必要がある。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Carthage Electronics",
-     "url": "https://carthageelectronics.com/december-18-2026-cve-threat-brief/"
-    }
-   ]
-  },
-  {
-   "id": "servicenow-ai-platform-sandbox-escape",
-   "rank": 2,
-   "product": "ServiceNow AI Platform",
-   "title": "Exploited Sandbox Escape Allows Unauthenticated Code Execution",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-138442",
-   "cvss": 9.3,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月17日に公表 ／ 限られた悪用を確認 ／ 回避策なし",
-   "action": "☐ 自前運用のインスタンスに修正パッチを当てる ☐ KB3241765で対象の版を確かめる ☐ 認証なしのスクリプト実行がないか見る",
-   "what": "修正パッチを当てる → 実行記録を見る",
-   "sourceLabel": "Kyberkit",
-   "sourceUrl": "https://kyberkit.com/en/articles/servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited",
-   "deadline": null,
-   "overview": "ServiceNow AI Platformでは、認証なしの攻撃者がスクリプトの制限を抜けて任意のコードを実行できる欠陥が公表された。修正前に限られた悪用があったとされる。",
-   "detail": "対象はYokohama、Zurich、Australia、Brazilの各系統で、修正パッチより前の版だ。ServiceNowが運用するインスタンスは更新済みだが、自前運用では自分で当てる必要がある。回避策は示されていない。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Kyberkit",
-     "url": "https://kyberkit.com/en/articles/servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited"
-    }
-   ]
-  },
-  {
-   "id": "sonicwall-sma1000-auth-bypass",
-   "rank": 3,
-   "product": "SonicWall SMA 1000",
-   "title": "Suspected Attacks Target SMA 1000 Auth Bypass",
-   "category": "ネットワーク機器",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-152654",
-   "cvss": 9.8,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月17日に公表 ／ 悪用の試みが疑われる ／ 12.4系が対象",
-   "action": "☐ 12.4.3-04052以降へ上げる ☐ 直すまでは8443番と22番への接続元を絞る",
-   "what": "修正版へ上げる → 管理画面への接続を絞る",
-   "sourceLabel": "Ostorlab",
-   "sourceUrl": "https://blog.ostorlab.co/sonicwall-sma-1000-auth-bypass-cve-2026-152654.html",
-   "deadline": null,
-   "overview": "SonicWall SMA 1000では、管理画面のREST APIで認証を回避できる欠陥が公表された。悪用の試みが疑われているが、顧客環境での侵害は確認されていない。",
-   "detail": "対象は6210、7210、8200vで12.4.3-03670以前の12.4系だ。12.5系とSMA 100シリーズは対象外だ。修正版は12.4.3-04052で、管理画面とSSHへの接続元を絞ることも求められている。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Ostorlab",
-     "url": "https://blog.ostorlab.co/sonicwall-sma-1000-auth-bypass-cve-2026-152654.html"
-    }
-   ]
-  },
-  {
-   "id": "acronis-backup-cpanel-kev",
-   "rank": null,
-   "product": "Acronis Backup for cPanel & WHM",
-   "title": "Two Exploited Acronis Backup Flaws Enter KEV",
-   "category": "サーバー技術",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": "CVE-2026-152079",
-   "cvss": 8.8,
-   "kev": true,
-   "kevAdded": "2026-12-18",
-   "deadlineLabel": "12月18日にKEV入り ／ 期限は2027年1月1日 ／ 権限昇格",
-   "action": "☐ プラグインを1.9.3.1039へ上げる ☐ Agent C26.11と組み合わせる ☐ Linuxホストの侵害の形跡を確かめる",
-   "what": "修正版へ上げる → ホストを確かめる",
-   "sourceLabel": "Carthage Electronics",
-   "sourceUrl": "https://carthageelectronics.com/december-18-2026-cve-threat-brief/",
-   "deadline": null,
-   "overview": "Acronis BackupのcPanelとWHM向けプラグインでは、権限を上げられる2件の欠陥が悪用され、12月18日にKEVへ追加された。",
-   "detail": "2件ともCVSS 8.8で、OSのコマンド実行と不適切な認可が原因だ。限られた標的型の攻撃で使われたとされる。修正はプラグイン1.9.3.1039とAgent C26.11の組み合わせで、期限は2027年1月1日だ。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "Carthage Electronics",
-     "url": "https://carthageelectronics.com/december-18-2026-cve-threat-brief/"
-    }
-   ]
-  },
-  {
-   "id": "microsoft-purview-dataverse-critical",
-   "rank": null,
-   "product": "Microsoft Purview / Dataverse",
-   "title": "Microsoft Fixes Critical Purview and Dataverse Flaws in Service",
+   "product": "Microsoft .NET / IIS",
+   "title": "NemesIIS Exploitation Reaches Ransomware in About 22 Hours",
    "category": "Microsoft",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-125148",
+   "cve": "CVE-2026-142748",
    "cvss": 9.8,
-   "kev": false,
+   "kev": true,
    "kevAdded": null,
-   "deadlineLabel": "12月17日に公表 ／ サービス側で修正済み ／ 対応は不要",
-   "action": "☐ 利用者側の更新は不要であることを確かめる",
-   "what": "対応不要を確認する",
-   "sourceLabel": "TrustyCrouton",
-   "sourceUrl": "https://trustycrouton.com/blog/purview-dataverse-cve-2026-125148/",
+   "deadlineLabel": "12月19日に続報 ／ ランサムウェアを確認 ／ 再起動していないと残る",
+   "action": "☐ 12月8日の.NET更新と再起動の両方を確かめる ☐ IISのログとWebルートで侵害の形跡を見る ☐ 露出していた場合はmachine keyを替える",
+   "what": "更新と再起動を確認する → 鍵を替える",
+   "sourceLabel": "Carthage Electronics",
+   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
    "deadline": null,
-   "overview": "Microsoft Purviewでは認証を偽って権限を上げられる欠陥、DataverseではSQLインジェクションで権限を上げられる欠陥が公表された。どちらもサービス側で修正済みだ。",
-   "detail": "Purviewの件はCVSS 9.8、Dataverseの件はCVSS 9.3だ。Microsoftは悪用も公表もなかったとし、利用者が当てる更新はないとしている。いつ見つけて直したかは示されていない。",
+   "overview": "Microsoft .NETとIISの欠陥NemesIISでは、侵入から約22時間でランサムウェアの暗号化を試みた事例が報告された。",
+   "detail": "12月8日の更新を入れても再起動していないサーバーでは、脆弱なコードが残る。攻撃者はASP.NETのmachine keyも探しており、後から入り直す手がかりになり得る。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "TrustyCrouton",
-     "url": "https://trustycrouton.com/blog/purview-dataverse-cve-2026-125148/"
+     "label": "Carthage Electronics",
+     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
     }
    ]
   },
   {
-   "id": "redis-breach-signing-key-replaced",
-   "rank": null,
-   "product": "Redis",
-   "title": "Redis Says No Software Was Modified, Signing Keys Replaced",
-   "category": "サーバー技術",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": null,
-   "cvss": null,
+   "id": "linux-kernel-tcp-uaf-no-mptcp",
+   "rank": 2,
+   "product": "Linux kernel",
+   "title": "Linux TCP Flaw Triggers Without Multipath TCP",
+   "category": "Linux・モバイル",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-98432",
+   "cvss": 9.8,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月17日に更新 ／ ソフトウェアの改変なし ／ 署名鍵を交換",
-   "action": "☐ packages.redis.ioから入れる場合は新しい署名鍵へ替える ☐ 12月14日以降に入れた場合は案内を確かめる",
-   "what": "署名鍵を替える → 導入時期を確かめる",
-   "sourceLabel": "UrduPoint",
-   "sourceUrl": "https://www.urdupoint.com/technology/en/detail/cybersecurity/redis-security-incident-no-software-was-modified-signing-keys-replaced-8288.html",
+   "deadlineLabel": "12月19日に実験結果 ／ MPTCPを切っても直らない ／ 修正は10月に公開",
+   "action": "☐ 公開サーバーのカーネル版を確かめる ☐ 10月以降の修正を含む版へ上げて再起動する",
+   "what": "カーネルを上げる → 再起動する",
+   "sourceLabel": "Carthage Electronics",
+   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
    "deadline": null,
-   "overview": "Redisでは開発環境への侵入について、ソフトウェアは改変されなかったとする確認結果が出た。予防としてパッケージの署名鍵は交換された。",
-   "detail": "攻撃者は盗んだGitHubトークンで悪意のあるワークフローを追加し、26件のデータベースのバックアップ8.4MBを持ち出した。packages.redis.ioから入れる場合は、次回の導入や更新の前に新しい署名鍵を設定する必要がある。",
+   "overview": "LinuxカーネルのIPv4 TCP処理で解放済みメモリを読む欠陥を、通常のTCP接続でも起こせる実験結果が出た。",
+   "detail": "Multipath TCPを切っても直らず、欠陥はカーネル4.4からある。実験は時間幅を広げたカーネルで行われ、そのまま実攻撃に使えるとはされていない。",
    "impact": "",
-   "tags": [],
+   "tags": [
+    "critical"
+   ],
    "sources": [
     {
-     "label": "UrduPoint",
-     "url": "https://www.urdupoint.com/technology/en/detail/cybersecurity/redis-security-incident-no-software-was-modified-signing-keys-replaced-8288.html"
+     "label": "Carthage Electronics",
+     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
     }
    ]
   },
   {
-   "id": "ai-assisted-kev-old-flaws",
-   "rank": null,
-   "product": "Next.js / Apache / Argo CDほか",
-   "title": "AI-Assisted Campaigns Push Old Web Flaws Into KEV",
+   "id": "github-fake-fix-malware",
+   "rank": 3,
+   "product": "GitHub / Claude Code・Codex",
+   "title": "Fake GitHub Fixes Push PowerShell Malware",
    "category": "AWS・Web",
    "severity": "high",
    "severityLabel": "High",
    "cve": null,
    "cvss": null,
-   "kev": true,
-   "kevAdded": "2026-12-17",
-   "deadlineLabel": "KEVへ追加 ／ AIを使った攻撃と関連 ／ 古い欠陥が中心",
-   "action": "☐ Next.js、Apache、Tomcat、Argo CDの未修正版が残っていないか確かめる",
-   "what": "古い未修正版を探す",
-   "sourceLabel": "Network Security Magazine",
-   "sourceUrl": "https://www.network-security-magazine.com/network-security/top-network-security-news/cisa-kev-21-flaws-pingam-barracuda-drupal-ai-campaigns/",
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月19日に報告 ／ 45のリポジトリで50件 ／ 最終ペイロードは未特定",
+   "action": "☐ Issueのコメントにあるコマンドを実行しない ☐ 実行した場合は端末を侵害されたものとして調べる",
+   "what": "貼り付け実行を止める → 実行済み端末を調べる",
+   "sourceLabel": "BleepingComputer",
+   "sourceUrl": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/",
    "deadline": null,
-   "overview": "AIを使った攻撃と関連する古い脆弱性が、まとめてKEVへ追加された。Next.jsやApache HTTP Server、Tomcat、Argo CDなどが含まれる。",
-   "detail": "追加された件の多くは2022年から2025年の既知の欠陥で、新しい欠陥ではない。イタリアのCSIRTが報告したAIを使った攻撃の流れを受けたものだ。古い版を残したままのWeb基盤が狙われている。",
+   "overview": "GitHubではClaude CodeやCodexなどの不具合報告に、内容に合わせた偽の修正案を投稿し、PowerShellコマンドでマルウェアを入れさせる手口が確認された。",
+   "detail": "45のリポジトリで50件の悪意あるコメントが見つかった。最終的なマルウェアは特定されていない。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "Network Security Magazine",
-     "url": "https://www.network-security-magazine.com/network-security/top-network-security-news/cisa-kev-21-flaws-pingam-barracuda-drupal-ai-campaigns/"
+     "label": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/"
+    }
+   ]
+  },
+  {
+   "id": "xen-orchestra-root-rce-ldap-bypass",
+   "rank": null,
+   "product": "Xen Orchestra",
+   "title": "Unauthenticated Root RCE and LDAP Bypass Disclosed",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-91974",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月19日に公表 ／ 認証なしroot実行 ／ 悪用は未確認",
+   "action": "☐ xoa-updaterを0.53.0以降へ上げる ☐ xo-server-auth-ldapを0.10.14以降へ上げる ☐ 管理画面を公開網から外す",
+   "what": "修正版へ上げる → 管理画面を閉じる",
+   "sourceLabel": "Carthage Electronics",
+   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
+   "deadline": null,
+   "overview": "Xen Orchestraでは認証なしでrootとしてコードを実行できる欠陥と、LDAP認証を回避できる欠陥が公表された。",
+   "detail": "管理者の名前が分かれば、空のパスワードで管理者として入れる場合がある。悪用は確認されていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Carthage Electronics",
+     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
+    }
+   ]
+  },
+  {
+   "id": "apache-traffic-server-39-fixes",
+   "rank": null,
+   "product": "Apache Traffic Server",
+   "title": "39 Fixes Close Request Smuggling and ACL Bypass",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-150577",
+   "cvss": 10.0,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月19日に公表 ／ 39件を修正 ／ 悪用は未報告",
+   "action": "☐ 9.2.17または10.2.2へ上げる ☐ 更新後にremapのアクセス制限を確かめる",
+   "what": "修正版へ上げる → 制限を確かめる",
+   "sourceLabel": "Carthage Electronics",
+   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
+   "deadline": null,
+   "overview": "Apache Traffic Serverでは39件の脆弱性が直された。",
+   "detail": "重複したTransfer-Encodingによるリクエストスマグリングや、IPによるアクセス制限の回避が含まれる。悪用は報告されていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Carthage Electronics",
+     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
+    }
+   ]
+  },
+  {
+   "id": "litellm-virtual-key-key-theft",
+   "rank": null,
+   "product": "LiteLLM",
+   "title": "Low-Privilege Keys Can Reach Provider and Master Keys",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": 9.9,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月18日に公表 ／ 5件の案内 ／ 悪用は未確認",
+   "action": "☐ 1.108.33、1.112.9、1.113.7、1.114.1のいずれかへ上げる ☐ 信頼できない利用者に仮想キーを渡していた場合は鍵を替える",
+   "what": "修正版へ上げる → 鍵を替える",
+   "sourceLabel": "Carthage Electronics",
+   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
+   "deadline": null,
+   "overview": "LiteLLMでは権限の低い仮想キーを持つ利用者が、接続先を変えて上流のAI APIキーや内部の接続先、マスターキーを含む環境変数に届く欠陥が公表された。",
+   "detail": "案内は5件で、深刻度は最大でCVSS 9.9だ。悪用は確認されていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Carthage Electronics",
+     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
+    }
+   ]
+  },
+  {
+   "id": "npm-terafactory-malware",
+   "rank": null,
+   "product": "npm / terafactory",
+   "title": "Malicious npm Package Has No Safe Version",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月19日に公表 ／ 安全に使えるバージョンなし ／ 秘密情報の交換が必要",
+   "action": "☐ ロックファイルとキャッシュでterafactoryを探す ☐ 入れた端末では秘密情報と鍵を替える",
+   "what": "使用箇所を探す → 鍵を替える",
+   "sourceLabel": "Helix",
+   "sourceUrl": "https://helix.ml/threat-watch/i/terafactory-npm-package-is-malware-full-machine-compromise-no-safe-versions",
+   "deadline": null,
+   "overview": "npmパッケージterafactoryには悪意あるコードが含まれ、安全に使えるバージョンはないと公表された。",
+   "detail": "対象は0.1.0-alpha.5から0.1.0-alpha.7だ。入れたり実行したりしたコンピューターは、完全に入り込まれたものとして扱う必要がある。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Helix",
+     "url": "https://helix.ml/threat-watch/i/terafactory-npm-package-is-malware-full-machine-compromise-no-safe-versions"
     }
    ]
   }
