@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-21",
+   "count": 7,
+   "top": [
+    "Claude APIのTLS",
+    "SpannerCG",
+    "Managed Agents自己ホスト"
+   ]
+  },
+  {
    "date": "2026-12-20",
    "count": 7,
    "top": [
@@ -155,6 +164,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-21",
+   "count": 7,
+   "top": [
+    "Mitel MiCollab",
+    "Node.js 26",
+    "GitHub Actions / プレビュービルド"
+   ]
+  },
   {
    "date": "2026-12-20",
    "count": 7,

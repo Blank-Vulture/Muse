@@ -1,73 +1,73 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "items": [
   {
-   "id": "microsoft-nemesiis-ransomware-22h",
+   "id": "mitel-micollab-kev-due-today",
    "rank": 1,
-   "product": "Microsoft .NET / IIS",
-   "title": "NemesIIS Exploitation Reaches Ransomware in About 22 Hours",
-   "category": "Microsoft",
+   "product": "Mitel MiCollab",
+   "title": "Eight Exploited MiCollab Flaws Added to KEV, Due Today",
+   "category": "ネットワーク機器",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-142748",
-   "cvss": 9.8,
+   "cve": "CVE-2026-146868",
+   "cvss": 9.9,
    "kev": true,
    "kevAdded": null,
-   "deadlineLabel": "12月19日に続報 ／ ランサムウェアを確認 ／ 再起動していないと残る",
-   "action": "☐ 12月8日の.NET更新と再起動の両方を確かめる ☐ IISのログとWebルートで侵害の形跡を見る ☐ 露出していた場合はmachine keyを替える",
-   "what": "更新と再起動を確認する → 鍵を替える",
-   "sourceLabel": "Carthage Electronics",
-   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
+   "deadlineLabel": "12月18日にKEV入り ／ 期限は12月21日 ／ 悪用8件",
+   "action": "☐ MiCollabを10.3 HF1（10.3.0.105）へ上げる ☐ MiVB SVIをR2.1.0.9-6へ上げる ☐ 上げられない場合は硬化設定を入れて侵害を調べる",
+   "what": "修正版へ上げる → 侵害を調べる",
+   "sourceLabel": "SecurityWeek",
+   "sourceUrl": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
    "deadline": null,
-   "overview": "Microsoft .NETとIISの欠陥NemesIISでは、侵入から約22時間でランサムウェアの暗号化を試みた事例が報告された。",
-   "detail": "12月8日の更新を入れても再起動していないサーバーでは、脆弱なコードが残る。攻撃者はASP.NETのmachine keyも探しており、後から入り直す手がかりになり得る。",
+   "overview": "会議基盤MiCollabの8件の脆弱性が実際に攻撃に使われており、CISAがKEVに登録して12月21日までの修正を求めた。",
+   "detail": "大半は外部ゲスト向けに公開されがちな会議部品にある。同じ更新で、まだ悪用されていない7件も直る。11月の別の修正では閉じない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Carthage Electronics",
-     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
+     "label": "SecurityWeek",
+     "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/"
     }
    ]
   },
   {
-   "id": "linux-kernel-tcp-uaf-no-mptcp",
+   "id": "nodejs-26-json-parse-uaf",
    "rank": 2,
-   "product": "Linux kernel",
-   "title": "Linux TCP Flaw Triggers Without Multipath TCP",
-   "category": "Linux・モバイル",
+   "product": "Node.js 26",
+   "title": "Malformed JSON Can Corrupt Memory and Run Code in Node.js 26",
+   "category": "AWS・Web",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-98432",
+   "cve": "CVE-2026-143945",
    "cvss": 9.8,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月19日に実験結果 ／ MPTCPを切っても直らない ／ 修正は10月に公開",
-   "action": "☐ 公開サーバーのカーネル版を確かめる ☐ 10月以降の修正を含む版へ上げて再起動する",
-   "what": "カーネルを上げる → 再起動する",
-   "sourceLabel": "Carthage Electronics",
-   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
+   "deadlineLabel": "12月17日に修正版 ／ 認証なし ／ 回避策なし",
+   "action": "☐ Node.js 26.15.1へ上げて全プロセスを再起動する ☐ コンテナのベースイメージを作り直す",
+   "what": "26.15.1へ上げる → 再起動する",
+   "sourceLabel": "Dynatrace",
+   "sourceUrl": "https://www.dynatrace.com/news/security-alert/node-js-26-json-parse-remote-code-execution-vulnerability-cve-2026-143945/",
    "deadline": null,
-   "overview": "LinuxカーネルのIPv4 TCP処理で解放済みメモリを読む欠陥を、通常のTCP接続でも起こせる実験結果が出た。",
-   "detail": "Multipath TCPを切っても直らず、欠陥はカーネル4.4からある。実験は時間幅を広げたカーネルで行われ、そのまま実攻撃に使えるとはされていない。",
+   "overview": "Node.js 26が同梱するV8のJSONパーサに解放済みメモリを使う欠陥があり、細工したJSONを送る認証なしの攻撃者がアプリを落とし、条件次第でコード実行まで進める。",
+   "detail": "try/catchで捕まえても防げない。Node.js 22と24は影響を受けない。回避策はない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Carthage Electronics",
-     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
+     "label": "Dynatrace",
+     "url": "https://www.dynatrace.com/news/security-alert/node-js-26-json-parse-remote-code-execution-vulnerability-cve-2026-143945/"
     }
    ]
   },
   {
-   "id": "github-fake-fix-malware",
+   "id": "fork-pr-ci-secret-theft",
    "rank": 3,
-   "product": "GitHub / Claude Code・Codex",
-   "title": "Fake GitHub Fixes Push PowerShell Malware",
+   "product": "GitHub Actions / プレビュービルド",
+   "title": "Fork PRs Ran Secret-Stealing Code in CI and Preview Builds",
    "category": "AWS・Web",
    "severity": "high",
    "severityLabel": "High",
@@ -75,144 +75,140 @@
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月19日に報告 ／ 45のリポジトリで50件 ／ 最終ペイロードは未特定",
-   "action": "☐ Issueのコメントにあるコマンドを実行しない ☐ 実行した場合は端末を侵害されたものとして調べる",
-   "what": "貼り付け実行を止める → 実行済み端末を調べる",
-   "sourceLabel": "BleepingComputer",
-   "sourceUrl": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/",
+   "deadlineLabel": "12月18〜19日に攻撃 ／ 11リポジトリに20件 ／ マージなし",
+   "action": "☐ workflow_runとpull_request_targetでforkのコードを秘密情報付きで実行していないか見る ☐ forkビルドは承認必須にする ☐ 該当期間に走った場合は資格情報を替える",
+   "what": "fork実行を止める → 資格情報を替える",
+   "sourceLabel": "StepSecurity",
+   "sourceUrl": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
    "deadline": null,
-   "overview": "GitHubではClaude CodeやCodexなどの不具合報告に、内容に合わせた偽の修正案を投稿し、PowerShellコマンドでマルウェアを入れさせる手口が確認された。",
-   "detail": "45のリポジトリで50件の悪意あるコメントが見つかった。最終的なマルウェアは特定されていない。",
+   "overview": "1つのGitHubアカウントが11のリポジトリに20件のfork PRを開き、CIやプレビュービルドに秘密情報を集めるコードを実行させた。",
+   "detail": "ワークフローファイル自体は編集せず、package.jsonのスクリプトなどを差し替える手口だ。マージされたものはない。秘密情報が実際に漏れたかは、プレビュービルド側では未確認だ。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/"
+     "label": "StepSecurity",
+     "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack"
     }
    ]
   },
   {
-   "id": "xen-orchestra-root-rce-ldap-bypass",
-   "rank": null,
-   "product": "Xen Orchestra",
-   "title": "Unauthenticated Root RCE and LDAP Bypass Disclosed",
-   "category": "サーバー技術",
+   "id": "barracuda-esg-root-kev",
+   "rank": 4,
+   "product": "Barracuda ESG",
+   "title": "Exploited Unauth Command Injection Gives Root on ESG",
+   "category": "ネットワーク機器",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-91974",
-   "cvss": 9.8,
-   "kev": false,
+   "cve": "CVE-2026-151754",
+   "cvss": 9.2,
+   "kev": true,
    "kevAdded": null,
-   "deadlineLabel": "12月19日に公表 ／ 認証なしroot実行 ／ 悪用は未確認",
-   "action": "☐ xoa-updaterを0.53.0以降へ上げる ☐ xo-server-auth-ldapを0.10.14以降へ上げる ☐ 管理画面を公開網から外す",
-   "what": "修正版へ上げる → 管理画面を閉じる",
-   "sourceLabel": "Carthage Electronics",
-   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
+   "deadlineLabel": "12月17日にKEV入り ／ root取得を確認 ／ 期限は12月20日",
+   "action": "☐ 9.2.x〜9.4.xはパッチBNSF-40690の適用を確かめる ☐ 9.1.x以前は9.4.0.033へ上げる ☐ 不審ファイルとログの欠落を調べる",
+   "what": "パッチを確かめる → 侵害を調べる",
+   "sourceLabel": "HOL",
+   "sourceUrl": "https://hol.org/blog/barracuda-esg-151754-log-command-injection",
    "deadline": null,
-   "overview": "Xen Orchestraでは認証なしでrootとしてコードを実行できる欠陥と、LDAP認証を回避できる欠陥が公表された。",
-   "detail": "管理者の名前が分かれば、空のパスワードで管理者として入れる場合がある。悪用は確認されていない。",
+   "overview": "メールログのメタデータを認証なしでOSコマンドに渡す欠陥が悪用され、少数台でroot取得、永続ファイルの設置、ログ消去が確認された。",
+   "detail": "11月の別の欠陥とは別件で、その修正では直らない。修正は今後の悪用を止めるだけで、すでに入られた機器のファイルや設定変更は消えない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Carthage Electronics",
-     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
+     "label": "HOL",
+     "url": "https://hol.org/blog/barracuda-esg-151754-log-command-injection"
     }
    ]
   },
   {
-   "id": "apache-traffic-server-39-fixes",
-   "rank": null,
-   "product": "Apache Traffic Server",
-   "title": "39 Fixes Close Request Smuggling and ACL Bypass",
+   "id": "kubernetes-capz-tenant-credentials",
+   "rank": 5,
+   "product": "Kubernetes CAPZ",
+   "title": "CAPZ Flaws Let Tenants Steal Other Namespaces' Azure Credentials",
    "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-150577",
-   "cvss": 10.0,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月19日に公表 ／ 39件を修正 ／ 悪用は未報告",
-   "action": "☐ 9.2.17または10.2.2へ上げる ☐ 更新後にremapのアクセス制限を確かめる",
-   "what": "修正版へ上げる → 制限を確かめる",
-   "sourceLabel": "Carthage Electronics",
-   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
-   "deadline": null,
-   "overview": "Apache Traffic Serverでは39件の脆弱性が直された。",
-   "detail": "重複したTransfer-Encodingによるリクエストスマグリングや、IPによるアクセス制限の回避が含まれる。悪用は報告されていない。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Carthage Electronics",
-     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
-    }
-   ]
-  },
-  {
-   "id": "litellm-virtual-key-key-theft",
-   "rank": null,
-   "product": "LiteLLM",
-   "title": "Low-Privilege Keys Can Reach Provider and Master Keys",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": null,
+   "cve": "CVE-2026-150035",
    "cvss": 9.9,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月18日に公表 ／ 5件の案内 ／ 悪用は未確認",
-   "action": "☐ 1.108.33、1.112.9、1.113.7、1.114.1のいずれかへ上げる ☐ 信頼できない利用者に仮想キーを渡していた場合は鍵を替える",
-   "what": "修正版へ上げる → 鍵を替える",
-   "sourceLabel": "Carthage Electronics",
-   "sourceUrl": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/",
+   "deadlineLabel": "12月18日に修正版 ／ 4件 ／ 悪用は未報告",
+   "action": "☐ v1.26.3、v1.27.2、v1.28.2のいずれかへ上げる ☐ 他namespaceを指すidentityを先に直す ☐ 漏れた可能性のある資格情報を替える",
+   "what": "修正版へ上げる → 資格情報を替える",
+   "sourceLabel": "Brandefense",
+   "sourceUrl": "https://brandefense.io/security-news/kubernetes-capz-azureclusteridentity-flaws-v1-28-2/",
    "deadline": null,
-   "overview": "LiteLLMでは権限の低い仮想キーを持つ利用者が、接続先を変えて上流のAI APIキーや内部の接続先、マスターキーを含む環境変数に届く欠陥が公表された。",
-   "detail": "案内は5件で、深刻度は最大でCVSS 9.9だ。悪用は確認されていない。",
+   "overview": "共有管理クラスタで、namespace単位の権限しかない利用者が他テナントのAzure資格情報を読み取ったり使ったりできる欠陥が4件見つかった。",
+   "detail": "単一テナント構成や、identityの作成が管理者のみに限られる構成は影響を受けない。悪用の報告はない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Carthage Electronics",
-     "url": "https://carthageelectronics.com/december-19-2026-cve-threat-brief/"
+     "label": "Brandefense",
+     "url": "https://brandefense.io/security-news/kubernetes-capz-azureclusteridentity-flaws-v1-28-2/"
     }
    ]
   },
   {
-   "id": "npm-terafactory-malware",
-   "rank": null,
-   "product": "npm / terafactory",
-   "title": "Malicious npm Package Has No Safe Version",
-   "category": "AWS・Web",
-   "severity": "critical",
-   "severityLabel": "Critical",
+   "id": "exalate-cloud-breach",
+   "rank": 6,
+   "product": "Exalate Cloud",
+   "title": "Exalate Cloud Breach Forces Token Revocation Across Four Platforms",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
    "cve": null,
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月19日に公表 ／ 安全に使えるバージョンなし ／ 秘密情報の交換が必要",
-   "action": "☐ ロックファイルとキャッシュでterafactoryを探す ☐ 入れた端末では秘密情報と鍵を替える",
-   "what": "使用箇所を探す → 鍵を替える",
-   "sourceLabel": "Helix",
-   "sourceUrl": "https://helix.ml/threat-watch/i/terafactory-npm-package-is-malware-full-machine-compromise-no-safe-versions",
+   "deadlineLabel": "12月16日に侵入 ／ トークン失効 ／ 一部は停止中",
+   "action": "☐ Exalateのアプリをアンインストールしない ☐ 12月16日以降の連携ユーザーの監査ログを見る ☐ 復旧した連携は再認可する",
+   "what": "監査ログを見る → 再認可する",
+   "sourceLabel": "Exalate",
+   "sourceUrl": "https://status.exalate.com/incidents/l5vdzxzzg0pr",
    "deadline": null,
-   "overview": "npmパッケージterafactoryには悪意あるコードが含まれ、安全に使えるバージョンはないと公表された。",
-   "detail": "対象は0.1.0-alpha.5から0.1.0-alpha.7だ。入れたり実行したりしたコンピューターは、完全に入り込まれたものとして扱う必要がある。",
+   "overview": "Jira、Salesforce、ServiceNow、Zendeskなどを同期するExalate Cloudのホスティング環境に第三者が入り、各プラットフォームがアプリの無効化とトークンの失効に踏み切った。",
+   "detail": "Zendesk連携は12月20日に復旧したが、Jira CloudとSalesforceは停止が続いている。データが外部へ持ち出された証拠は未確認とベンダーは説明している。",
    "impact": "",
-   "tags": [
-    "critical"
-   ],
+   "tags": [],
    "sources": [
     {
-     "label": "Helix",
-     "url": "https://helix.ml/threat-watch/i/terafactory-npm-package-is-malware-full-machine-compromise-no-safe-versions"
+     "label": "Exalate",
+     "url": "https://status.exalate.com/incidents/l5vdzxzzg0pr"
+    }
+   ]
+  },
+  {
+   "id": "nojima-member-records-leak",
+   "rank": 7,
+   "product": "ノジマ",
+   "title": "Nojima Leaks Up to 18.48 Million Member Records",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月18日に公表 ／ 最大約1,848万件 ／ 2か月で2件目",
+   "action": "☐ ノジマを名乗るメールやSMSのリンクを開かない ☐ 生年月日を流用したパスワードがあれば替える",
+   "what": "偽メールに注意する → パスワードを替える",
+   "sourceLabel": "ITmedia NEWS",
+   "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/19/2000004205/",
+   "deadline": null,
+   "overview": "社内データ分析用システムへの不正アクセスで、ノジマモバイル会員の情報が最大約1,848万件漏れた。",
+   "detail": "氏名、電話番号、番地以降の住所、クレジットカード、ログインパスワードは含まれない。11月にも約718万件の漏洩を公表しており、2か月で2件目だ。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "ITmedia NEWS",
+     "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004205/"
     }
    ]
   }
