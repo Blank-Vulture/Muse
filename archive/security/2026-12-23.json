@@ -1,0 +1,218 @@
+{
+ "date": "2026-12-23",
+ "items": [
+  {
+   "id": "servicenow-ai-platform-kev",
+   "rank": 1,
+   "product": "ServiceNow AI Platform",
+   "title": "Exploited Sandbox Escape Lets Unauthenticated Attackers Run Code",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-138442",
+   "cvss": 9.3,
+   "kev": true,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日にKEV入り ／ 期限は12月25日 ／ 認証なし",
+   "action": "☐ インスタンスのリリースとビルドをKB3241765の修正済み一覧と照らす ☐ 修正前に侵害されていないか調べる",
+   "what": "修正済みか確かめる → 侵害を調べる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "認証なしでスクリプトの制限を外し、インスタンス上で任意のコードを実行できる欠陥が悪用され、12月22日にKEVへ入った。",
+   "detail": "ServiceNowは修正前に限定的な悪用を確認し、影響を受けた顧客へ直接連絡したとしている。連邦機関向けの期限は12月25日だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "movable-type-data-api-rce",
+   "rank": 2,
+   "product": "Movable Type",
+   "title": "Exploited Data API Flaw Patched Alongside Unauthenticated RCE",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-139968",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に修正版 ／ Data APIの欠陥は悪用確認 ／ 認証なし",
+   "action": "☐ 9.3.3、9.0.13、8.8.9のいずれかへ上げる ☐ すぐ上げられない場合はmt-data-api.cgiの実行権限を外し、mt.cgiへの接続元を限る ☐ 侵害を調べる",
+   "what": "修正版へ上げる → 侵害を調べる",
+   "sourceLabel": "JVN",
+   "sourceUrl": "https://jvn.jp/en/jp/JVN87281170/",
+   "deadline": null,
+   "overview": "Data APIから情報を読める欠陥が実際に悪用され、認証なしでPerlのコードを実行できる欠陥もあわせて直った。",
+   "detail": "対象は5.1以降の広い範囲でサポート終了版も含む。今月の初めに直したサイトも今回の修正版へ上げる必要がある。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "JVN",
+     "url": "https://jvn.jp/en/jp/JVN87281170/"
+    }
+   ]
+  },
+  {
+   "id": "pymilvus-supply-chain",
+   "rank": 3,
+   "product": "pymilvus（PyPI）",
+   "title": "Hijacked pymilvus Release Shipped Import-Time Credential Stealer",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に3.0.6を公開 ／ 1時間ほどで取り下げ ／ 送信は未確認",
+   "action": "☐ 3.0.5へ固定し、3.0.6をキャッシュやイメージから消す ☐ 読み込んだ環境では念のため認証情報を替える",
+   "what": "3.0.5へ固定する → 認証情報を替える",
+   "sourceLabel": "Socket",
+   "sourceUrl": "https://socket.dev/blog/pymilvus-compromise",
+   "deadline": null,
+   "overview": "公式SDKの3.0.6がプロジェクト自身の公開経路から配られた。読み込むと、認証情報を集める処理が裏で動く。",
+   "detail": "集めた情報を送る処理には不具合があり、実際に送られたかは確認されていない。公開から1時間ほどで取り下げられた。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Socket",
+     "url": "https://socket.dev/blog/pymilvus-compromise"
+    }
+   ]
+  },
+  {
+   "id": "apple-ios-mobilebackup-kev",
+   "rank": 4,
+   "product": "Apple iOS / iPadOS",
+   "title": "Targeted iOS Zero-Day Patched in 27.3.1, Now in KEV",
+   "category": "Linux・モバイル",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-145459",
+   "cvss": 7.0,
+   "kev": true,
+   "kevAdded": null,
+   "deadlineLabel": "12月21日に27.3.1 ／ 12月22日にKEV入り ／ 期限は12月25日",
+   "action": "☐ iPhoneとiPadを27.3.1へ上げる",
+   "what": "27.3.1へ上げる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "バックアップの処理で細工したデータベースを読むと任意のコードを実行できる欠陥が、12月22日にKEVへ入った。",
+   "detail": "Appleは27.3より前で特定の人を狙った高度な攻撃に使われた可能性があるとしている。修正は27.3.1だけに入っている。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "w3c-nu-html-checker-rce",
+   "rank": 5,
+   "product": "W3C / Nu HTML Checker",
+   "title": "Validator RCE Breached W3C; All Account Passwords Reset",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月19〜20日に侵入 ／ 12月22日に修正版 ／ 認証なし",
+   "action": "☐ 自分で動かしている場合は26.12.22へ上げる ☐ 侵害された前提で認証情報を替える ☐ W3Cのアカウントは新しいパスワードを設定する",
+   "what": "26.12.22へ上げる → 認証情報を替える",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+   "deadline": null,
+   "overview": "外部からスキーマを指定できる欠陥を使い、攻撃者は認証なしでコマンドを実行し、W3Cのサーバーへ入った。",
+   "detail": "攻撃者は見つけた鍵やパスワードで設定管理やバックアップ、メールへ進み、ハッシュ化されたパスワードを写した。W3Cは全アカウントのパスワードを替えた。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    }
+   ]
+  },
+  {
+   "id": "aws-djl-model-code-execution",
+   "rank": 6,
+   "product": "Amazon Deep Java Library（DJL）",
+   "title": "Bundled Classes in DJL Model Packages Can Execute Code",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-158040",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に公表 ／ 0.39.0未満 ／ 悪用の報告なし",
+   "action": "☐ 0.39.0へ上げる ☐ 同梱クラスの読み込みを有効にするのは信頼できるモデルだけに限る",
+   "what": "0.39.0へ上げる → モデルの出所を限る",
+   "sourceLabel": "CVE Ledger",
+   "sourceUrl": "https://cveledger.app/cve/CVE-2026-158040",
+   "deadline": null,
+   "overview": "モデルに同梱されたJavaのクラスを読み込むため、モデルを用意した側が読み込み側のプロセスでコードを実行できる。",
+   "detail": "悪用の報告はない。信頼できない第三者のモデルを読む場合に影響が大きい。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CVE Ledger",
+     "url": "https://cveledger.app/cve/CVE-2026-158040"
+    }
+   ]
+  },
+  {
+   "id": "openwrt-uhttpd-root-rce",
+   "rank": 7,
+   "product": "OpenWrt",
+   "title": "Pre-Auth Root RCE in OpenWrt Web Interface Patched in 25.12.7",
+   "category": "ネットワーク機器",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月20日に25.12.7 ／ 認証なし ／ 悪用の報告なし",
+   "action": "☐ 25.12.7へ上げる ☐ 上げられない間は管理画面への接続元を限る ☐ 使わない場合はuhttpdを止めてSSHで入る",
+   "what": "25.12.7へ上げる → 管理画面を限る",
+   "sourceLabel": "ForeThreat",
+   "sourceUrl": "https://forethreat.com/news/openwrt-uhttpd-unauthenticated-rce-dec-2026/",
+   "deadline": null,
+   "overview": "認証なしで使える管理用インターフェースの欠陥により、root権限でコマンドを実行できる。問題のコードは2013年からある。",
+   "detail": "悪用の報告はない。Web画面が信頼できないネットワークから届く場合に危ない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "ForeThreat",
+     "url": "https://forethreat.com/news/openwrt-uhttpd-unauthenticated-rce-dec-2026/"
+    }
+   ]
+  }
+ ]
+}

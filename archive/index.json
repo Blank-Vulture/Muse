@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-23",
+   "count": 7,
+   "top": [
+    "Claude Code /big-bets",
+    "Agent SDK fork・MCP設定",
+    "DeepMindセキュリティ監視"
+   ]
+  },
+  {
    "date": "2026-12-22",
    "count": 7,
    "top": [
@@ -173,6 +182,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-23",
+   "count": 7,
+   "top": [
+    "ServiceNow AI Platform",
+    "Movable Type",
+    "pymilvus（PyPI）"
+   ]
+  },
   {
    "date": "2026-12-22",
    "count": 7,
