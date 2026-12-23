@@ -1,0 +1,216 @@
+{
+ "date": "2026-12-24",
+ "items": [
+  {
+   "id": "movable-type-kev-dec23",
+   "rank": 1,
+   "product": "Movable Type",
+   "title": "Two Exploited Movable Type Flaws Enter KEV, Due Dec 26",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-125615",
+   "cvss": 9.8,
+   "kev": true,
+   "kevAdded": "2026-12-23",
+   "deadlineLabel": "12月23日にKEV入り ／ 期限は12月26日 ／ 認証なし",
+   "action": "☐ 9.3.3、9.0.13、8.8.9のいずれかへ上げる ☐ 侵害を調べる",
+   "what": "修正版へ上げる → 侵害を調べる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "認証なしでOSのコマンドを実行できる欠陥と、Data APIから情報を読める欠陥が、12月23日にKEVへ入った。",
+   "detail": "12月1日の修正だけではData APIの欠陥が残る。9.3.3、9.0.13、8.8.9のいずれかまで上げる必要がある。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "ivanti-storm-3429-persistence",
+   "rank": 2,
+   "product": "Ivanti / Microsoft 365",
+   "title": "Attackers Planted Own App Secrets After Ivanti Credential Theft",
+   "category": "Microsoft",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月23日に続報 ／ 数百の顧客で使用の試み ／ 秘密情報の追加を確認",
+   "action": "☐ Ivantiに預けた認証情報を替える ☐ Entra IDで覚えのない秘密情報と証明書を消す ☐ 12月17日以降のサインインを調べる",
+   "what": "認証情報を替える → 追加された秘密情報を消す",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+   "deadline": null,
+   "overview": "攻撃者はIvantiから盗んだ連携用の認証情報で顧客のMicrosoft 365へ入り、別のアプリに自分の秘密情報や証明書を足して残った。",
+   "detail": "Microsoftは12月18日から21日にかけて別のアプリへの追加を確認した。Azureへ届く場合はストレージの鍵やKubernetesの管理者認証情報も取られた。元の認証情報を替えるだけでは足りない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+    }
+   ]
+  },
+  {
+   "id": "aws-serverless-mcp-template-injection",
+   "rank": 3,
+   "product": "AWS Serverless MCP Server",
+   "title": "Agent-Read Content Could Create IAM Roles via Template Injection",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-155803",
+   "cvss": 8.4,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月21日に0.2.5 ／ --allow-write使用時 ／ 悪用の報告なし",
+   "action": "☐ 0.2.5へ上げる ☐ 上げられない間は--allow-writeを外す ☐ CloudFormationに覚えのないIAMロールがないか見る",
+   "what": "0.2.5へ上げる → IAMロールを確かめる",
+   "sourceLabel": "AWS",
+   "sourceUrl": "https://aws.amazon.com/security/security-bulletins/2026-237-aws/",
+   "deadline": null,
+   "overview": "エージェントが読む内容を操作できると、IAMロールを含むリソースをAWSアカウントに作れる欠陥が直った。",
+   "detail": "対象は--allow-writeで起動した0.2.5未満だ。上げてもすでに作られたリソースは消えない。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "AWS",
+     "url": "https://aws.amazon.com/security/security-bulletins/2026-237-aws/"
+    }
+   ]
+  },
+  {
+   "id": "apisix-ingress-webhook-rce",
+   "rank": 4,
+   "product": "Apache APISIX Ingress Controller",
+   "title": "Unauthenticated Webhook Lets Pods Run Code and Read Secrets",
+   "category": "サーバー技術",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-156462",
+   "cvss": 8.5,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月23日に公表 ／ 2.3.0で修正 ／ 悪用の報告なし",
+   "action": "☐ 2.3.0へ上げる ☐ 上げられない間はWebhookを止めるか、APIサーバーだけが届くように制限する",
+   "what": "2.3.0へ上げる → Webhookを制限する",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/apisix-ingress-controller-admission-webhook-rce-cve-2026-156462-december-2026",
+   "deadline": null,
+   "overview": "クラスタ内からWebhookへ届くワークロードは、認証なしでゲートウェイでコードを実行し、どの名前空間のSecretも取れる。",
+   "detail": "悪用の報告はない。あわせて、Ingressから秘密情報の参照を差し込める欠陥も2.3.0で直った。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/apisix-ingress-controller-admission-webhook-rce-cve-2026-156462-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "npm-mcp-typosquat-malware",
+   "rank": 5,
+   "product": "npm / MCP",
+   "title": "33 MCP Typosquat Packages Removed After 14 Days Live",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に削除 ／ 14日間公開 ／ 入れた場合は侵害前提",
+   "action": "☐ MCP設定とロックファイルで似せた名前を探す ☐ 見つかれば別のきれいなコンピューターから秘密情報を替える",
+   "what": "似せた名前を探す → 秘密情報を替える",
+   "sourceLabel": "Unknown Node",
+   "sourceUrl": "http://unknownnode.com/news/npm-33-mcp-typosquat-malware-packages-removed-december-2026",
+   "deadline": null,
+   "overview": "MCPの公式パッケージに似せた名前の悪意あるnpmパッケージ33件が、12月22日に削除された。14日間公開されていた。",
+   "detail": "入れた、または実行したコンピューターは侵害された前提で扱う。ロックファイルやnpxのキャッシュ、イメージにも残りうる。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Unknown Node",
+     "url": "http://unknownnode.com/news/npm-33-mcp-typosquat-malware-packages-removed-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "tidewave-rails-remote-mcp",
+   "rank": 6,
+   "product": "Tidewave for Rails",
+   "title": "Rails Dev Server Exposed MCP Tools to the Network by Default",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-158256",
+   "cvss": 8.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に公表 ／ 0.9.2で修正 ／ 0.0.0.0で開いた場合",
+   "action": "☐ 0.9.2へ上げる ☐ 上げられない間はallow_remote_accessをfalseにする",
+   "what": "0.9.2へ上げる → 遠隔アクセスを止める",
+   "sourceLabel": "The Injection",
+   "sourceUrl": "https://theinjection.dev/items/tidewave-rails-remote-mcp-default/",
+   "deadline": null,
+   "overview": "開発サーバーを0.0.0.0で開くと、ネットワーク側からMCPツールを認証なしで呼べる。Rubyを実行するツールも含まれる。",
+   "detail": "対象はtidewave gemの0.2.0から0.9.1だ。0.9.2では遠隔アクセスが既定で止まる。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "The Injection",
+     "url": "https://theinjection.dev/items/tidewave-rails-remote-mcp-default/"
+    }
+   ]
+  },
+  {
+   "id": "quantum-catdv-kev",
+   "rank": 7,
+   "product": "Quantum CatDV Server",
+   "title": "Exploited CatDV Admin Creation and SQL Injection Enter KEV",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-156441",
+   "cvss": 9.1,
+   "kev": true,
+   "kevAdded": "2026-12-23",
+   "deadlineLabel": "12月23日にKEV入り ／ 期限は12月26日 ／ 認証なし",
+   "action": "☐ 10.8.1以降へ上げる ☐ 管理者アカウントと侵害の形跡を調べる",
+   "what": "10.8.1へ上げる → 侵害を調べる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "認証なしで管理者アカウントを作れる欠陥と、SQLインジェクションが12月23日にKEVへ入った。",
+   "detail": "Quantumは10.8.0を使う顧客で悪用を確認したとしている。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-24",
+   "count": 7,
+   "top": [
+    "Claude Code advisor終了",
+    "Resumable Messages",
+    "OpenAIの事前構築エージェント"
+   ]
+  },
+  {
    "date": "2026-12-23",
    "count": 7,
    "top": [
@@ -182,6 +191,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-24",
+   "count": 7,
+   "top": [
+    "Movable Type",
+    "Ivanti / Microsoft 365",
+    "AWS Serverless MCP Server"
+   ]
+  },
   {
    "date": "2026-12-23",
    "count": 7,
