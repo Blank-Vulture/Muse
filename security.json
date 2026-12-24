@@ -1,42 +1,166 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "items": [
   {
-   "id": "movable-type-kev-dec23",
+   "id": "movable-type-third-exploited",
    "rank": 1,
    "product": "Movable Type",
-   "title": "Two Exploited Movable Type Flaws Enter KEV, Due Dec 26",
+   "title": "Third Movable Type Flaw Under Attack, Unauthenticated Perl RCE",
    "category": "AWS・Web",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-125615",
-   "cvss": 9.8,
-   "kev": true,
-   "kevAdded": "2026-12-23",
-   "deadlineLabel": "12月23日にKEV入り ／ 期限は12月26日 ／ 認証なし",
-   "action": "☐ 9.3.3、9.0.13、8.8.9のいずれかへ上げる ☐ 侵害を調べる",
+   "cve": "CVE-2026-139968",
+   "cvss": 9.3,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月24日に悪用を確認 ／ KEV未掲載 ／ 認証なし",
+   "action": "☐ 9.3.3、9.0.13、8.8.9のいずれかへ上げる ☐ 上げられない間はmt.cgiとmt-data-api.cgiを信頼できるIPだけに制限する ☐ 侵害を調べる",
    "what": "修正版へ上げる → 侵害を調べる",
-   "sourceLabel": "CISA",
-   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "sourceLabel": "JVN",
+   "sourceUrl": "https://jvn.jp/en/jp/JVN87281170/",
    "deadline": null,
-   "overview": "認証なしでOSのコマンドを実行できる欠陥と、Data APIから情報を読める欠陥が、12月23日にKEVへ入った。",
-   "detail": "12月1日の修正だけではData APIの欠陥が残る。9.3.3、9.0.13、8.8.9のいずれかまで上げる必要がある。",
+   "overview": "認証なしで任意のPerlコードを実行できる欠陥への攻撃を、Six Apartが12月24日に確認した。",
+   "detail": "対象は5.1以降で、12月22日の9.3.3、9.0.13、8.8.9で直る。攻撃を受けている欠陥はこれで3件になった。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "CISA",
-     "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+     "label": "JVN",
+     "url": "https://jvn.jp/en/jp/JVN87281170/"
     }
    ]
   },
   {
-   "id": "ivanti-storm-3429-persistence",
+   "id": "microsoft-nemesiis-hyperv-gap",
    "rank": 2,
-   "product": "Ivanti / Microsoft 365",
-   "title": "Attackers Planted Own App Secrets After Ivanti Credential Theft",
+   "product": "Microsoft .NET / IIS",
+   "title": "Hyper-V Hosts Missed December Fix for Exploited NemesIIS RCE",
+   "category": "Microsoft",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-142748",
+   "cvss": 9.8,
+   "kev": true,
+   "kevAdded": "2026-12-09",
+   "deadlineLabel": "12月23日に更新案内の不備を修正 ／ 12日間で攻撃試行40万件超",
+   "action": "☐ Hyper-Vと従来型ASP.NETのIISで更新を再検索する ☐ 12月の更新を入れて再起動する ☐ 公開していた場合は侵害前提で調べる",
+   "what": "更新を再検索する → 入れて再起動する",
+   "sourceLabel": "Shadowserver",
+   "sourceUrl": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/",
+   "deadline": null,
+   "overview": "Hyper-Vのシステムに12月のセキュリティ更新が案内されていなかった不備を、Microsoftが12月23日に直した。",
+   "detail": "対象は.NET Framework上の従来型ASP.NETで、.NET Coreと.NET 5以降は対象外だ。Shadowserverは12月20日までの12日間で406,697件の攻撃の試行を記録した。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Shadowserver",
+     "url": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/"
+    }
+   ]
+  },
+  {
+   "id": "forgejo-actions-secrets-exploited",
+   "rank": 3,
+   "product": "Forgejo",
+   "title": "Exploited Forgejo Flaw Ran Attacker Workflows With Repo Secrets",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-159194",
+   "cvss": 9.9,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月23日に修正版 ／ 悪用を確認 ／ ログインが必要",
+   "action": "☐ 17.0.5か15.0.15へ上げる ☐ 上げられない間はForgejo Actionsを止める ☐ ブランチにないコミットからの実行を探し、秘密情報を替える",
+   "what": "修正版へ上げる → 秘密情報を替える",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/forgejo-actions-pull-request-target-base-ref-cve-2026-159194-december-2026?utm_source=feedly",
+   "deadline": null,
+   "overview": "ログインした利用者がリポジトリの秘密情報を使えるpull_request_targetのワークフローを自分のコミットで実行できる欠陥が悪用された。",
+   "detail": "12月23日の17.0.5と15.0.15で直った。16系に修正版はない。CodebergではForgejo組織への悪用が確認された。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/forgejo-actions-pull-request-target-base-ref-cve-2026-159194-december-2026?utm_source=feedly"
+    }
+   ]
+  },
+  {
+   "id": "grafana-sql-expressions-viewer-rce",
+   "rank": 4,
+   "product": "Grafana",
+   "title": "Viewer-Level Grafana RCE Now Has Public Crash PoCs",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-142621",
+   "cvss": 9.2,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に修正版 ／ 12月24日までに実証コード ／ 悪用の報告なし",
+   "action": "☐ 系統ごとの修正版へ上げる ☐ 上げられない間はsqlExpressionsをfalseにする",
+   "what": "修正版へ上げる → SQL Expressionsを止める",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/grafana-sql-expressions-cve-2026-142621-viewer-rce-december-2026",
+   "deadline": null,
+   "overview": "Viewer権限でSQL Expressionsを使うと、サーバー側でメモリを壊してコードを実行できる欠陥の実証コードが12月24日までに出た。",
+   "detail": "13.1以降は既定で有効だ。実証コードはサーバーを落とすところまでで、悪用の報告はない。修正版は12.4.18、13.0.16、13.1.13、13.2.9、13.3.4、13.4.1だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/grafana-sql-expressions-cve-2026-142621-viewer-rce-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "mongodb-ops-manager-password-reset",
+   "rank": 5,
+   "product": "MongoDB Ops Manager",
+   "title": "Unauthenticated Reset Could Take Over Global Owner Account",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-155101",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に公表 ／ 実証コードあり ／ 悪用の確認なし",
+   "action": "☐ 8.0.29か9.0.3へ上げる ☐ 上げられない間は自己登録を招待制にする ☐ 覚えのない登録とパスワード再設定を調べる",
+   "what": "修正版へ上げる → 自己登録を止める",
+   "sourceLabel": "Upwind",
+   "sourceUrl": "https://www.upwind.io/blog/mdr/one-letter-takeover-inside-the-critical-mongodb-ops-manager-password-reset-flaw-cve-2026-155101",
+   "deadline": null,
+   "overview": "自己登録が有効な環境では、認証なしでGlobal Ownerを含むローカルアカウントのパスワードを替えられる。",
+   "detail": "修正は8.0.29と9.0.3で12月3日に出ていた。実証コードは12月23日遅くに出た。悪用の確認はない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Upwind",
+     "url": "https://www.upwind.io/blog/mdr/one-letter-takeover-inside-the-critical-mongodb-ops-manager-password-reset-flaw-cve-2026-155101"
+    }
+   ]
+  },
+  {
+   "id": "dicker-data-entra-tap",
+   "rank": 6,
+   "product": "Dicker Data / Entra ID",
+   "title": "Stolen Credentials and Access Passes Reached 57 Microsoft Tenancies",
    "category": "Microsoft",
    "severity": "critical",
    "severityLabel": "Critical",
@@ -44,171 +168,51 @@
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月23日に続報 ／ 数百の顧客で使用の試み ／ 秘密情報の追加を確認",
-   "action": "☐ Ivantiに預けた認証情報を替える ☐ Entra IDで覚えのない秘密情報と証明書を消す ☐ 12月17日以降のサインインを調べる",
-   "what": "認証情報を替える → 追加された秘密情報を消す",
-   "sourceLabel": "The Hacker News",
-   "sourceUrl": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+   "deadlineLabel": "12月22日に公表 ／ 57テナンシへアクセス ／ 調査継続中",
+   "action": "☐ 委任された管理権限とTemporary Access Passの発行者を見る ☐ 12月19日と20日に作られた管理者アカウントを探す",
+   "what": "委任権限を見る → 追加アカウントを探す",
+   "sourceLabel": "Dicker Data",
+   "sourceUrl": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
    "deadline": null,
-   "overview": "攻撃者はIvantiから盗んだ連携用の認証情報で顧客のMicrosoft 365へ入り、別のアプリに自分の秘密情報や証明書を足して残った。",
-   "detail": "Microsoftは12月18日から21日にかけて別のアプリへの追加を確認した。Azureへ届く場合はストレージの鍵やKubernetesの管理者認証情報も取られた。元の認証情報を替えるだけでは足りない。",
+   "overview": "盗んだ認証情報とTemporary Access Passで多要素認証を越え、57のMicrosoftテナンシへ入られた。",
+   "detail": "12月19日と20日にCSP管理環境へ入られ、委任された管理権限でアカウント作成や管理者付与、パスワード再設定が行われた。データ盗難の証拠は12月21日時点で見つかっていない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "The Hacker News",
-     "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+     "label": "Dicker Data",
+     "url": "https://www.dickerdata.com.au/blog/cyber-security-incident-update"
     }
    ]
   },
   {
-   "id": "aws-serverless-mcp-template-injection",
-   "rank": 3,
-   "product": "AWS Serverless MCP Server",
-   "title": "Agent-Read Content Could Create IAM Roles via Template Injection",
-   "category": "AWS・Web",
+   "id": "sompo-japan-vendor-breach",
+   "rank": 7,
+   "product": "Sompo Japan / Scala",
+   "title": "Vendor Form Breach May Expose Up to 27.57 Million Records",
+   "category": "業界",
    "severity": "high",
    "severityLabel": "High",
-   "cve": "CVE-2026-155803",
-   "cvss": 8.4,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月21日に0.2.5 ／ --allow-write使用時 ／ 悪用の報告なし",
-   "action": "☐ 0.2.5へ上げる ☐ 上げられない間は--allow-writeを外す ☐ CloudFormationに覚えのないIAMロールがないか見る",
-   "what": "0.2.5へ上げる → IAMロールを確かめる",
-   "sourceLabel": "AWS",
-   "sourceUrl": "https://aws.amazon.com/security/security-bulletins/2026-237-aws/",
-   "deadline": null,
-   "overview": "エージェントが読む内容を操作できると、IAMロールを含むリソースをAWSアカウントに作れる欠陥が直った。",
-   "detail": "対象は--allow-writeで起動した0.2.5未満だ。上げてもすでに作られたリソースは消えない。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "AWS",
-     "url": "https://aws.amazon.com/security/security-bulletins/2026-237-aws/"
-    }
-   ]
-  },
-  {
-   "id": "apisix-ingress-webhook-rce",
-   "rank": 4,
-   "product": "Apache APISIX Ingress Controller",
-   "title": "Unauthenticated Webhook Lets Pods Run Code and Read Secrets",
-   "category": "サーバー技術",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": "CVE-2026-156462",
-   "cvss": 8.5,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月23日に公表 ／ 2.3.0で修正 ／ 悪用の報告なし",
-   "action": "☐ 2.3.0へ上げる ☐ 上げられない間はWebhookを止めるか、APIサーバーだけが届くように制限する",
-   "what": "2.3.0へ上げる → Webhookを制限する",
-   "sourceLabel": "Corgea",
-   "sourceUrl": "https://corgea.com/research/apisix-ingress-controller-admission-webhook-rce-cve-2026-156462-december-2026",
-   "deadline": null,
-   "overview": "クラスタ内からWebhookへ届くワークロードは、認証なしでゲートウェイでコードを実行し、どの名前空間のSecretも取れる。",
-   "detail": "悪用の報告はない。あわせて、Ingressから秘密情報の参照を差し込める欠陥も2.3.0で直った。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "Corgea",
-     "url": "https://corgea.com/research/apisix-ingress-controller-admission-webhook-rce-cve-2026-156462-december-2026"
-    }
-   ]
-  },
-  {
-   "id": "npm-mcp-typosquat-malware",
-   "rank": 5,
-   "product": "npm / MCP",
-   "title": "33 MCP Typosquat Packages Removed After 14 Days Live",
-   "category": "AWS・Web",
-   "severity": "critical",
-   "severityLabel": "Critical",
    "cve": null,
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月22日に削除 ／ 14日間公開 ／ 入れた場合は侵害前提",
-   "action": "☐ MCP設定とロックファイルで似せた名前を探す ☐ 見つかれば別のきれいなコンピューターから秘密情報を替える",
-   "what": "似せた名前を探す → 秘密情報を替える",
-   "sourceLabel": "Unknown Node",
-   "sourceUrl": "http://unknownnode.com/news/npm-33-mcp-typosquat-malware-packages-removed-december-2026",
+   "deadlineLabel": "12月21日に第2報 ／ 件数は上限の合計 ／ 自社システムへの侵入は未確認",
+   "action": "☐ 委託先フォームに置く個人情報の範囲と保存期間を見る ☐ 委託先の共有データベースに他社分と混ざっていないか確かめる",
+   "what": "委託先に置く範囲を見る → 保存期間を短くする",
+   "sourceLabel": "KyberKit",
+   "sourceUrl": "https://kyberkit.com/en/articles/sompo-japan-data-breach-scala-i-entry-vendor",
    "deadline": null,
-   "overview": "MCPの公式パッケージに似せた名前の悪意あるnpmパッケージ33件が、12月22日に削除された。14日間公開されていた。",
-   "detail": "入れた、または実行したコンピューターは侵害された前提で扱う。ロックファイルやnpxのキャッシュ、イメージにも残りうる。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Unknown Node",
-     "url": "http://unknownnode.com/news/npm-33-mcp-typosquat-malware-packages-removed-december-2026"
-    }
-   ]
-  },
-  {
-   "id": "tidewave-rails-remote-mcp",
-   "rank": 6,
-   "product": "Tidewave for Rails",
-   "title": "Rails Dev Server Exposed MCP Tools to the Network by Default",
-   "category": "AWS・Web",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": "CVE-2026-158256",
-   "cvss": 8.8,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月22日に公表 ／ 0.9.2で修正 ／ 0.0.0.0で開いた場合",
-   "action": "☐ 0.9.2へ上げる ☐ 上げられない間はallow_remote_accessをfalseにする",
-   "what": "0.9.2へ上げる → 遠隔アクセスを止める",
-   "sourceLabel": "The Injection",
-   "sourceUrl": "https://theinjection.dev/items/tidewave-rails-remote-mcp-default/",
-   "deadline": null,
-   "overview": "開発サーバーを0.0.0.0で開くと、ネットワーク側からMCPツールを認証なしで呼べる。Rubyを実行するツールも含まれる。",
-   "detail": "対象はtidewave gemの0.2.0から0.9.1だ。0.9.2では遠隔アクセスが既定で止まる。",
+   "overview": "委託先Scalaのi-entryから、最大で合計2,757万件分の顧客記録が漏れた可能性があると損保ジャパンが公表した。",
+   "detail": "件数は区分ごとの上限の合計で、人数ではない。氏名や連絡先、生年月日、証券番号などを含み、自由記述には健康情報が含まれうる。銀行口座やカード、個人番号は見つかっていない。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "The Injection",
-     "url": "https://theinjection.dev/items/tidewave-rails-remote-mcp-default/"
-    }
-   ]
-  },
-  {
-   "id": "quantum-catdv-kev",
-   "rank": 7,
-   "product": "Quantum CatDV Server",
-   "title": "Exploited CatDV Admin Creation and SQL Injection Enter KEV",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-156441",
-   "cvss": 9.1,
-   "kev": true,
-   "kevAdded": "2026-12-23",
-   "deadlineLabel": "12月23日にKEV入り ／ 期限は12月26日 ／ 認証なし",
-   "action": "☐ 10.8.1以降へ上げる ☐ 管理者アカウントと侵害の形跡を調べる",
-   "what": "10.8.1へ上げる → 侵害を調べる",
-   "sourceLabel": "CISA",
-   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-   "deadline": null,
-   "overview": "認証なしで管理者アカウントを作れる欠陥と、SQLインジェクションが12月23日にKEVへ入った。",
-   "detail": "Quantumは10.8.0を使う顧客で悪用を確認したとしている。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "CISA",
-     "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+     "label": "KyberKit",
+     "url": "https://kyberkit.com/en/articles/sompo-japan-data-breach-scala-i-entry-vendor"
     }
    ]
   }

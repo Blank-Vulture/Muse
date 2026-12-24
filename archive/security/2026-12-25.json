@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-25",
+ "items": [
+  {
+   "id": "movable-type-third-exploited",
+   "rank": 1,
+   "product": "Movable Type",
+   "title": "Third Movable Type Flaw Under Attack, Unauthenticated Perl RCE",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-139968",
+   "cvss": 9.3,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月24日に悪用を確認 ／ KEV未掲載 ／ 認証なし",
+   "action": "☐ 9.3.3、9.0.13、8.8.9のいずれかへ上げる ☐ 上げられない間はmt.cgiとmt-data-api.cgiを信頼できるIPだけに制限する ☐ 侵害を調べる",
+   "what": "修正版へ上げる → 侵害を調べる",
+   "sourceLabel": "JVN",
+   "sourceUrl": "https://jvn.jp/en/jp/JVN87281170/",
+   "deadline": null,
+   "overview": "認証なしで任意のPerlコードを実行できる欠陥への攻撃を、Six Apartが12月24日に確認した。",
+   "detail": "対象は5.1以降で、12月22日の9.3.3、9.0.13、8.8.9で直る。攻撃を受けている欠陥はこれで3件になった。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "JVN",
+     "url": "https://jvn.jp/en/jp/JVN87281170/"
+    }
+   ]
+  },
+  {
+   "id": "microsoft-nemesiis-hyperv-gap",
+   "rank": 2,
+   "product": "Microsoft .NET / IIS",
+   "title": "Hyper-V Hosts Missed December Fix for Exploited NemesIIS RCE",
+   "category": "Microsoft",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-142748",
+   "cvss": 9.8,
+   "kev": true,
+   "kevAdded": "2026-12-09",
+   "deadlineLabel": "12月23日に更新案内の不備を修正 ／ 12日間で攻撃試行40万件超",
+   "action": "☐ Hyper-Vと従来型ASP.NETのIISで更新を再検索する ☐ 12月の更新を入れて再起動する ☐ 公開していた場合は侵害前提で調べる",
+   "what": "更新を再検索する → 入れて再起動する",
+   "sourceLabel": "Shadowserver",
+   "sourceUrl": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/",
+   "deadline": null,
+   "overview": "Hyper-Vのシステムに12月のセキュリティ更新が案内されていなかった不備を、Microsoftが12月23日に直した。",
+   "detail": "対象は.NET Framework上の従来型ASP.NETで、.NET Coreと.NET 5以降は対象外だ。Shadowserverは12月20日までの12日間で406,697件の攻撃の試行を記録した。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Shadowserver",
+     "url": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/"
+    }
+   ]
+  },
+  {
+   "id": "forgejo-actions-secrets-exploited",
+   "rank": 3,
+   "product": "Forgejo",
+   "title": "Exploited Forgejo Flaw Ran Attacker Workflows With Repo Secrets",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-159194",
+   "cvss": 9.9,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月23日に修正版 ／ 悪用を確認 ／ ログインが必要",
+   "action": "☐ 17.0.5か15.0.15へ上げる ☐ 上げられない間はForgejo Actionsを止める ☐ ブランチにないコミットからの実行を探し、秘密情報を替える",
+   "what": "修正版へ上げる → 秘密情報を替える",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/forgejo-actions-pull-request-target-base-ref-cve-2026-159194-december-2026?utm_source=feedly",
+   "deadline": null,
+   "overview": "ログインした利用者がリポジトリの秘密情報を使えるpull_request_targetのワークフローを自分のコミットで実行できる欠陥が悪用された。",
+   "detail": "12月23日の17.0.5と15.0.15で直った。16系に修正版はない。CodebergではForgejo組織への悪用が確認された。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/forgejo-actions-pull-request-target-base-ref-cve-2026-159194-december-2026?utm_source=feedly"
+    }
+   ]
+  },
+  {
+   "id": "grafana-sql-expressions-viewer-rce",
+   "rank": 4,
+   "product": "Grafana",
+   "title": "Viewer-Level Grafana RCE Now Has Public Crash PoCs",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-142621",
+   "cvss": 9.2,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に修正版 ／ 12月24日までに実証コード ／ 悪用の報告なし",
+   "action": "☐ 系統ごとの修正版へ上げる ☐ 上げられない間はsqlExpressionsをfalseにする",
+   "what": "修正版へ上げる → SQL Expressionsを止める",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/grafana-sql-expressions-cve-2026-142621-viewer-rce-december-2026",
+   "deadline": null,
+   "overview": "Viewer権限でSQL Expressionsを使うと、サーバー側でメモリを壊してコードを実行できる欠陥の実証コードが12月24日までに出た。",
+   "detail": "13.1以降は既定で有効だ。実証コードはサーバーを落とすところまでで、悪用の報告はない。修正版は12.4.18、13.0.16、13.1.13、13.2.9、13.3.4、13.4.1だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/grafana-sql-expressions-cve-2026-142621-viewer-rce-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "mongodb-ops-manager-password-reset",
+   "rank": 5,
+   "product": "MongoDB Ops Manager",
+   "title": "Unauthenticated Reset Could Take Over Global Owner Account",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-155101",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に公表 ／ 実証コードあり ／ 悪用の確認なし",
+   "action": "☐ 8.0.29か9.0.3へ上げる ☐ 上げられない間は自己登録を招待制にする ☐ 覚えのない登録とパスワード再設定を調べる",
+   "what": "修正版へ上げる → 自己登録を止める",
+   "sourceLabel": "Upwind",
+   "sourceUrl": "https://www.upwind.io/blog/mdr/one-letter-takeover-inside-the-critical-mongodb-ops-manager-password-reset-flaw-cve-2026-155101",
+   "deadline": null,
+   "overview": "自己登録が有効な環境では、認証なしでGlobal Ownerを含むローカルアカウントのパスワードを替えられる。",
+   "detail": "修正は8.0.29と9.0.3で12月3日に出ていた。実証コードは12月23日遅くに出た。悪用の確認はない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Upwind",
+     "url": "https://www.upwind.io/blog/mdr/one-letter-takeover-inside-the-critical-mongodb-ops-manager-password-reset-flaw-cve-2026-155101"
+    }
+   ]
+  },
+  {
+   "id": "dicker-data-entra-tap",
+   "rank": 6,
+   "product": "Dicker Data / Entra ID",
+   "title": "Stolen Credentials and Access Passes Reached 57 Microsoft Tenancies",
+   "category": "Microsoft",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に公表 ／ 57テナンシへアクセス ／ 調査継続中",
+   "action": "☐ 委任された管理権限とTemporary Access Passの発行者を見る ☐ 12月19日と20日に作られた管理者アカウントを探す",
+   "what": "委任権限を見る → 追加アカウントを探す",
+   "sourceLabel": "Dicker Data",
+   "sourceUrl": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
+   "deadline": null,
+   "overview": "盗んだ認証情報とTemporary Access Passで多要素認証を越え、57のMicrosoftテナンシへ入られた。",
+   "detail": "12月19日と20日にCSP管理環境へ入られ、委任された管理権限でアカウント作成や管理者付与、パスワード再設定が行われた。データ盗難の証拠は12月21日時点で見つかっていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Dicker Data",
+     "url": "https://www.dickerdata.com.au/blog/cyber-security-incident-update"
+    }
+   ]
+  },
+  {
+   "id": "sompo-japan-vendor-breach",
+   "rank": 7,
+   "product": "Sompo Japan / Scala",
+   "title": "Vendor Form Breach May Expose Up to 27.57 Million Records",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月21日に第2報 ／ 件数は上限の合計 ／ 自社システムへの侵入は未確認",
+   "action": "☐ 委託先フォームに置く個人情報の範囲と保存期間を見る ☐ 委託先の共有データベースに他社分と混ざっていないか確かめる",
+   "what": "委託先に置く範囲を見る → 保存期間を短くする",
+   "sourceLabel": "KyberKit",
+   "sourceUrl": "https://kyberkit.com/en/articles/sompo-japan-data-breach-scala-i-entry-vendor",
+   "deadline": null,
+   "overview": "委託先Scalaのi-entryから、最大で合計2,757万件分の顧客記録が漏れた可能性があると損保ジャパンが公表した。",
+   "detail": "件数は区分ごとの上限の合計で、人数ではない。氏名や連絡先、生年月日、証券番号などを含み、自由記述には健康情報が含まれうる。銀行口座やカード、個人番号は見つかっていない。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "KyberKit",
+     "url": "https://kyberkit.com/en/articles/sompo-japan-data-breach-scala-i-entry-vendor"
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-25",
+   "count": 7,
+   "top": [
+    "Claude無料リセット期限",
+    "プロジェクト間メッセージ",
+    "EIM-1再開"
+   ]
+  },
+  {
    "date": "2026-12-24",
    "count": 7,
    "top": [
@@ -191,6 +200,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-25",
+   "count": 7,
+   "top": [
+    "Movable Type",
+    "Microsoft .NET / IIS",
+    "Forgejo"
+   ]
+  },
   {
    "date": "2026-12-24",
    "count": 7,
