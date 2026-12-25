@@ -1,197 +1,135 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "items": [
   {
-   "id": "movable-type-third-exploited",
+   "id": "papercut-ng-mf-zero-days",
    "rank": 1,
-   "product": "Movable Type",
-   "title": "Third Movable Type Flaw Under Attack, Unauthenticated Perl RCE",
-   "category": "AWS・Web",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-139968",
-   "cvss": 9.3,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月24日に悪用を確認 ／ KEV未掲載 ／ 認証なし",
-   "action": "☐ 9.3.3、9.0.13、8.8.9のいずれかへ上げる ☐ 上げられない間はmt.cgiとmt-data-api.cgiを信頼できるIPだけに制限する ☐ 侵害を調べる",
-   "what": "修正版へ上げる → 侵害を調べる",
-   "sourceLabel": "JVN",
-   "sourceUrl": "https://jvn.jp/en/jp/JVN87281170/",
-   "deadline": null,
-   "overview": "認証なしで任意のPerlコードを実行できる欠陥への攻撃を、Six Apartが12月24日に確認した。",
-   "detail": "対象は5.1以降で、12月22日の9.3.3、9.0.13、8.8.9で直る。攻撃を受けている欠陥はこれで3件になった。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "JVN",
-     "url": "https://jvn.jp/en/jp/JVN87281170/"
-    }
-   ]
-  },
-  {
-   "id": "microsoft-nemesiis-hyperv-gap",
-   "rank": 2,
-   "product": "Microsoft .NET / IIS",
-   "title": "Hyper-V Hosts Missed December Fix for Exploited NemesIIS RCE",
-   "category": "Microsoft",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-142748",
-   "cvss": 9.8,
-   "kev": true,
-   "kevAdded": "2026-12-09",
-   "deadlineLabel": "12月23日に更新案内の不備を修正 ／ 12日間で攻撃試行40万件超",
-   "action": "☐ Hyper-Vと従来型ASP.NETのIISで更新を再検索する ☐ 12月の更新を入れて再起動する ☐ 公開していた場合は侵害前提で調べる",
-   "what": "更新を再検索する → 入れて再起動する",
-   "sourceLabel": "Shadowserver",
-   "sourceUrl": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/",
-   "deadline": null,
-   "overview": "Hyper-Vのシステムに12月のセキュリティ更新が案内されていなかった不備を、Microsoftが12月23日に直した。",
-   "detail": "対象は.NET Framework上の従来型ASP.NETで、.NET Coreと.NET 5以降は対象外だ。Shadowserverは12月20日までの12日間で406,697件の攻撃の試行を記録した。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Shadowserver",
-     "url": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/"
-    }
-   ]
-  },
-  {
-   "id": "forgejo-actions-secrets-exploited",
-   "rank": 3,
-   "product": "Forgejo",
-   "title": "Exploited Forgejo Flaw Ran Attacker Workflows With Repo Secrets",
+   "product": "PaperCut NG/MF",
+   "title": "Exploited PaperCut NG/MF Zero-Days Have No Patch Until Dec 28",
    "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-159194",
-   "cvss": 9.9,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月23日に修正版 ／ 悪用を確認 ／ ログインが必要",
-   "action": "☐ 17.0.5か15.0.15へ上げる ☐ 上げられない間はForgejo Actionsを止める ☐ ブランチにないコミットからの実行を探し、秘密情報を替える",
-   "what": "修正版へ上げる → 秘密情報を替える",
-   "sourceLabel": "Corgea",
-   "sourceUrl": "https://corgea.com/research/forgejo-actions-pull-request-target-base-ref-cve-2026-159194-december-2026?utm_source=feedly",
-   "deadline": null,
-   "overview": "ログインした利用者がリポジトリの秘密情報を使えるpull_request_targetのワークフローを自分のコミットで実行できる欠陥が悪用された。",
-   "detail": "12月23日の17.0.5と15.0.15で直った。16系に修正版はない。CodebergではForgejo組織への悪用が確認された。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Corgea",
-     "url": "https://corgea.com/research/forgejo-actions-pull-request-target-base-ref-cve-2026-159194-december-2026?utm_source=feedly"
-    }
-   ]
-  },
-  {
-   "id": "grafana-sql-expressions-viewer-rce",
-   "rank": 4,
-   "product": "Grafana",
-   "title": "Viewer-Level Grafana RCE Now Has Public Crash PoCs",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-142621",
-   "cvss": 9.2,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月22日に修正版 ／ 12月24日までに実証コード ／ 悪用の報告なし",
-   "action": "☐ 系統ごとの修正版へ上げる ☐ 上げられない間はsqlExpressionsをfalseにする",
-   "what": "修正版へ上げる → SQL Expressionsを止める",
-   "sourceLabel": "Corgea",
-   "sourceUrl": "https://corgea.com/research/grafana-sql-expressions-cve-2026-142621-viewer-rce-december-2026",
-   "deadline": null,
-   "overview": "Viewer権限でSQL Expressionsを使うと、サーバー側でメモリを壊してコードを実行できる欠陥の実証コードが12月24日までに出た。",
-   "detail": "13.1以降は既定で有効だ。実証コードはサーバーを落とすところまでで、悪用の報告はない。修正版は12.4.18、13.0.16、13.1.13、13.2.9、13.3.4、13.4.1だ。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Corgea",
-     "url": "https://corgea.com/research/grafana-sql-expressions-cve-2026-142621-viewer-rce-december-2026"
-    }
-   ]
-  },
-  {
-   "id": "mongodb-ops-manager-password-reset",
-   "rank": 5,
-   "product": "MongoDB Ops Manager",
-   "title": "Unauthenticated Reset Could Take Over Global Owner Account",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-155101",
-   "cvss": 9.8,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月22日に公表 ／ 実証コードあり ／ 悪用の確認なし",
-   "action": "☐ 8.0.29か9.0.3へ上げる ☐ 上げられない間は自己登録を招待制にする ☐ 覚えのない登録とパスワード再設定を調べる",
-   "what": "修正版へ上げる → 自己登録を止める",
-   "sourceLabel": "Upwind",
-   "sourceUrl": "https://www.upwind.io/blog/mdr/one-letter-takeover-inside-the-critical-mongodb-ops-manager-password-reset-flaw-cve-2026-155101",
-   "deadline": null,
-   "overview": "自己登録が有効な環境では、認証なしでGlobal Ownerを含むローカルアカウントのパスワードを替えられる。",
-   "detail": "修正は8.0.29と9.0.3で12月3日に出ていた。実証コードは12月23日遅くに出た。悪用の確認はない。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Upwind",
-     "url": "https://www.upwind.io/blog/mdr/one-letter-takeover-inside-the-critical-mongodb-ops-manager-password-reset-flaw-cve-2026-155101"
-    }
-   ]
-  },
-  {
-   "id": "dicker-data-entra-tap",
-   "rank": 6,
-   "product": "Dicker Data / Entra ID",
-   "title": "Stolen Credentials and Access Passes Reached 57 Microsoft Tenancies",
-   "category": "Microsoft",
    "severity": "critical",
    "severityLabel": "Critical",
    "cve": null,
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月22日に公表 ／ 57テナンシへアクセス ／ 調査継続中",
-   "action": "☐ 委任された管理権限とTemporary Access Passの発行者を見る ☐ 12月19日と20日に作られた管理者アカウントを探す",
-   "what": "委任権限を見る → 追加アカウントを探す",
-   "sourceLabel": "Dicker Data",
-   "sourceUrl": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
+   "deadlineLabel": "12月24日に攻撃を確認 ／ 修正版は12月29日8時予定 ／ CVE未公表",
+   "action": "☐ インターネットからの到達を遮断する（プロキシ経由含む） ☐ 不審な管理者アカウントや設定変更を調べる ☐ 12月29日の修正版適用枠を確保する",
+   "what": "到達を遮断する → 侵害を調べる",
+   "sourceLabel": "PaperCut",
+   "sourceUrl": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
    "deadline": null,
-   "overview": "盗んだ認証情報とTemporary Access Passで多要素認証を越え、57のMicrosoftテナンシへ入られた。",
-   "detail": "12月19日と20日にCSP管理環境へ入られ、委任された管理権限でアカウント作成や管理者付与、パスワード再設定が行われた。データ盗難の証拠は12月21日時点で見つかっていない。",
+   "overview": "インターネットから到達できるPaperCut NG/MFサーバーへの標的型攻撃を、PaperCutが12月24日に確認した。",
+   "detail": "複数の脆弱性を連鎖させる攻撃で、CVE番号と技術詳細は修正版と同時に公表される。リバースプロキシ経由の公開も対象になる。修正版は日本時間12月29日8時に出る予定だ。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Dicker Data",
-     "url": "https://www.dickerdata.com.au/blog/cyber-security-incident-update"
+     "label": "PaperCut",
+     "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
     }
    ]
   },
   {
-   "id": "sompo-japan-vendor-breach",
-   "rank": 7,
-   "product": "Sompo Japan / Scala",
-   "title": "Vendor Form Breach May Expose Up to 27.57 Million Records",
+   "id": "evidian-wam-passkey-enrol",
+   "rank": 2,
+   "product": "Evidian Web Access Manager",
+   "title": "Exploited Evidian WAM Flaw Lets Attackers Enrol Passkeys on Any Account",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-146670",
+   "cvss": 9.3,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月5日時点で悪用を確認 ／ KEV未掲載 ／ 認証なし",
+   "action": "☐ パッチレベルに合うホットフィックスを当てる ☐ 当てられない間はxpadmin/webauthn/api/へのアクセスを遮断する ☐ 保存済みWebAuthn認証情報を全件監査する",
+   "what": "修正を当てる → 登録済み認証情報を監査する",
+   "sourceLabel": "SecurityReview",
+   "sourceUrl": "https://securityreview.com/news/cert-fr-reports-exploitation-of-evidian-web-access-manager-account-takeover-flaw",
+   "deadline": null,
+   "overview": "認証なしで任意のアカウントに自分のFIDO2認証情報を登録できる欠陥が、12月5日時点で悪用されていた。",
+   "detail": "WebAuthnとFIDO2のREST APIに認証がなかった。修正を当てても、登録済みの不正な認証情報は消えない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "SecurityReview",
+     "url": "https://securityreview.com/news/cert-fr-reports-exploitation-of-evidian-web-access-manager-account-takeover-flaw"
+    }
+   ]
+  },
+  {
+   "id": "adminer-pre-auth-rce",
+   "rank": 3,
+   "product": "Adminer",
+   "title": "Pre-Auth Adminer RCE Fixed in 6.3.4, Docker Image Still Vulnerable",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月25日に修正版6.3.4 ／ 実証コードあり ／ 悪用報告なし",
+   "action": "☐ 配置済みPHPファイルを6.3.4以降へ置き換える ☐ Docker利用時はイメージ内の版を実測する ☐ 当てられない間はログイン画面への到達を制限する",
+   "what": "6.3.4へ替える → Dockerの版を実測する",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+   "deadline": null,
+   "overview": "アカウントなしでログイン画面からWebサーバー上でコードを実行できる欠陥が、6.3.4で直った。",
+   "detail": "PostgreSQL接続処理で、ログイン確認より前に接続を開く順序と、データベース名のNULバイトが原因だ。成立にはpdo_pgsqlドライバなどの条件が要るが、公式イメージは既定で条件を満たす。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+    }
+   ]
+  },
+  {
+   "id": "argo-cd-repo-server-rce",
+   "rank": 4,
+   "product": "Argo CD",
+   "title": "Two Argo CD Repo-Server Flaws Let Limited Users Run Commands",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-159564",
+   "cvss": 9.9,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月15日に修正版 ／ CVE公表は12月24日 ／ 悪用報告なし",
+   "action": "☐ 3.4.19、3.5.13、3.6.7へ上げる（2.xは3系へ移行） ☐ 上げられない間は--enable-helmを外す",
+   "what": "修正版へ上げる → Helm連携を止める",
+   "sourceLabel": "Argo CD GHSA",
+   "sourceUrl": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw",
+   "deadline": null,
+   "overview": "限られた権限の利用者が共有のrepo-server上で任意のコマンドを実行できる欠陥2件のCVEが公表された。",
+   "detail": "1件はKustomizeのHelmリリース名への細工で、もう1件は追跡リポジトリ内のシンボリックリンク経由だ。repo-serverが扱う全リポジトリの内容と認証情報に届く可能性がある。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Argo CD GHSA",
+     "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw"
+    }
+   ]
+  },
+  {
+   "id": "adoptium-signing-key-leak",
+   "rank": 5,
+   "product": "Eclipse Adoptium / Temurin",
+   "title": "Leaked Adoptium Signing Key Used to Alter Temurin 17 Download Listing",
    "category": "業界",
    "severity": "high",
    "severityLabel": "High",
@@ -199,20 +137,80 @@
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月21日に第2報 ／ 件数は上限の合計 ／ 自社システムへの侵入は未確認",
-   "action": "☐ 委託先フォームに置く個人情報の範囲と保存期間を見る ☐ 委託先の共有データベースに他社分と混ざっていないか確かめる",
-   "what": "委託先に置く範囲を見る → 保存期間を短くする",
-   "sourceLabel": "KyberKit",
-   "sourceUrl": "https://kyberkit.com/en/articles/sompo-japan-data-breach-scala-i-entry-vendor",
+   "deadlineLabel": "12月24日に鍵漏洩と掲載改変 ／ APIは12月25日に復旧",
+   "action": "☐ 12月24日前後に取得したTemurinはチェックサムとGPG署名を照合する ☐ Adoptium API依存のCIが復旧後の応答で動くか確かめる",
+   "what": "取得物の署名を照合する → CIを確認する",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
    "deadline": null,
-   "overview": "委託先Scalaのi-entryから、最大で合計2,757万件分の顧客記録が漏れた可能性があると損保ジャパンが公表した。",
-   "detail": "件数は区分ごとの上限の合計で、人数ではない。氏名や連絡先、生年月日、証券番号などを含み、自由記述には健康情報が含まれうる。銀行口座やカード、個人番号は見つかっていない。",
+   "overview": "AdoptiumのCIシークレットが漏れ、Temurin 17のダウンロード先を書き換えた掲載に正規の署名が使われた。",
+   "detail": "配布物自体の署名は別鍵で、そちらの侵害は確認されていない。改変された掲載が実際に配信されたかは不明だ。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "KyberKit",
-     "url": "https://kyberkit.com/en/articles/sompo-japan-data-breach-scala-i-entry-vendor"
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+    }
+   ]
+  },
+  {
+   "id": "zerotier-controller-keys",
+   "rank": 6,
+   "product": "ZeroTier",
+   "title": "ZeroTier Breach May Have Exposed Hosted Controller Keys",
+   "category": "業界",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月24日に公表 ／ 不正アクセスは12月18日から22日（暫定）",
+   "action": "☐ 新しいネットワークを作り全端末を移す ☐ MFAを再設定する ☐ 見覚えのない端末や管理者、設定変更を探す",
+   "what": "ネットワークを作り直す → MFAを再設定する",
+   "sourceLabel": "Rescana",
+   "sourceUrl": "https://www.rescana.com/post/zerotier-central-security-incident-controller-keys-migrate-networks-reset-mfa-now",
+   "deadline": null,
+   "overview": "ZeroTierのシステムへ侵入され、顧客ネットワークを管理するホスト型コントローラ鍵に触れられた可能性がある。",
+   "detail": "鍵があればネットワーク構成を変え、不正な端末を追加できる。ZeroTierは新規ネットワークの作成と端末移行、MFA再設定を求めている。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Rescana",
+     "url": "https://www.rescana.com/post/zerotier-central-security-incident-controller-keys-migrate-networks-reset-mfa-now"
+    }
+   ]
+  },
+  {
+   "id": "ec-cube-3-auth-bypass",
+   "rank": 7,
+   "product": "EC-CUBE 3",
+   "title": "EC-CUBE 3 Auth Bypass Exposes Admin Functions Without Login",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-154041",
+   "cvss": 8.3,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月23日にJVN公表 ／ 悪用確認の公表なし",
+   "action": "☐ 版を確認し、対象なら修正ファイルを当てる ☐ カスタマイズ環境では差分の手作業反映要否を確かめる",
+   "what": "版を確認する → 修正ファイルを当てる",
+   "sourceLabel": "JVN",
+   "sourceUrl": "https://jvn.jp/jp/JVN03446866/",
+   "deadline": null,
+   "overview": "ログインなしで管理画面の機能を操作され、データを閲覧・改ざんされるおそれがある。",
+   "detail": "代替パス経由の認証回避だ。対象は3.0.2から3.0.18-p7で、会員情報や受注履歴を扱う店舗では年末年始の休業前に当てる必要がある。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "JVN",
+     "url": "https://jvn.jp/jp/JVN03446866/"
     }
    ]
   }

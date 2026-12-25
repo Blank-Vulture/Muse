@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-26",
+   "count": 7,
+   "top": [
+    "Claude 5.6 JSON保証終了",
+    "Claude Code /batch",
+    "MCP・CLI・Skill比較"
+   ]
+  },
+  {
    "date": "2026-12-25",
    "count": 7,
    "top": [
@@ -200,6 +209,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-26",
+   "count": 7,
+   "top": [
+    "PaperCut NG/MF",
+    "Evidian Web Access Manager",
+    "Adminer"
+   ]
+  },
   {
    "date": "2026-12-25",
    "count": 7,

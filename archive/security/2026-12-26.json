@@ -1,0 +1,218 @@
+{
+ "date": "2026-12-26",
+ "items": [
+  {
+   "id": "papercut-ng-mf-zero-days",
+   "rank": 1,
+   "product": "PaperCut NG/MF",
+   "title": "Exploited PaperCut NG/MF Zero-Days Have No Patch Until Dec 28",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月24日に攻撃を確認 ／ 修正版は12月29日8時予定 ／ CVE未公表",
+   "action": "☐ インターネットからの到達を遮断する（プロキシ経由含む） ☐ 不審な管理者アカウントや設定変更を調べる ☐ 12月29日の修正版適用枠を確保する",
+   "what": "到達を遮断する → 侵害を調べる",
+   "sourceLabel": "PaperCut",
+   "sourceUrl": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+   "deadline": null,
+   "overview": "インターネットから到達できるPaperCut NG/MFサーバーへの標的型攻撃を、PaperCutが12月24日に確認した。",
+   "detail": "複数の脆弱性を連鎖させる攻撃で、CVE番号と技術詳細は修正版と同時に公表される。リバースプロキシ経由の公開も対象になる。修正版は日本時間12月29日8時に出る予定だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "PaperCut",
+     "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    }
+   ]
+  },
+  {
+   "id": "evidian-wam-passkey-enrol",
+   "rank": 2,
+   "product": "Evidian Web Access Manager",
+   "title": "Exploited Evidian WAM Flaw Lets Attackers Enrol Passkeys on Any Account",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-146670",
+   "cvss": 9.3,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月5日時点で悪用を確認 ／ KEV未掲載 ／ 認証なし",
+   "action": "☐ パッチレベルに合うホットフィックスを当てる ☐ 当てられない間はxpadmin/webauthn/api/へのアクセスを遮断する ☐ 保存済みWebAuthn認証情報を全件監査する",
+   "what": "修正を当てる → 登録済み認証情報を監査する",
+   "sourceLabel": "SecurityReview",
+   "sourceUrl": "https://securityreview.com/news/cert-fr-reports-exploitation-of-evidian-web-access-manager-account-takeover-flaw",
+   "deadline": null,
+   "overview": "認証なしで任意のアカウントに自分のFIDO2認証情報を登録できる欠陥が、12月5日時点で悪用されていた。",
+   "detail": "WebAuthnとFIDO2のREST APIに認証がなかった。修正を当てても、登録済みの不正な認証情報は消えない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "SecurityReview",
+     "url": "https://securityreview.com/news/cert-fr-reports-exploitation-of-evidian-web-access-manager-account-takeover-flaw"
+    }
+   ]
+  },
+  {
+   "id": "adminer-pre-auth-rce",
+   "rank": 3,
+   "product": "Adminer",
+   "title": "Pre-Auth Adminer RCE Fixed in 6.3.4, Docker Image Still Vulnerable",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月25日に修正版6.3.4 ／ 実証コードあり ／ 悪用報告なし",
+   "action": "☐ 配置済みPHPファイルを6.3.4以降へ置き換える ☐ Docker利用時はイメージ内の版を実測する ☐ 当てられない間はログイン画面への到達を制限する",
+   "what": "6.3.4へ替える → Dockerの版を実測する",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+   "deadline": null,
+   "overview": "アカウントなしでログイン画面からWebサーバー上でコードを実行できる欠陥が、6.3.4で直った。",
+   "detail": "PostgreSQL接続処理で、ログイン確認より前に接続を開く順序と、データベース名のNULバイトが原因だ。成立にはpdo_pgsqlドライバなどの条件が要るが、公式イメージは既定で条件を満たす。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+    }
+   ]
+  },
+  {
+   "id": "argo-cd-repo-server-rce",
+   "rank": 4,
+   "product": "Argo CD",
+   "title": "Two Argo CD Repo-Server Flaws Let Limited Users Run Commands",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-159564",
+   "cvss": 9.9,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月15日に修正版 ／ CVE公表は12月24日 ／ 悪用報告なし",
+   "action": "☐ 3.4.19、3.5.13、3.6.7へ上げる（2.xは3系へ移行） ☐ 上げられない間は--enable-helmを外す",
+   "what": "修正版へ上げる → Helm連携を止める",
+   "sourceLabel": "Argo CD GHSA",
+   "sourceUrl": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw",
+   "deadline": null,
+   "overview": "限られた権限の利用者が共有のrepo-server上で任意のコマンドを実行できる欠陥2件のCVEが公表された。",
+   "detail": "1件はKustomizeのHelmリリース名への細工で、もう1件は追跡リポジトリ内のシンボリックリンク経由だ。repo-serverが扱う全リポジトリの内容と認証情報に届く可能性がある。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Argo CD GHSA",
+     "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw"
+    }
+   ]
+  },
+  {
+   "id": "adoptium-signing-key-leak",
+   "rank": 5,
+   "product": "Eclipse Adoptium / Temurin",
+   "title": "Leaked Adoptium Signing Key Used to Alter Temurin 17 Download Listing",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月24日に鍵漏洩と掲載改変 ／ APIは12月25日に復旧",
+   "action": "☐ 12月24日前後に取得したTemurinはチェックサムとGPG署名を照合する ☐ Adoptium API依存のCIが復旧後の応答で動くか確かめる",
+   "what": "取得物の署名を照合する → CIを確認する",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+   "deadline": null,
+   "overview": "AdoptiumのCIシークレットが漏れ、Temurin 17のダウンロード先を書き換えた掲載に正規の署名が使われた。",
+   "detail": "配布物自体の署名は別鍵で、そちらの侵害は確認されていない。改変された掲載が実際に配信されたかは不明だ。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+    }
+   ]
+  },
+  {
+   "id": "zerotier-controller-keys",
+   "rank": 6,
+   "product": "ZeroTier",
+   "title": "ZeroTier Breach May Have Exposed Hosted Controller Keys",
+   "category": "業界",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月24日に公表 ／ 不正アクセスは12月18日から22日（暫定）",
+   "action": "☐ 新しいネットワークを作り全端末を移す ☐ MFAを再設定する ☐ 見覚えのない端末や管理者、設定変更を探す",
+   "what": "ネットワークを作り直す → MFAを再設定する",
+   "sourceLabel": "Rescana",
+   "sourceUrl": "https://www.rescana.com/post/zerotier-central-security-incident-controller-keys-migrate-networks-reset-mfa-now",
+   "deadline": null,
+   "overview": "ZeroTierのシステムへ侵入され、顧客ネットワークを管理するホスト型コントローラ鍵に触れられた可能性がある。",
+   "detail": "鍵があればネットワーク構成を変え、不正な端末を追加できる。ZeroTierは新規ネットワークの作成と端末移行、MFA再設定を求めている。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Rescana",
+     "url": "https://www.rescana.com/post/zerotier-central-security-incident-controller-keys-migrate-networks-reset-mfa-now"
+    }
+   ]
+  },
+  {
+   "id": "ec-cube-3-auth-bypass",
+   "rank": 7,
+   "product": "EC-CUBE 3",
+   "title": "EC-CUBE 3 Auth Bypass Exposes Admin Functions Without Login",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-154041",
+   "cvss": 8.3,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月23日にJVN公表 ／ 悪用確認の公表なし",
+   "action": "☐ 版を確認し、対象なら修正ファイルを当てる ☐ カスタマイズ環境では差分の手作業反映要否を確かめる",
+   "what": "版を確認する → 修正ファイルを当てる",
+   "sourceLabel": "JVN",
+   "sourceUrl": "https://jvn.jp/jp/JVN03446866/",
+   "deadline": null,
+   "overview": "ログインなしで管理画面の機能を操作され、データを閲覧・改ざんされるおそれがある。",
+   "detail": "代替パス経由の認証回避だ。対象は3.0.2から3.0.18-p7で、会員情報や受注履歴を扱う店舗では年末年始の休業前に当てる必要がある。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "JVN",
+     "url": "https://jvn.jp/jp/JVN03446866/"
+    }
+   ]
+  }
+ ]
+}
