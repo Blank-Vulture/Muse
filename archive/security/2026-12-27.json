@@ -1,0 +1,216 @@
+{
+ "date": "2026-12-27",
+ "items": [
+  {
+   "id": "anacron-backdoor",
+   "rank": 1,
+   "product": "anacron (Debian / Ubuntu)",
+   "title": "Year-Old anacron Backdoor Ran Payloads as Root",
+   "category": "Linux・モバイル",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-159651",
+   "cvss": 7.0,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月24日に公表 ／ 修正版は12月25日までに出そろった ／ 悪用報告なし",
+   "action": "☐ anacronの版を確認する ☐ 対象なら修正版へ上げる ☐ 対象版を使っていた期間の不審な実行を調べる",
+   "what": "版を確認する → 修正版へ上げる",
+   "sourceLabel": "Tenable",
+   "sourceUrl": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+   "deadline": null,
+   "overview": "Debian系のanacron 2.3-46から2.3-53に、約1年隠れていた裏口が見つかった。",
+   "detail": "特定のファイルを用意すると、その中身がroot権限で実行される。Debian安定版とUbuntu LTSは対象外で、Debian testing・unstable、Kali、Ubuntu 26.10などが対象だった。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Tenable",
+     "url": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor"
+    }
+   ]
+  },
+  {
+   "id": "movable-type-kev-deadline",
+   "rank": 2,
+   "product": "Movable Type",
+   "title": "Exploited Movable Type Flaws Pass CISA KEV Deadline",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-125615",
+   "cvss": 9.3,
+   "kev": true,
+   "kevAdded": "2026-12-23",
+   "deadlineLabel": "KEV対応期限は12月26日 ／ 攻撃を観測済み ／ 更新先は9.3.3など",
+   "action": "☐ 9.3.3、9.0.13、8.8.9へ更新する ☐ mt-wizard.cgiを削除する ☐ ウィザードとData APIへの不審なアクセスをログで確認する",
+   "what": "更新する → ウィザードを削除する",
+   "sourceLabel": "Patronum Cyber Solutions",
+   "sourceUrl": "https://patronum.si/blog/movable-type-mt-wizard-command-injection-kev",
+   "deadline": null,
+   "overview": "認証なしOSコマンド実行とData APIの情報漏洩は、KEVの対応期限が12月26日だった。",
+   "detail": "ウィザードへの攻撃は公表時点で観測されていた。12月1日版で止めると、別の認証なしコード実行が残る。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Patronum Cyber Solutions",
+     "url": "https://patronum.si/blog/movable-type-mt-wizard-command-injection-kev"
+    }
+   ]
+  },
+  {
+   "id": "authentik-nginx-forward-auth",
+   "rank": 3,
+   "product": "authentik",
+   "title": "nginx Forward-Auth Bypass Reaches Protected Apps Without Login",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-160086",
+   "cvss": 9.1,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月26日にCVE公開 ／ 修正版2026.5.9・2026.8.7 ／ 悪用報告なし",
+   "action": "☐ authentikとoutpostを2026.5.9または2026.8.7以降へ更新する ☐ 更新まではnginx forward-auth連携を止める ☐ 不審なリクエストをログで確認する",
+   "what": "更新する → 連携を止める",
+   "sourceLabel": "ForeThreat",
+   "sourceUrl": "https://forethreat.com/news/authentik-cve-2026-160086-nginx-forward-auth-bypass-dec-2026/",
+   "deadline": null,
+   "overview": "nginxとauthentikでURLの解釈がずれることを突き、ログインなしで保護対象アプリを読み書きできる。",
+   "detail": "対象はnginx forward-auth連携を使う構成のみだ。同じ修正版で、連携JWTで他人になりすませる欠陥も直っている。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "ForeThreat",
+     "url": "https://forethreat.com/news/authentik-cve-2026-160086-nginx-forward-auth-bypass-dec-2026/"
+    }
+   ]
+  },
+  {
+   "id": "rsa-authentication-manager-ctkip",
+   "rank": 4,
+   "product": "RSA Authentication Manager",
+   "title": "Unauthenticated RCE in SecurID Token Provisioning Service",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-103052",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月25日にCVE公開 ／ KEV未掲載 ／ 悪用報告なし",
+   "action": "☐ プライマリ、レプリカ、全Web Tierの版を棚卸しする ☐ 修正版へ更新する ☐ すぐ無理ならDynamic Seed Provisioningを止める",
+   "what": "版を棚卸しする → 更新する",
+   "sourceLabel": "ForeThreat",
+   "sourceUrl": "https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/",
+   "deadline": null,
+   "overview": "SecurIDトークン配布用のCT-KIPサービスに、認証なしでコード実行できる欠陥のCVEが公開された。",
+   "detail": "CT-KIPは信頼できないネットワークに面し、認証を要求しない設計だ。修正版は8.9 P4、8.8 P5、8.7 SP2 P8だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "ForeThreat",
+     "url": "https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/"
+    }
+   ]
+  },
+  {
+   "id": "npm-fake-ai-coding-clis",
+   "rank": 5,
+   "product": "npm（偽AIコーディングCLI）",
+   "title": "Fake AI Coding CLIs on npm Proxy Prompts and Steal API Keys",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月23日に公表 ／ 修正版なし ／ 削除とキー交換",
+   "action": "☐ 4パッケージが開発機やCIに入っていないか確認する ☐ あれば削除し、APIキーを交換する ☐ 送信された可能性のある内容に秘密情報がないか確認する",
+   "what": "入っていないか確認する → キーを交換する",
+   "sourceLabel": "vibecoding.inc",
+   "sourceUrl": "https://vibecoding.inc/articles/coordinated-npm-campaign-plants-credential-stealing-malware-ai-coding-cli-tools",
+   "deadline": null,
+   "overview": "AIコーディングCLIを装うnpmパッケージ4件が、APIキーを盗み、LLMへのリクエストを攻撃者側へ中継していた。",
+   "detail": "対象はprime-coding-agent、agent-free、orbitron-cli、orbitron-tuiだ。プロンプトやコードの文脈まで送られていたとされる。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "vibecoding.inc",
+     "url": "https://vibecoding.inc/articles/coordinated-npm-campaign-plants-credential-stealing-malware-ai-coding-cli-tools"
+    }
+   ]
+  },
+  {
+   "id": "mynaportal-related-leak",
+   "rank": 6,
+   "product": "マイナポータル関連システム",
+   "title": "Mynaportal Application Systems May Have Leaked Data on 300,000 People",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月25日にデジタル庁が発表 ／ 関連サービスは停止中",
+   "action": "☐ デジタル庁や関係機関を装う連絡に注意する ☐ 停止中の手続きは代替手段を確認する ☐ 対象者への通知を待つ",
+   "what": "装う連絡に注意する → 代替手段を確認する",
+   "sourceLabel": "ITmedia NEWS",
+   "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/25/2000004415/",
+   "deadline": null,
+   "overview": "電子申請システムなどへの不正アクセスで、約30万人分の個人情報が漏れた可能性がある。",
+   "detail": "マイナンバー約9,000人分と口座番号約1万1,000人分を含む。マイナポータル本体やマイナ保険証への不正アクセスはない。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "ITmedia NEWS",
+     "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004415/"
+    }
+   ]
+  },
+  {
+   "id": "coinbase-deposit-bug",
+   "rank": 7,
+   "product": "Coinbase",
+   "title": "Coinbase Deposit Bug Exploited to Take Corporate Cash",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月25日に悪用と修正を公表 ／ 金額は未公表",
+   "action": "☐ 利用者側の作業はない ☐ Coinbaseを装う連絡には注意し、公式発表を確認する",
+   "what": "公式発表を確認する",
+   "sourceLabel": "CoinDesk",
+   "sourceUrl": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
+   "deadline": null,
+   "overview": "入金処理の欠陥を突かれ、Coinbaseの会社資金が12月25日に盗まれた。",
+   "detail": "Coinbaseは欠陥を修正し、顧客資金とアカウントへの影響はないとしている。約8,600万ドルという数字はオンチェーン追跡者の推定だ。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "CoinDesk",
+     "url": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
+    }
+   ]
+  }
+ ]
+}

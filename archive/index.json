@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-27",
+   "count": 7,
+   "top": [
+    "Claude Code effort再設定",
+    "DeepRSI規則違反",
+    "Ling-3.3-flash"
+   ]
+  },
+  {
    "date": "2026-12-26",
    "count": 7,
    "top": [
@@ -209,6 +218,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-27",
+   "count": 7,
+   "top": [
+    "anacron (Debian / Ubuntu)",
+    "Movable Type",
+    "authentik"
+   ]
+  },
   {
    "date": "2026-12-26",
    "count": 7,
