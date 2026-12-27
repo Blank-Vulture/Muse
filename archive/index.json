@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-28",
+   "count": 7,
+   "top": [
+    "Claude Code/Coworkのファイル破損",
+    "GitHubのAnthropic OAuth保護",
+    "RSIBenchのハーネス改善"
+   ]
+  },
+  {
    "date": "2026-12-27",
    "count": 7,
    "top": [
@@ -218,6 +227,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-28",
+   "count": 7,
+   "top": [
+    "Windows / Samba（SMB）",
+    "PaperCut NG/MF",
+    "Open Mercato / npm"
+   ]
+  },
   {
    "date": "2026-12-27",
    "count": 7,

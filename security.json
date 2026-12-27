@@ -1,73 +1,162 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "items": [
   {
-   "id": "anacron-backdoor",
+   "id": "windows-smb-signing-exploited",
    "rank": 1,
-   "product": "anacron (Debian / Ubuntu)",
-   "title": "Year-Old anacron Backdoor Ran Payloads as Root",
-   "category": "Linux・モバイル",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-159651",
-   "cvss": 7.0,
+   "product": "Windows / Samba（SMB）",
+   "title": "Unpatched SMB Signing Flaw Reported Exploited in Italy",
+   "category": "Microsoft",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-126983",
+   "cvss": 7.4,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月24日に公表 ／ 修正版は12月25日までに出そろった ／ 悪用報告なし",
-   "action": "☐ anacronの版を確認する ☐ 対象なら修正版へ上げる ☐ 対象版を使っていた期間の不審な実行を調べる",
-   "what": "版を確認する → 修正版へ上げる",
-   "sourceLabel": "Tenable",
-   "sourceUrl": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+   "deadlineLabel": "12月26日に悪用を確認と発表 ／ Windows修正版なし ／ Sambaは修正済み",
+   "action": "☐ SMB暗号化を必須にする ☐ できない場合はAES-GMACを署名方式の順序から外す ☐ Sambaを4.23.14、4.24.10、4.25.3以降へ更新する",
+   "what": "暗号化を必須にする → Sambaを更新する",
+   "sourceLabel": "ForeThreat",
+   "sourceUrl": "https://forethreat.com/news/windows-smb-signing-aes-gmac-nonce-reuse-cve-2026-126983/",
    "deadline": null,
-   "overview": "Debian系のanacron 2.3-46から2.3-53に、約1年隠れていた裏口が見つかった。",
-   "detail": "特定のファイルを用意すると、その中身がroot権限で実行される。Debian安定版とUbuntu LTSは対象外で、Debian testing・unstable、Kali、Ubuntu 26.10などが対象だった。",
+   "overview": "WindowsのSMB署名の欠陥は修正版がないまま悪用が確認されたとイタリア当局が発表した。",
+   "detail": "通信を中継できる攻撃者は署名済みのSMB要求や応答を偽造できる。Sambaは修正済みだがWindows 11とWindows Serverの修正版はまだ出ていない。SMB over RDMAを使う環境では暗号化だけを使う。",
    "impact": "",
-   "tags": [
-    "critical"
-   ],
+   "tags": [],
    "sources": [
     {
-     "label": "Tenable",
-     "url": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor"
+     "label": "ForeThreat",
+     "url": "https://forethreat.com/news/windows-smb-signing-aes-gmac-nonce-reuse-cve-2026-126983/"
     }
    ]
   },
   {
-   "id": "movable-type-kev-deadline",
+   "id": "papercut-ng-mf-fix-due",
    "rank": 2,
-   "product": "Movable Type",
-   "title": "Exploited Movable Type Flaws Pass CISA KEV Deadline",
-   "category": "AWS・Web",
+   "product": "PaperCut NG/MF",
+   "title": "Exploited PaperCut Servers Get Fix on December 29 Morning JST",
+   "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-125615",
-   "cvss": 9.3,
-   "kev": true,
-   "kevAdded": "2026-12-23",
-   "deadlineLabel": "KEV対応期限は12月26日 ／ 攻撃を観測済み ／ 更新先は9.3.3など",
-   "action": "☐ 9.3.3、9.0.13、8.8.9へ更新する ☐ mt-wizard.cgiを削除する ☐ ウィザードとData APIへの不審なアクセスをログで確認する",
-   "what": "更新する → ウィザードを削除する",
-   "sourceLabel": "Patronum Cyber Solutions",
-   "sourceUrl": "https://patronum.si/blog/movable-type-mt-wizard-command-injection-kev",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "攻撃を確認済み ／ 修正版は12月29日午前8時（日本時間）予定 ／ CVE未公表",
+   "action": "☐ インターネットからの接続を止める ☐ 侵害の痕跡を調べる ☐ 26.0.8または25.0.15へすぐ更新する ☐ 24系以前は26系への移行を進める",
+   "what": "接続を止める → 修正版へ更新する",
+   "sourceLabel": "SelfHostSecurity",
+   "sourceUrl": "https://selfhostsecurity.com/articles/papercut-ng-mf-vulnerability-patch-response/",
    "deadline": null,
-   "overview": "認証なしOSコマンド実行とData APIの情報漏洩は、KEVの対応期限が12月26日だった。",
-   "detail": "ウィザードへの攻撃は公表時点で観測されていた。12月1日版で止めると、別の認証なしコード実行が残る。",
+   "overview": "インターネット公開サーバーが複数の欠陥をつないだ攻撃を受けている。",
+   "detail": "修正版26.0.8と25.0.15は日本時間12月29日午前8時に出る予定だ。24系以前には修正版が出ないため26系への移行を先に進める。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Patronum Cyber Solutions",
-     "url": "https://patronum.si/blog/movable-type-mt-wizard-command-injection-kev"
+     "label": "SelfHostSecurity",
+     "url": "https://selfhostsecurity.com/articles/papercut-ng-mf-vulnerability-patch-response/"
     }
    ]
   },
   {
-   "id": "authentik-nginx-forward-auth",
+   "id": "open-mercato-ci-secrets",
    "rank": 3,
+   "product": "Open Mercato / npm",
+   "title": "Compromised Maintainer Account Prints 32 CI Secrets to Public Logs",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月26日に発生 ／ 6リポジトリ ／ npm公開トークンを含む",
+   "action": "☐ 自動更新を止め確認済みの版に固定する ☐ 0.22.0-pr3162.8764を使わない ☐ 保守者側の鍵交換と確認を待つ",
+   "what": "自動更新を止める → 版を固定する",
+   "sourceLabel": "StepSecurity",
+   "sourceUrl": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+   "deadline": null,
+   "overview": "保守者アカウントが使われ6つのリポジトリでCIの秘密情報が公開ログへ出力された。",
+   "detail": "npm公開トークンや署名鍵など32件が確認されている。攻撃者のプルリクエストから作られたプレビュー版3件も公開された。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "StepSecurity",
+     "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm"
+    }
+   ]
+  },
+  {
+   "id": "proxmox-ve-console-root",
+   "rank": 4,
+   "product": "Proxmox VE",
+   "title": "Container Console Access Can Become Host Root",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-157312",
+   "cvss": 9.9,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月22日に修正版公開 ／ 悪用報告なし ／ VE 8向け修正版は未確認",
+   "action": "☐ spiceterm 3.4.3とvncterm 1.9.3以降か確認する ☐ 全ノードを更新する ☐ VE 8ではコンソール権限を絞るかVE 9へ移行する",
+   "what": "版を確認する → 全ノードを更新する",
+   "sourceLabel": "Ostorlab",
+   "sourceUrl": "https://blog.ostorlab.co/proxmox-ve-console-escape-host-root-cve-2026-157312.html",
+   "deadline": null,
+   "overview": "コンテナコンソールを使える利用者がホストでrootとしてコマンドを実行できる欠陥が修正された。",
+   "detail": "対象はSPICEとnoVNCのコンソールでxterm.jsは対象外とされる。Proxmox VE 8向けの修正版は確認できていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Ostorlab",
+     "url": "https://blog.ostorlab.co/proxmox-ve-console-escape-host-root-cve-2026-157312.html"
+    }
+   ]
+  },
+  {
+   "id": "trellix-hx-exploited",
+   "rank": 5,
+   "product": "Trellix HX",
+   "title": "Three Unauthenticated HX Flaws Exploited, One Rated 10.0",
+   "category": "境界機器",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-13403",
+   "cvss": 10.0,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "悪用を確認済み ／ EUの悪用済み一覧に掲載 ／ CISA KEV未掲載",
+   "action": "☐ セキュリティコンテンツの版を確認する ☐ HX-DMZを切り離して専用ホットフィックスを入れる ☐ 管理ポート3000への接続を絞る",
+   "what": "版を確認する → HX-DMZへ修正を入れる",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+   "deadline": null,
+   "overview": "3つの欠陥が認証なしで使われインターネット公開機器が乗っ取られた。",
+   "detail": "最も重い欠陥のCVSSは10.0でHXコンソールで任意のコマンドを実行できる。ほかの2件も認証回避で9.2だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
+    }
+   ]
+  },
+  {
+   "id": "authentik-exploit-public",
+   "rank": 6,
    "product": "authentik",
-   "title": "nginx Forward-Auth Bypass Reaches Protected Apps Without Login",
+   "title": "Working Exploit Published for nginx Forward-Auth Login Bypass",
    "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
@@ -75,140 +164,53 @@
    "cvss": 9.1,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月26日にCVE公開 ／ 修正版2026.5.9・2026.8.7 ／ 悪用報告なし",
-   "action": "☐ authentikとoutpostを2026.5.9または2026.8.7以降へ更新する ☐ 更新まではnginx forward-auth連携を止める ☐ 不審なリクエストをログで確認する",
-   "what": "更新する → 連携を止める",
-   "sourceLabel": "ForeThreat",
-   "sourceUrl": "https://forethreat.com/news/authentik-cve-2026-160086-nginx-forward-auth-bypass-dec-2026/",
+   "deadlineLabel": "12月27日に攻撃コード公開 ／ 悪用報告なし ／ 修正版2026.5.9・2026.8.7",
+   "action": "☐ 2026.5.9または2026.8.7以降へ更新する ☐ 更新まではnginx forward-auth連携を止める ☐ 符号化されたパスを含む不審なリクエストをログで探す",
+   "what": "更新する → ログを探す",
+   "sourceLabel": "CyberSIXT",
+   "sourceUrl": "https://cybersixt.com/originals/authentik-cve-2026-160086",
    "deadline": null,
-   "overview": "nginxとauthentikでURLの解釈がずれることを突き、ログインなしで保護対象アプリを読み書きできる。",
-   "detail": "対象はnginx forward-auth連携を使う構成のみだ。同じ修正版で、連携JWTで他人になりすませる欠陥も直っている。",
+   "overview": "nginx forward-auth連携でログインを回避できる欠陥について動く攻撃コードが公開された。",
+   "detail": "対象はnginx forward-auth連携を使う構成のみだ。悪用の報告は見つかっていない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "ForeThreat",
-     "url": "https://forethreat.com/news/authentik-cve-2026-160086-nginx-forward-auth-bypass-dec-2026/"
+     "label": "CyberSIXT",
+     "url": "https://cybersixt.com/originals/authentik-cve-2026-160086"
     }
    ]
   },
   {
-   "id": "rsa-authentication-manager-ctkip",
-   "rank": 4,
-   "product": "RSA Authentication Manager",
-   "title": "Unauthenticated RCE in SecurID Token Provisioning Service",
-   "category": "サーバー技術",
+   "id": "servicenow-ai-platform-kev",
+   "rank": 7,
+   "product": "ServiceNow AI Platform",
+   "title": "Unauthenticated Sandbox Escape Exploited, Listed in KEV",
+   "category": "AWS・Web",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-103052",
-   "cvss": 9.8,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月25日にCVE公開 ／ KEV未掲載 ／ 悪用報告なし",
-   "action": "☐ プライマリ、レプリカ、全Web Tierの版を棚卸しする ☐ 修正版へ更新する ☐ すぐ無理ならDynamic Seed Provisioningを止める",
-   "what": "版を棚卸しする → 更新する",
-   "sourceLabel": "ForeThreat",
-   "sourceUrl": "https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/",
+   "cve": "CVE-2026-138442",
+   "cvss": 9.3,
+   "kev": true,
+   "kevAdded": "2026-12-22",
+   "deadlineLabel": "KEV対応期限は12月25日 ／ 限定的な悪用を確認 ／ 自前運用は要更新",
+   "action": "☐ 運用形態とビルド番号まで確認する ☐ 自前運用なら修正版へ更新する ☐ 管理者アカウントとスクリプトの不審な変更を調べる",
+   "what": "ビルドを確認する → 更新する",
+   "sourceLabel": "Security News Feed",
+   "sourceUrl": "https://securitynewsfeed.com/posts/servicenow-ai-platform-cve-2026-138442-unauthenticated-sandbox-escape-exploited-kev/",
    "deadline": null,
-   "overview": "SecurIDトークン配布用のCT-KIPサービスに、認証なしでコード実行できる欠陥のCVEが公開された。",
-   "detail": "CT-KIPは信頼できないネットワークに面し、認証を要求しない設計だ。修正版は8.9 P4、8.8 P5、8.7 SP2 P8だ。",
+   "overview": "ログインなしでスクリプトの制限を抜けてコードを実行できる欠陥が悪用された。",
+   "detail": "ServiceNowが預かる環境は更新済みとされる。自前で運用する環境はビルド番号まで含めて修正版か確認する。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "ForeThreat",
-     "url": "https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/"
-    }
-   ]
-  },
-  {
-   "id": "npm-fake-ai-coding-clis",
-   "rank": 5,
-   "product": "npm（偽AIコーディングCLI）",
-   "title": "Fake AI Coding CLIs on npm Proxy Prompts and Steal API Keys",
-   "category": "AWS・Web",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": null,
-   "cvss": null,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月23日に公表 ／ 修正版なし ／ 削除とキー交換",
-   "action": "☐ 4パッケージが開発機やCIに入っていないか確認する ☐ あれば削除し、APIキーを交換する ☐ 送信された可能性のある内容に秘密情報がないか確認する",
-   "what": "入っていないか確認する → キーを交換する",
-   "sourceLabel": "vibecoding.inc",
-   "sourceUrl": "https://vibecoding.inc/articles/coordinated-npm-campaign-plants-credential-stealing-malware-ai-coding-cli-tools",
-   "deadline": null,
-   "overview": "AIコーディングCLIを装うnpmパッケージ4件が、APIキーを盗み、LLMへのリクエストを攻撃者側へ中継していた。",
-   "detail": "対象はprime-coding-agent、agent-free、orbitron-cli、orbitron-tuiだ。プロンプトやコードの文脈まで送られていたとされる。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "vibecoding.inc",
-     "url": "https://vibecoding.inc/articles/coordinated-npm-campaign-plants-credential-stealing-malware-ai-coding-cli-tools"
-    }
-   ]
-  },
-  {
-   "id": "mynaportal-related-leak",
-   "rank": 6,
-   "product": "マイナポータル関連システム",
-   "title": "Mynaportal Application Systems May Have Leaked Data on 300,000 People",
-   "category": "業界",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": null,
-   "cvss": null,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月25日にデジタル庁が発表 ／ 関連サービスは停止中",
-   "action": "☐ デジタル庁や関係機関を装う連絡に注意する ☐ 停止中の手続きは代替手段を確認する ☐ 対象者への通知を待つ",
-   "what": "装う連絡に注意する → 代替手段を確認する",
-   "sourceLabel": "ITmedia NEWS",
-   "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/25/2000004415/",
-   "deadline": null,
-   "overview": "電子申請システムなどへの不正アクセスで、約30万人分の個人情報が漏れた可能性がある。",
-   "detail": "マイナンバー約9,000人分と口座番号約1万1,000人分を含む。マイナポータル本体やマイナ保険証への不正アクセスはない。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "ITmedia NEWS",
-     "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004415/"
-    }
-   ]
-  },
-  {
-   "id": "coinbase-deposit-bug",
-   "rank": 7,
-   "product": "Coinbase",
-   "title": "Coinbase Deposit Bug Exploited to Take Corporate Cash",
-   "category": "業界",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": null,
-   "cvss": null,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月25日に悪用と修正を公表 ／ 金額は未公表",
-   "action": "☐ 利用者側の作業はない ☐ Coinbaseを装う連絡には注意し、公式発表を確認する",
-   "what": "公式発表を確認する",
-   "sourceLabel": "CoinDesk",
-   "sourceUrl": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
-   "deadline": null,
-   "overview": "入金処理の欠陥を突かれ、Coinbaseの会社資金が12月25日に盗まれた。",
-   "detail": "Coinbaseは欠陥を修正し、顧客資金とアカウントへの影響はないとしている。約8,600万ドルという数字はオンチェーン追跡者の推定だ。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "CoinDesk",
-     "url": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
+     "label": "Security News Feed",
+     "url": "https://securitynewsfeed.com/posts/servicenow-ai-platform-cve-2026-138442-unauthenticated-sandbox-escape-exploited-kev/"
     }
    ]
   }
