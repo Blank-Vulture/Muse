@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-29",
+   "count": 7,
+   "top": [
+    "Claude Desktopの端末検査",
+    "CodexのAI承認",
+    "米AIチップ輸出規制"
+   ]
+  },
+  {
    "date": "2026-12-28",
    "count": 7,
    "top": [
@@ -227,6 +236,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-29",
+   "count": 7,
+   "top": [
+    "SonicWall SMA 1000",
+    "PaperCut NG/MF",
+    "HaloPSA"
+   ]
+  },
   {
    "date": "2026-12-28",
    "count": 7,

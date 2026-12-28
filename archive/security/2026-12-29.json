@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-29",
+ "items": [
+  {
+   "id": "sonicwall-sma1000-kev",
+   "rank": 1,
+   "product": "SonicWall SMA 1000",
+   "title": "KEV-listed Auth Bypass in SMA 1000 Management API",
+   "category": "境界機器",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-152654",
+   "cvss": 9.8,
+   "kev": true,
+   "kevAdded": "2026-12-28",
+   "deadlineLabel": "12月28日にKEV入り ／ 対応期限は12月31日 ／ 侵害痕跡の確認も必要",
+   "action": "☐ 12.4.3-04052以降へ更新する ☐ 管理画面とSSHの公開範囲を確認する ☐ 設定変更など侵害の痕跡を調べる",
+   "what": "更新する → 侵害の痕跡を調べる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "ログインなしで管理画面のAPIを迂回できる欠陥が実際に使われている。",
+   "detail": "SonicWallは12月17日に悪用の疑いを示していた。CISAは12月28日に悪用を確認し、KEVへ追加した。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "papercut-fix-released",
+   "rank": 2,
+   "product": "PaperCut NG/MF",
+   "title": "Emergency Fix Released for Exploited Print Server Chains",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-160619",
+   "cvss": 9.2,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "修正版26.0.8・25.0.15を公開 ／ 悪用を確認済み ／ CVEとCVSSは報道ベース",
+   "action": "☐ 26.0.8または25.0.15へすぐ更新する ☐ 24系以前は26系へ移行する ☐ 不審な管理者アカウントや外向き接続を調べる",
+   "what": "更新する → 侵害の痕跡を調べる",
+   "sourceLabel": "GEO Roundtable",
+   "sourceUrl": "https://geroundtable.com/papercut-fixes-26-0-8-anthropic-cves-print-servers/",
+   "deadline": null,
+   "overview": "狙われていた印刷サーバーの修正版が、予告どおり12月29日午前8時に出た。",
+   "detail": "攻撃は複数の欠陥をつないでコードを実行する。12月10日の更新を入れた環境でも、今回の更新が改めて必要だ。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "GEO Roundtable",
+     "url": "https://geroundtable.com/papercut-fixes-26-0-8-anthropic-cves-print-servers/"
+    }
+   ]
+  },
+  {
+   "id": "halopsa-halo2shell",
+   "rank": 3,
+   "product": "HaloPSA",
+   "title": "Halo2Shell Unauthenticated RCE Used on Self-hosted Servers",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "攻撃コード公開済み ／ 自前運用で悪用を確認 ／ CVE未採番",
+   "action": "☐ 自前運用を止めて修正版へ更新する ☐ ログを保全して侵害の痕跡を調べる ☐ 不審な管理用APIキーを確認する",
+   "what": "止める → 更新する",
+   "sourceLabel": "IT Management News",
+   "sourceUrl": "https://www.itmanagementnews.com/halopsa-halo2shell-self-hosted-exploitation/",
+   "deadline": null,
+   "overview": "ログインなしで管理用の鍵を作り、最終的に強い権限でコードを実行できる攻撃が使われている。",
+   "detail": "提供側の環境は修正して復旧した。自前で運用する環境では悪用が確認され、停止と更新が呼びかけられている。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "IT Management News",
+     "url": "https://www.itmanagementnews.com/halopsa-halo2shell-self-hosted-exploitation/"
+    }
+   ]
+  },
+  {
+   "id": "movable-type-kev",
+   "rank": 4,
+   "product": "Movable Type",
+   "title": "KEV-listed Code Injection in Listing Framework",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-139968",
+   "cvss": 9.8,
+   "kev": true,
+   "kevAdded": "2026-12-28",
+   "deadlineLabel": "12月28日にKEV入り ／ 対応期限は12月31日 ／ 修正版は公開済み",
+   "action": "☐ 9.3.3、9.0.13、8.8.9のいずれかへ更新する ☐ 管理画面とData APIのログを調べる",
+   "what": "更新する → ログを調べる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "deadline": null,
+   "overview": "管理画面と外部向けAPIが共有する一覧表示の仕組みで、ログインなしにコードを実行できる。",
+   "detail": "修正版は12月22日に出た。12月24日にはこの欠陥への攻撃が観測された。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "ansible-galaxy-breach",
+   "rank": 5,
+   "product": "Ansible Galaxy",
+   "title": "Registry Breached and Offline Since December 26",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月26日から停止中 ／ 12月7日以降の取得分を確認 ／ 改変の有無は未確定",
+   "action": "☐ 12月7日以降に取得した部品を棚卸しする ☐ ハッシュや差分を確認する ☐ 影響範囲が分かるまで再取得を控える",
+   "what": "取得分を棚卸しする → 差分を確認する",
+   "sourceLabel": "StepSecurity",
+   "sourceUrl": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+   "deadline": null,
+   "overview": "Ansibleの公式配布場所が侵害され、12月26日から止まったままになっている。",
+   "detail": "12月7日以降に取得した部品が改変されたかは、まだ確定していない。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "StepSecurity",
+     "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+    }
+   ]
+  },
+  {
+   "id": "systancia-gate-rce",
+   "rank": 6,
+   "product": "Systancia CyberElements",
+   "title": "Exploited Pre-auth RCE Chain Reaches Root on Gateways",
+   "category": "境界機器",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-145722",
+   "cvss": 10.0,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "悪用を確認済み ／ 修正は利用者向け配布 ／ CISA KEV未掲載",
+   "action": "☐ 利用者向け配布の修正を入れる ☐ 修正までは接続できる送信元を絞る ☐ 機器の変更履歴を調べる",
+   "what": "修正を入れる → 変更履歴を調べる",
+   "sourceLabel": "TSN Media",
+   "sourceUrl": "https://tsnmedia.org/systancia-cyberelements-exploited-rce/",
+   "deadline": null,
+   "overview": "遠隔接続の境界機器で、ログインなしにコードを実行し、管理者権限まで取れる攻撃が使われている。",
+   "detail": "修正は利用者向けの配布場所で出ている。公開された修正版の番号はない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "TSN Media",
+     "url": "https://tsnmedia.org/systancia-cyberelements-exploited-rce/"
+    }
+   ]
+  },
+  {
+   "id": "activemq-websocket-rce",
+   "rank": 7,
+   "product": "Apache ActiveMQ Classic",
+   "title": "Unauthenticated RCE via WebSocket Connector",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-149118",
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "修正版5.19.13・6.4.1公開済み ／ 攻撃コード公開と報道 ／ 悪用報告なし",
+   "action": "☐ 5.19.13または6.4.1へ更新する ☐ 更新まではWebSocket接続を止めるか絞る ☐ 古い設定で開いていないか確認する",
+   "what": "更新する → 接続設定を確認する",
+   "sourceLabel": "Ostorlab",
+   "sourceUrl": "https://blog.ostorlab.co/activemq-websocket-flaw-rce-cve-2026-149118.html",
+   "deadline": null,
+   "overview": "WebSocket接続が有効な環境では、ログイン前に設定を読み込ませてコードを実行できる。",
+   "detail": "標準設定ではWebSocketは無効だ。古い設定を引き継いだ環境では開いたままの場合がある。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Ostorlab",
+     "url": "https://blog.ostorlab.co/activemq-websocket-flaw-rce-cve-2026-149118.html"
+    }
+   ]
+  }
+ ]
+}
