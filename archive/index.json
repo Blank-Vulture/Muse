@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-30",
+   "count": 7,
+   "top": [
+    "Claude Desktopの許可リスト",
+    "BedrockのCodexハーネス",
+    "Gemini 4コード流出"
+   ]
+  },
+  {
    "date": "2026-12-29",
    "count": 7,
    "top": [
@@ -236,6 +245,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-30",
+   "count": 7,
+   "top": [
+    "Citrix Endpoint Management cloud",
+    "Nu Html Checker",
+    "Ansible Galaxy"
+   ]
+  },
   {
    "date": "2026-12-29",
    "count": 7,

@@ -1,119 +1,57 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "items": [
   {
-   "id": "sonicwall-sma1000-kev",
+   "id": "citrix-cem-cloud-breach",
    "rank": 1,
-   "product": "SonicWall SMA 1000",
-   "title": "KEV-listed Auth Bypass in SMA 1000 Management API",
-   "category": "境界機器",
+   "product": "Citrix Endpoint Management cloud",
+   "title": "Cloud Breach Copied Customer Credentials and Keys",
+   "category": "業界",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-152654",
+   "cve": "CVE-2026-90436",
    "cvss": 9.8,
    "kev": true,
-   "kevAdded": "2026-12-28",
-   "deadlineLabel": "12月28日にKEV入り ／ 対応期限は12月31日 ／ 侵害痕跡の確認も必要",
-   "action": "☐ 12.4.3-04052以降へ更新する ☐ 管理画面とSSHの公開範囲を確認する ☐ 設定変更など侵害の痕跡を調べる",
-   "what": "更新する → 侵害の痕跡を調べる",
-   "sourceLabel": "CISA",
-   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "kevAdded": null,
+   "deadlineLabel": "12月24日に侵害 ／ 全顧客に認証情報の交換を呼びかけ ／ Entra IDも対象",
+   "action": "☐ APIキーとトークンを替える ☐ 証明書を更新する ☐ ADとEntra IDの認証情報をリセットする ☐ Wi-Fi・VPNパスワードを替える",
+   "what": "認証情報を替える → 12月24日以降を調べる",
+   "sourceLabel": "BleepingComputer",
+   "sourceUrl": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
    "deadline": null,
-   "overview": "ログインなしで管理画面のAPIを迂回できる欠陥が実際に使われている。",
-   "detail": "SonicWallは12月17日に悪用の疑いを示していた。CISAは12月28日に悪用を確認し、KEVへ追加した。",
+   "overview": "端末管理クラウドが侵害され、顧客の認証情報や鍵がコピーされた。",
+   "detail": "攻撃者はApache Axis 1.4の既知の欠陥を使い、サービス側の認証情報や顧客データベース、バックアップへ進んだ。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "CISA",
-     "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+     "label": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
     }
    ]
   },
   {
-   "id": "papercut-fix-released",
+   "id": "nu-html-checker-kev",
    "rank": 2,
-   "product": "PaperCut NG/MF",
-   "title": "Emergency Fix Released for Exploited Print Server Chains",
+   "product": "Nu Html Checker",
+   "title": "KEV-listed Unauthenticated RCE in Validator Service",
    "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-160619",
-   "cvss": 9.2,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "修正版26.0.8・25.0.15を公開 ／ 悪用を確認済み ／ CVEとCVSSは報道ベース",
-   "action": "☐ 26.0.8または25.0.15へすぐ更新する ☐ 24系以前は26系へ移行する ☐ 不審な管理者アカウントや外向き接続を調べる",
-   "what": "更新する → 侵害の痕跡を調べる",
-   "sourceLabel": "GEO Roundtable",
-   "sourceUrl": "https://geroundtable.com/papercut-fixes-26-0-8-anthropic-cves-print-servers/",
-   "deadline": null,
-   "overview": "狙われていた印刷サーバーの修正版が、予告どおり12月29日午前8時に出た。",
-   "detail": "攻撃は複数の欠陥をつないでコードを実行する。12月10日の更新を入れた環境でも、今回の更新が改めて必要だ。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "GEO Roundtable",
-     "url": "https://geroundtable.com/papercut-fixes-26-0-8-anthropic-cves-print-servers/"
-    }
-   ]
-  },
-  {
-   "id": "halopsa-halo2shell",
-   "rank": 3,
-   "product": "HaloPSA",
-   "title": "Halo2Shell Unauthenticated RCE Used on Self-hosted Servers",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": null,
-   "cvss": null,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "攻撃コード公開済み ／ 自前運用で悪用を確認 ／ CVE未採番",
-   "action": "☐ 自前運用を止めて修正版へ更新する ☐ ログを保全して侵害の痕跡を調べる ☐ 不審な管理用APIキーを確認する",
-   "what": "止める → 更新する",
-   "sourceLabel": "IT Management News",
-   "sourceUrl": "https://www.itmanagementnews.com/halopsa-halo2shell-self-hosted-exploitation/",
-   "deadline": null,
-   "overview": "ログインなしで管理用の鍵を作り、最終的に強い権限でコードを実行できる攻撃が使われている。",
-   "detail": "提供側の環境は修正して復旧した。自前で運用する環境では悪用が確認され、停止と更新が呼びかけられている。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "IT Management News",
-     "url": "https://www.itmanagementnews.com/halopsa-halo2shell-self-hosted-exploitation/"
-    }
-   ]
-  },
-  {
-   "id": "movable-type-kev",
-   "rank": 4,
-   "product": "Movable Type",
-   "title": "KEV-listed Code Injection in Listing Framework",
-   "category": "AWS・Web",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-139968",
+   "cve": "CVE-2026-161211",
    "cvss": 9.8,
    "kev": true,
-   "kevAdded": "2026-12-28",
-   "deadlineLabel": "12月28日にKEV入り ／ 対応期限は12月31日 ／ 修正版は公開済み",
-   "action": "☐ 9.3.3、9.0.13、8.8.9のいずれかへ更新する ☐ 管理画面とData APIのログを調べる",
-   "what": "更新する → ログを調べる",
+   "kevAdded": "2026-12-29",
+   "deadlineLabel": "12月29日にKEV入り ／ 対応期限は1月1日 ／ 修正版26.12.22",
+   "action": "☐ 26.12.22へ更新する ☐ 更新までは公開を止める ☐ 侵害の痕跡を調べる",
+   "what": "更新する → 侵害の痕跡を調べる",
    "sourceLabel": "CISA",
-   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
    "deadline": null,
-   "overview": "管理画面と外部向けAPIが共有する一覧表示の仕組みで、ログインなしにコードを実行できる。",
-   "detail": "修正版は12月22日に出た。12月24日にはこの欠陥への攻撃が観測された。",
+   "overview": "Webサービスとして動かす環境で、ログインなしにコマンドを実行できる欠陥が実際に使われている。",
+   "detail": "修正版は26.12.22だ。W3Cの公開環境への侵入にも使われたと報じられている。",
    "impact": "",
    "tags": [
     "critical"
@@ -121,15 +59,15 @@
    "sources": [
     {
      "label": "CISA",
-     "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
     }
    ]
   },
   {
-   "id": "ansible-galaxy-breach",
-   "rank": 5,
+   "id": "ansible-galaxy-tokens",
+   "rank": 3,
    "product": "Ansible Galaxy",
-   "title": "Registry Breached and Offline Since December 26",
+   "title": "Breach Exposed GitHub and Galaxy Tokens in Logs",
    "category": "AWS・Web",
    "severity": "high",
    "severityLabel": "High",
@@ -137,82 +75,142 @@
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月26日から停止中 ／ 12月7日以降の取得分を確認 ／ 改変の有無は未確定",
-   "action": "☐ 12月7日以降に取得した部品を棚卸しする ☐ ハッシュや差分を確認する ☐ 影響範囲が分かるまで再取得を控える",
-   "what": "取得分を棚卸しする → 差分を確認する",
-   "sourceLabel": "StepSecurity",
-   "sourceUrl": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+   "deadlineLabel": "12月26日から停止中 ／ トークンの件数は調査側の報告 ／ 公式は未確認",
+   "action": "☐ GitHub連携を外す ☐ 公開用トークンを替える ☐ 12月7日以降の取得分を調べる",
+   "what": "連携を外す → 取得分を調べる",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
    "deadline": null,
-   "overview": "Ansibleの公式配布場所が侵害され、12月26日から止まったままになっている。",
-   "detail": "12月7日以降に取得した部品が改変されたかは、まだ確定していない。",
+   "overview": "公開された取り込みログにGitHubのトークン62件とGalaxyのAPIトークン31件が残っていたと報告された。",
+   "detail": "公式は侵害を確認しているが、トークンの件数はまだ確認していない。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "StepSecurity",
-     "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
     }
    ]
   },
   {
-   "id": "systancia-gate-rce",
-   "rank": 6,
-   "product": "Systancia CyberElements",
-   "title": "Exploited Pre-auth RCE Chain Reaches Root on Gateways",
-   "category": "境界機器",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-145722",
-   "cvss": 10.0,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "悪用を確認済み ／ 修正は利用者向け配布 ／ CISA KEV未掲載",
-   "action": "☐ 利用者向け配布の修正を入れる ☐ 修正までは接続できる送信元を絞る ☐ 機器の変更履歴を調べる",
-   "what": "修正を入れる → 変更履歴を調べる",
-   "sourceLabel": "TSN Media",
-   "sourceUrl": "https://tsnmedia.org/systancia-cyberelements-exploited-rce/",
-   "deadline": null,
-   "overview": "遠隔接続の境界機器で、ログインなしにコードを実行し、管理者権限まで取れる攻撃が使われている。",
-   "detail": "修正は利用者向けの配布場所で出ている。公開された修正版の番号はない。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "TSN Media",
-     "url": "https://tsnmedia.org/systancia-cyberelements-exploited-rce/"
-    }
-   ]
-  },
-  {
-   "id": "activemq-websocket-rce",
-   "rank": 7,
-   "product": "Apache ActiveMQ Classic",
-   "title": "Unauthenticated RCE via WebSocket Connector",
+   "id": "glpi-genericobject-kev",
+   "rank": 4,
+   "product": "GLPI / GenericObject",
+   "title": "Two KEV Flaws, and the Named Fix Still Allows RCE",
    "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-149118",
-   "cvss": null,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "修正版5.19.13・6.4.1公開済み ／ 攻撃コード公開と報道 ／ 悪用報告なし",
-   "action": "☐ 5.19.13または6.4.1へ更新する ☐ 更新まではWebSocket接続を止めるか絞る ☐ 古い設定で開いていないか確認する",
-   "what": "更新する → 接続設定を確認する",
-   "sourceLabel": "Ostorlab",
-   "sourceUrl": "https://blog.ostorlab.co/activemq-websocket-flaw-rce-cve-2026-149118.html",
+   "cve": "CVE-2026-52728",
+   "cvss": 8.9,
+   "kev": true,
+   "kevAdded": "2026-12-29",
+   "deadlineLabel": "12月29日にKEV入り ／ 対応期限は1月1日 ／ 2.14.15では足りない",
+   "action": "☐ GLPI 10ではプラグインを2.14.16へ更新する ☐ 本体とプラグインのバージョンを別々に確認する ☐ 侵害の痕跡を調べる",
+   "what": "2.14.16へ更新する → 痕跡を調べる",
+   "sourceLabel": "Severity Daily",
+   "sourceUrl": "https://severitydaily.com/glpi-genericobject-cve-2026-52728-cve-2020-15175-kev-january-1-2027-2-14-15-still-unauthenticated-rce-2-14-16/",
    "deadline": null,
-   "overview": "WebSocket接続が有効な環境では、ログイン前に設定を読み込ませてコードを実行できる。",
-   "detail": "標準設定ではWebSocketは無効だ。古い設定を引き継いだ環境では開いたままの場合がある。",
+   "overview": "GLPI本体とプラグインの2件がKEV入りし、修正版とされる2.14.15にも別の欠陥が残っている。",
+   "detail": "本体側は2020年に直った欠陥で、9.5.2より古い環境が対象だ。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Ostorlab",
-     "url": "https://blog.ostorlab.co/activemq-websocket-flaw-rce-cve-2026-149118.html"
+     "label": "Severity Daily",
+     "url": "https://severitydaily.com/glpi-genericobject-cve-2026-52728-cve-2020-15175-kev-january-1-2027-2-14-15-still-unauthenticated-rce-2-14-16/"
+    }
+   ]
+  },
+  {
+   "id": "ui-tars-mcp-rce",
+   "rank": 5,
+   "product": "UI-TARS MCP (npm)",
+   "title": "Exploited CVSS 10.0 RCE Still Unpatched on npm",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-81735",
+   "cvss": 10.0,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "悪用を観測 ／ npmに修正版なし ／ 更新では直らない",
+   "action": "☐ 対象パッケージを外す ☐ HTTP・SSEの待ち受けを止める ☐ ロックファイルとMCP設定を調べる",
+   "what": "外す → 待ち受けを止める",
+   "sourceLabel": "Carl's Cloud",
+   "sourceUrl": "https://carlscloud.com/daily-sec-briefing-2026-12-29/",
+   "deadline": null,
+   "overview": "ログインなしでコマンドを実行できる欠陥があり、悪用が観測されている。",
+   "detail": "修正はGitHubに入ったが、npmへ修正版は出ていない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Carl's Cloud",
+     "url": "https://carlscloud.com/daily-sec-briefing-2026-12-29/"
+    }
+   ]
+  },
+  {
+   "id": "pulumi-mcp-rce",
+   "rank": 6,
+   "product": "Pulumi MCP Server",
+   "title": "Unauthenticated RCE over HTTP Transport",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-82515",
+   "cvss": 9.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月29日に公表 ／ 修正は0.3.0 ／ ネットワーク接続が条件",
+   "action": "☐ ホスト型へ移るか0.3.0へ更新する ☐ 古いサーバーの待ち受けを止める",
+   "what": "更新する → 待ち受けを止める",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026",
+   "deadline": null,
+   "overview": "ネットワーク接続で動かすと、到達できる相手にコードを実行させることができる。",
+   "detail": "実行は、サーバーを起動した人のクラウド認証情報で行われる。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "google-gemini-code-theft",
+   "rank": 7,
+   "product": "Google Gemini 4",
+   "title": "Model Code Copied from Testing Environment",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月24〜25日に侵入 ／ 12月29日に公表 ／ 顧客データへのアクセスなし",
+   "action": "☐ 検証環境の認証情報の扱いを見直す ☐ 従業員アカウントの棚卸しをする",
+   "what": "認証情報を見直す",
+   "sourceLabel": "BleepingComputer",
+   "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+   "deadline": null,
+   "overview": "検証環境へ侵入があり、Gemini 4 HydrogenとCarbonのコードがコピーされた。",
+   "detail": "従業員の認証情報に関わる欠陥が使われた。顧客や利用者、学習データへのアクセスは確認されていないとGoogleは説明している。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
     }
    ]
   }
