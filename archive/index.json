@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2026-12-31",
+   "count": 7,
+   "top": [
+    "Claude端末情報収集停止",
+    "OpenCode 2.7",
+    "SpaceXのClaude利用"
+   ]
+  },
+  {
    "date": "2026-12-30",
    "count": 7,
    "top": [
@@ -245,6 +254,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2026-12-31",
+   "count": 7,
+   "top": [
+    "Ubiquiti UniFi OS",
+    "Trellix HX Console",
+    "PaperCut NG/MF"
+   ]
+  },
   {
    "date": "2026-12-30",
    "count": 7,

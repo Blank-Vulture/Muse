@@ -1,57 +1,57 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "items": [
   {
-   "id": "citrix-cem-cloud-breach",
+   "id": "ubiquiti-unifi-os-auth-bypass",
    "rank": 1,
-   "product": "Citrix Endpoint Management cloud",
-   "title": "Cloud Breach Copied Customer Credentials and Keys",
-   "category": "業界",
+   "product": "Ubiquiti UniFi OS",
+   "title": "UniFi OS Update Fixes Critical Authentication Bypass",
+   "category": "境界機器",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-90436",
-   "cvss": 9.8,
-   "kev": true,
+   "cve": "CVE-2026-162357",
+   "cvss": 9.0,
+   "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月24日に侵害 ／ 全顧客に認証情報の交換を呼びかけ ／ Entra IDも対象",
-   "action": "☐ APIキーとトークンを替える ☐ 証明書を更新する ☐ ADとEntra IDの認証情報をリセットする ☐ Wi-Fi・VPNパスワードを替える",
-   "what": "認証情報を替える → 12月24日以降を調べる",
-   "sourceLabel": "BleepingComputer",
-   "sourceUrl": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+   "deadlineLabel": "12月30日に修正版 ／ 悪用の報告なし ／ 計10件",
+   "action": "☐ UniFi OS 6.1.13以上へ更新する ☐ Express 7は5.2.18以上か確認する ☐ Serverは6.0.27以上か確認する",
+   "what": "更新する → バージョンを確認する",
+   "sourceLabel": "Arctic Wolf",
+   "sourceUrl": "https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/",
    "deadline": null,
-   "overview": "端末管理クラウドが侵害され、顧客の認証情報や鍵がコピーされた。",
-   "detail": "攻撃者はApache Axis 1.4の既知の欠陥を使い、サービス側の認証情報や顧客データベース、バックアップへ進んだ。",
+   "overview": "条件によって認証を回避して機器へ入れる問題を含む、UniFi OSの脆弱性10件の修正版が出た。",
+   "detail": "最高で深刻度9.6の2件は、低い権限で外部ディレクトリのアカウント変更に使える情報を取得できる。Cloud GatewayやDream Machineなどが対象になる。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
+     "label": "Arctic Wolf",
+     "url": "https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/"
     }
    ]
   },
   {
-   "id": "nu-html-checker-kev",
+   "id": "trellix-hx-kev",
    "rank": 2,
-   "product": "Nu Html Checker",
-   "title": "KEV-listed Unauthenticated RCE in Validator Service",
+   "product": "Trellix HX Console",
+   "title": "Exploited HX Flaws Added to KEV",
    "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-161211",
-   "cvss": 9.8,
+   "cve": "CVE-2026-13403",
+   "cvss": 10.0,
    "kev": true,
-   "kevAdded": "2026-12-29",
-   "deadlineLabel": "12月29日にKEV入り ／ 対応期限は1月1日 ／ 修正版26.12.22",
-   "action": "☐ 26.12.22へ更新する ☐ 更新までは公開を止める ☐ 侵害の痕跡を調べる",
-   "what": "更新する → 侵害の痕跡を調べる",
+   "kevAdded": "2026-12-30",
+   "deadlineLabel": "12月30日にKEV入り ／ 3件 ／ 対応期限は1月2日",
+   "action": "☐ 系統に応じた修正版へ更新する ☐ 侵害の痕跡を調べる",
+   "what": "更新する → 痕跡を調べる",
    "sourceLabel": "CISA",
-   "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4",
    "deadline": null,
-   "overview": "Webサービスとして動かす環境で、ログインなしにコマンドを実行できる欠陥が実際に使われている。",
-   "detail": "修正版は26.12.22だ。W3Cの公開環境への侵入にも使われたと報じられている。",
+   "overview": "認証なしでHX Consoleを乗っ取れる欠陥を含む3件が悪用されている。",
+   "detail": "PDF生成機能の欠陥からコマンドを実行できる。Trellixは12月5日に悪用を確認していた。",
    "impact": "",
    "tags": [
     "critical"
@@ -59,158 +59,160 @@
    "sources": [
     {
      "label": "CISA",
-     "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4"
     }
    ]
   },
   {
-   "id": "ansible-galaxy-tokens",
+   "id": "papercut-ng-mf-kev-dec30",
    "rank": 3,
-   "product": "Ansible Galaxy",
-   "title": "Breach Exposed GitHub and Galaxy Tokens in Logs",
-   "category": "AWS・Web",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": null,
-   "cvss": null,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月26日から停止中 ／ トークンの件数は調査側の報告 ／ 公式は未確認",
-   "action": "☐ GitHub連携を外す ☐ 公開用トークンを替える ☐ 12月7日以降の取得分を調べる",
-   "what": "連携を外す → 取得分を調べる",
-   "sourceLabel": "The Hacker News",
-   "sourceUrl": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
-   "deadline": null,
-   "overview": "公開された取り込みログにGitHubのトークン62件とGalaxyのAPIトークン31件が残っていたと報告された。",
-   "detail": "公式は侵害を確認しているが、トークンの件数はまだ確認していない。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "The Hacker News",
-     "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
-    }
-   ]
-  },
-  {
-   "id": "glpi-genericobject-kev",
-   "rank": 4,
-   "product": "GLPI / GenericObject",
-   "title": "Two KEV Flaws, and the Named Fix Still Allows RCE",
+   "product": "PaperCut NG/MF",
+   "title": "Four Exploited Flaws Enable Server Code Execution",
    "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-52728",
-   "cvss": 8.9,
+   "cve": "CVE-2026-94182",
+   "cvss": 9.3,
    "kev": true,
-   "kevAdded": "2026-12-29",
-   "deadlineLabel": "12月29日にKEV入り ／ 対応期限は1月1日 ／ 2.14.15では足りない",
-   "action": "☐ GLPI 10ではプラグインを2.14.16へ更新する ☐ 本体とプラグインのバージョンを別々に確認する ☐ 侵害の痕跡を調べる",
-   "what": "2.14.16へ更新する → 痕跡を調べる",
-   "sourceLabel": "Severity Daily",
-   "sourceUrl": "https://severitydaily.com/glpi-genericobject-cve-2026-52728-cve-2020-15175-kev-january-1-2027-2-14-15-still-unauthenticated-rce-2-14-16/",
+   "kevAdded": "2026-12-30",
+   "deadlineLabel": "12月30日にKEV入り ／ 4件 ／ 26.0.8または25.0.15",
+   "action": "☐ 26.0.8または25.0.15へ更新する ☐ 24.x以前は26.0.8へ移行する ☐ 侵害の痕跡を調べる",
+   "what": "更新する → 痕跡を調べる",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4",
    "deadline": null,
-   "overview": "GLPI本体とプラグインの2件がKEV入りし、修正版とされる2.14.15にも別の欠陥が残っている。",
-   "detail": "本体側は2020年に直った欠陥で、9.5.2より古い環境が対象だ。",
+   "overview": "認証なしで認証トークンを取得できる問題など4件が悪用されている。",
+   "detail": "組み合わせると印刷管理サーバーでコードを実行できる。公開されたサーバーへの標的型攻撃が報告されている。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Severity Daily",
-     "url": "https://severitydaily.com/glpi-genericobject-cve-2026-52728-cve-2020-15175-kev-january-1-2027-2-14-15-still-unauthenticated-rce-2-14-16/"
+     "label": "CISA",
+     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4"
     }
    ]
   },
   {
-   "id": "ui-tars-mcp-rce",
+   "id": "citrix-netscaler-session-scan",
+   "rank": 4,
+   "product": "Citrix NetScaler ADC / Gateway",
+   "title": "Mass Scan Harvested Sessions from Unpatched Gateways",
+   "category": "境界機器",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-19490",
+   "cvss": 9.3,
+   "kev": true,
+   "kevAdded": "2026-09-09",
+   "deadlineLabel": "12月24日に大規模スキャン ／ 94台から取得と報告",
+   "action": "☐ 修正済みビルドへ更新する ☐ 既存セッションを終了する ☐ 利用履歴を確認する",
+   "what": "更新する → セッションを終了する",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+   "deadline": null,
+   "overview": "未更新のNetScaler 94台から有効なセッションが取得されたと報告された。",
+   "detail": "攻撃者は9,337台を調べたとされる。更新だけでは取得済みのセッションは消えない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+    }
+   ]
+  },
+  {
+   "id": "ivanti-itsm-entra-secrets",
    "rank": 5,
-   "product": "UI-TARS MCP (npm)",
-   "title": "Exploited CVSS 10.0 RCE Still Unpatched on npm",
-   "category": "AWS・Web",
+   "product": "Ivanti ITSM / Microsoft Entra ID",
+   "title": "Stolen Integration Secrets Used to Enter Entra Tenants",
+   "category": "Microsoft",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-81735",
-   "cvss": 10.0,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "悪用を観測 ／ npmに修正版なし ／ 更新では直らない",
-   "action": "☐ 対象パッケージを外す ☐ HTTP・SSEの待ち受けを止める ☐ ロックファイルとMCP設定を調べる",
-   "what": "外す → 待ち受けを止める",
-   "sourceLabel": "Carl's Cloud",
-   "sourceUrl": "https://carlscloud.com/daily-sec-briefing-2026-12-29/",
-   "deadline": null,
-   "overview": "ログインなしでコマンドを実行できる欠陥があり、悪用が観測されている。",
-   "detail": "修正はGitHubに入ったが、npmへ修正版は出ていない。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Carl's Cloud",
-     "url": "https://carlscloud.com/daily-sec-briefing-2026-12-29/"
-    }
-   ]
-  },
-  {
-   "id": "pulumi-mcp-rce",
-   "rank": 6,
-   "product": "Pulumi MCP Server",
-   "title": "Unauthenticated RCE over HTTP Transport",
-   "category": "AWS・Web",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-82515",
-   "cvss": 9.8,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月29日に公表 ／ 修正は0.3.0 ／ ネットワーク接続が条件",
-   "action": "☐ ホスト型へ移るか0.3.0へ更新する ☐ 古いサーバーの待ち受けを止める",
-   "what": "更新する → 待ち受けを止める",
-   "sourceLabel": "Corgea",
-   "sourceUrl": "https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026",
-   "deadline": null,
-   "overview": "ネットワーク接続で動かすと、到達できる相手にコードを実行させることができる。",
-   "detail": "実行は、サーバーを起動した人のクラウド認証情報で行われる。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Corgea",
-     "url": "https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026"
-    }
-   ]
-  },
-  {
-   "id": "google-gemini-code-theft",
-   "rank": 7,
-   "product": "Google Gemini 4",
-   "title": "Model Code Copied from Testing Environment",
-   "category": "業界",
-   "severity": "high",
-   "severityLabel": "High",
    "cve": null,
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月24〜25日に侵入 ／ 12月29日に公表 ／ 顧客データへのアクセスなし",
-   "action": "☐ 検証環境の認証情報の扱いを見直す ☐ 従業員アカウントの棚卸しをする",
-   "what": "認証情報を見直す",
-   "sourceLabel": "BleepingComputer",
-   "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+   "deadlineLabel": "12月30日にMicrosoftが続報 ／ 12月17日以降を調査",
+   "action": "☐ 連携アプリを無効化する ☐ Entra監査ログで追加された資格情報を調べる ☐ 所有者とロールを確認する",
+   "what": "無効化する → 監査ログを調べる",
+   "sourceLabel": "Microsoft Security Blog",
+   "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
    "deadline": null,
-   "overview": "検証環境へ侵入があり、Gemini 4 HydrogenとCarbonのコードがコピーされた。",
-   "detail": "従業員の認証情報に関わる欠陥が使われた。顧客や利用者、学習データへのアクセスは確認されていないとGoogleは説明している。",
+   "overview": "Ivanti ITSMの連携用シークレットが盗まれ、顧客のEntra IDテナントへの侵入に使われた。",
+   "detail": "元のシークレットを替えるだけでは、追加された資格情報が残る可能性がある。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Microsoft Security Blog",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/"
+    }
+   ]
+  },
+  {
+   "id": "vmware-vcenter-kev",
+   "rank": 6,
+   "product": "Broadcom VMware vCenter",
+   "title": "Exploited Command Injection Added to KEV",
+   "category": "サーバー技術",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-149566",
+   "cvss": 7.2,
+   "kev": true,
+   "kevAdded": "2026-12-30",
+   "deadlineLabel": "12月30日にKEV入り ／ 対応期限は1月2日 ／ 回避策なし",
+   "action": "☐ 系統に応じた修正版へ更新する ☐ 管理者ログイン履歴を確認する",
+   "what": "更新する → ログイン履歴を確認する",
+   "sourceLabel": "CISA",
+   "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4",
+   "deadline": null,
+   "overview": "管理者権限を持つ攻撃者がvCenter上で任意コマンドを実行できる問題が悪用されている。",
+   "detail": "欠陥はsendmail処理にある。修正版は12月17日に公開されていた。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+     "label": "CISA",
+     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4"
+    }
+   ]
+  },
+  {
+   "id": "linux-confusedtcp",
+   "rank": 7,
+   "product": "Linux kernel",
+   "title": "ConfusedTCP Lets Forged ICMP Errors Crash Linux",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-157840",
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日に修正版情報 ／ 悪用確認なし ／ CVSS評価は割れている",
+   "action": "☐ 配布元の修正済みカーネルへ更新する ☐ 再起動後に稼働中バージョンを確認する",
+   "what": "更新する → 再起動して確認する",
+   "sourceLabel": "Uptycs",
+   "sourceUrl": "https://www.uptycs.com/resources/threat-bulletins/20261230/cve-2026-157840-confusedtcp-linux-kernel-remote-memory-corruption-via-icmp-error-handling",
+   "deadline": null,
+   "overview": "IPv4とIPv6の両方を使うLinuxが、偽造したICMPエラーでカーネルパニックを起こされる可能性がある。",
+   "detail": "実証済みは遠隔クラッシュで、既定設定でのコード実行ではない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Uptycs",
+     "url": "https://www.uptycs.com/resources/threat-bulletins/20261230/cve-2026-157840-confusedtcp-linux-kernel-remote-memory-corruption-via-icmp-error-handling"
     }
    ]
   }
