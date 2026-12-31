@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2027-01-01",
+   "count": 7,
+   "top": [
+    "Anthropicのセキュリティ最優先",
+    "Meta RML-Agent",
+    "Gemini Flash料金2倍"
+   ]
+  },
+  {
    "date": "2026-12-31",
    "count": 7,
    "top": [
@@ -254,6 +263,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2027-01-01",
+   "count": 7,
+   "top": [
+    "GitHub Actions",
+    "HaloPSA",
+    "glibc / Linux containers"
+   ]
+  },
   {
    "date": "2026-12-31",
    "count": 7,

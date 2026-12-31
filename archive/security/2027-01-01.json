@@ -1,0 +1,212 @@
+{
+ "date": "2027-01-01",
+ "items": [
+  {
+   "id": "github-actions-control-plane",
+   "rank": 1,
+   "product": "GitHub Actions",
+   "title": "Control-Plane Flaw Could Compromise Some Workflows",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月31日に修正完了を公表 ／ 利用者の更新は不要 ／ 悪用は未公表",
+   "action": "☐ 12月30日から31日の実行が完了しているか確認する ☐ 後日の詳細報告を確認する",
+   "what": "実行結果を確認する → 報告を待つ",
+   "sourceLabel": "The Hacker News",
+   "sourceUrl": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+   "deadline": null,
+   "overview": "GitHub Actionsの制御側に、一部のワークフローを乗っ取れる可能性のある問題があった。",
+   "detail": "GitHubは修正を終え、利用者側の更新は不要としている。悪用されたかどうかはまだ公表されていない。詳細な報告は後日出すとしている。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+    }
+   ]
+  },
+  {
+   "id": "halopsa-kev-jan3",
+   "rank": 2,
+   "product": "HaloPSA",
+   "title": "Exploited Authentication Bypass Added to KEV",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-160777",
+   "cvss": 9.8,
+   "kev": true,
+   "kevAdded": "2026-12-31",
+   "deadlineLabel": "12月31日にKEV入り ／ 対応期限は1月3日 ／ 自前運用が対象",
+   "action": "☐ 2.250.115または2.264.9へ更新する ☐ 侵害の痕跡を調べる ☐ 不審な管理用APIキーを確認する",
+   "what": "更新する → 痕跡を調べる",
+   "sourceLabel": "SecurityReview",
+   "sourceUrl": "https://securityreview.com/news/cisa-flags-halopsa-flaw-exploited-on-self-hosted-servers",
+   "deadline": null,
+   "overview": "HaloPSAの認証回避が悪用され、12月31日にKEVへ入った。",
+   "detail": "ログインなしで管理者権限を得られる。自前運用が対象で、更新しても既に入られた痕跡は消えない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "SecurityReview",
+     "url": "https://securityreview.com/news/cisa-flags-halopsa-flaw-exploited-on-self-hosted-servers"
+    }
+   ]
+  },
+  {
+   "id": "glibc-public-exploit-containers",
+   "rank": 3,
+   "product": "glibc / Linux containers",
+   "title": "Public Exploit Gives Local Users Root",
+   "category": "サーバー技術",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-136270",
+   "cvss": 7.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日に攻撃コード公開 ／ 悪用の報告なし ／ コンテナ内も確認",
+   "action": "☐ 配布元の修正版へ更新する ☐ 古いコンテナイメージを作り直す ☐ 再配置後に稼働中の版を確認する",
+   "what": "更新する → イメージを作り直す",
+   "sourceLabel": "cybersecurity.guru",
+   "sourceUrl": "https://cybersecurity.guru/news/glibc-root-exploit-container-images",
+   "deadline": null,
+   "overview": "一般ユーザーがrootになれるglibcの問題で、攻撃コードが公開された。",
+   "detail": "ホストを更新してもコンテナ内のglibcは変わらない。古いPostgreSQLイメージなどに修正版が入っていない例が報告されている。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "cybersecurity.guru",
+     "url": "https://cybersecurity.guru/news/glibc-root-exploit-container-images"
+    }
+   ]
+  },
+  {
+   "id": "amazon-q-business-extension",
+   "rank": 4,
+   "product": "Amazon Q Business",
+   "title": "Extension Flaw Could Steal Session Credentials",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-156608",
+   "cvss": 8.4,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日にAWSが公表 ／ 修正版は1.0.2003.0 ／ 悪用の報告なし",
+   "action": "☐ 拡張機能を1.0.2003.0以上へ更新する ☐ 候補URLからログインした場合はサインアウトする ☐ 正しいURLを入力し直す",
+   "what": "更新する → 保存URLを確認する",
+   "sourceLabel": "Zyel",
+   "sourceUrl": "https://zyel.io/updates/amazon-q-business-extension-discovery-security-update/",
+   "deadline": null,
+   "overview": "偽のページへ誘導してAmazon Q Businessのセッションを盗める問題があった。",
+   "detail": "更新しても、前に保存された候補URLは消えない。候補として表示されたURLからログインした場合は入力し直しが要る。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Zyel",
+     "url": "https://zyel.io/updates/amazon-q-business-extension-discovery-security-update/"
+    }
+   ]
+  },
+  {
+   "id": "vim-modeline-rce-poc",
+   "rank": 5,
+   "product": "Vim",
+   "title": "Crafted Text File Runs Commands in Terminal Vim",
+   "category": "OS・アプリ",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-160591",
+   "cvss": 8.5,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月31日に実証コードを報道 ／ 攻撃の報告なし ／ 修正版は9.2.1608",
+   "action": "☐ Vimを9.2.1608以上へ更新する ☐ 配布元の修正版が入っているか確認する",
+   "what": "更新する → 版を確認する",
+   "sourceLabel": "BleepingComputer",
+   "sourceUrl": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+   "deadline": null,
+   "overview": "細工したテキストファイルをターミナル版Vimで開くと、コマンドを実行される問題の実証コードが公開された。",
+   "detail": "GUI版は対象外とされている。攻撃の報告はまだない。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+    }
+   ]
+  },
+  {
+   "id": "nist-p256-ed25519-deprecation",
+   "rank": 6,
+   "product": "NIST / P-256・Ed25519",
+   "title": "P-256 and Ed25519 Deprecated, New Use Ends After 2027",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日に新しい期限を公表 ／ 単独利用は2027年末まで",
+   "action": "☐ SSH鍵や証明書で使う場所を洗い出す ☐ ML-KEMやML-DSAへの移行先を決める",
+   "what": "洗い出す → 移行先を決める",
+   "sourceLabel": "PostQuantum.com",
+   "sourceUrl": "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/",
+   "deadline": null,
+   "overview": "NISTはP-256とEd25519を非推奨とし、2027年末の後は単独での新しい署名や鍵の作成を認めないとした。",
+   "detail": "承認済み方式と組み合わせた利用は残る。期限は米連邦システム向けで、他では参照基準になる。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "PostQuantum.com",
+     "url": "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
+    }
+   ]
+  },
+  {
+   "id": "opensearch-document-restrictions",
+   "rank": 7,
+   "product": "OpenSearch",
+   "title": "Authenticated Users Could Read Restricted Documents",
+   "category": "サーバー技術",
+   "severity": "medium",
+   "severityLabel": "Medium",
+   "cve": "CVE-2026-156607",
+   "cvss": 6.5,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日にAWSが公表 ／ 認証済みユーザーが対象 ／ 悪用の報告なし",
+   "action": "☐ 自前運用を2.19.8.0または3.10.0.0へ更新する ☐ 管理サービスの版を確認する",
+   "what": "更新する → 版を確認する",
+   "sourceLabel": "Pronetsys",
+   "sourceUrl": "https://pronetsys.com.co/en/news/aws-opensearch-amazon-q-cve-2026-156607-flaws/",
+   "deadline": null,
+   "overview": "文書単位の制限を回避して、制限された文書を読める問題が修正された。",
+   "detail": "認証済みユーザーが対象で、文書の変更はできないとされている。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Pronetsys",
+     "url": "https://pronetsys.com.co/en/news/aws-opensearch-amazon-q-cve-2026-156607-flaws/"
+    }
+   ]
+  }
+ ]
+}

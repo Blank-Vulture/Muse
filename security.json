@@ -1,119 +1,26 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "items": [
   {
-   "id": "ubiquiti-unifi-os-auth-bypass",
+   "id": "github-actions-control-plane",
    "rank": 1,
-   "product": "Ubiquiti UniFi OS",
-   "title": "UniFi OS Update Fixes Critical Authentication Bypass",
-   "category": "境界機器",
+   "product": "GitHub Actions",
+   "title": "Control-Plane Flaw Could Compromise Some Workflows",
+   "category": "AWS・Web",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-162357",
-   "cvss": 9.0,
+   "cve": null,
+   "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月30日に修正版 ／ 悪用の報告なし ／ 計10件",
-   "action": "☐ UniFi OS 6.1.13以上へ更新する ☐ Express 7は5.2.18以上か確認する ☐ Serverは6.0.27以上か確認する",
-   "what": "更新する → バージョンを確認する",
-   "sourceLabel": "Arctic Wolf",
-   "sourceUrl": "https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/",
-   "deadline": null,
-   "overview": "条件によって認証を回避して機器へ入れる問題を含む、UniFi OSの脆弱性10件の修正版が出た。",
-   "detail": "最高で深刻度9.6の2件は、低い権限で外部ディレクトリのアカウント変更に使える情報を取得できる。Cloud GatewayやDream Machineなどが対象になる。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "Arctic Wolf",
-     "url": "https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/"
-    }
-   ]
-  },
-  {
-   "id": "trellix-hx-kev",
-   "rank": 2,
-   "product": "Trellix HX Console",
-   "title": "Exploited HX Flaws Added to KEV",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-13403",
-   "cvss": 10.0,
-   "kev": true,
-   "kevAdded": "2026-12-30",
-   "deadlineLabel": "12月30日にKEV入り ／ 3件 ／ 対応期限は1月2日",
-   "action": "☐ 系統に応じた修正版へ更新する ☐ 侵害の痕跡を調べる",
-   "what": "更新する → 痕跡を調べる",
-   "sourceLabel": "CISA",
-   "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4",
-   "deadline": null,
-   "overview": "認証なしでHX Consoleを乗っ取れる欠陥を含む3件が悪用されている。",
-   "detail": "PDF生成機能の欠陥からコマンドを実行できる。Trellixは12月5日に悪用を確認していた。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "CISA",
-     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4"
-    }
-   ]
-  },
-  {
-   "id": "papercut-ng-mf-kev-dec30",
-   "rank": 3,
-   "product": "PaperCut NG/MF",
-   "title": "Four Exploited Flaws Enable Server Code Execution",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-94182",
-   "cvss": 9.3,
-   "kev": true,
-   "kevAdded": "2026-12-30",
-   "deadlineLabel": "12月30日にKEV入り ／ 4件 ／ 26.0.8または25.0.15",
-   "action": "☐ 26.0.8または25.0.15へ更新する ☐ 24.x以前は26.0.8へ移行する ☐ 侵害の痕跡を調べる",
-   "what": "更新する → 痕跡を調べる",
-   "sourceLabel": "CISA",
-   "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4",
-   "deadline": null,
-   "overview": "認証なしで認証トークンを取得できる問題など4件が悪用されている。",
-   "detail": "組み合わせると印刷管理サーバーでコードを実行できる。公開されたサーバーへの標的型攻撃が報告されている。",
-   "impact": "",
-   "tags": [
-    "critical"
-   ],
-   "sources": [
-    {
-     "label": "CISA",
-     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4"
-    }
-   ]
-  },
-  {
-   "id": "citrix-netscaler-session-scan",
-   "rank": 4,
-   "product": "Citrix NetScaler ADC / Gateway",
-   "title": "Mass Scan Harvested Sessions from Unpatched Gateways",
-   "category": "境界機器",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-19490",
-   "cvss": 9.3,
-   "kev": true,
-   "kevAdded": "2026-09-09",
-   "deadlineLabel": "12月24日に大規模スキャン ／ 94台から取得と報告",
-   "action": "☐ 修正済みビルドへ更新する ☐ 既存セッションを終了する ☐ 利用履歴を確認する",
-   "what": "更新する → セッションを終了する",
+   "deadlineLabel": "12月31日に修正完了を公表 ／ 利用者の更新は不要 ／ 悪用は未公表",
+   "action": "☐ 12月30日から31日の実行が完了しているか確認する ☐ 後日の詳細報告を確認する",
+   "what": "実行結果を確認する → 報告を待つ",
    "sourceLabel": "The Hacker News",
-   "sourceUrl": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+   "sourceUrl": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
    "deadline": null,
-   "overview": "未更新のNetScaler 94台から有効なセッションが取得されたと報告された。",
-   "detail": "攻撃者は9,337台を調べたとされる。更新だけでは取得済みのセッションは消えない。",
+   "overview": "GitHub Actionsの制御側に、一部のワークフローを乗っ取れる可能性のある問題があった。",
+   "detail": "GitHubは修正を終え、利用者側の更新は不要としている。悪用されたかどうかはまだ公表されていない。詳細な報告は後日出すとしている。",
    "impact": "",
    "tags": [
     "critical"
@@ -121,98 +28,183 @@
    "sources": [
     {
      "label": "The Hacker News",
-     "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+     "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
     }
    ]
   },
   {
-   "id": "ivanti-itsm-entra-secrets",
-   "rank": 5,
-   "product": "Ivanti ITSM / Microsoft Entra ID",
-   "title": "Stolen Integration Secrets Used to Enter Entra Tenants",
-   "category": "Microsoft",
+   "id": "halopsa-kev-jan3",
+   "rank": 2,
+   "product": "HaloPSA",
+   "title": "Exploited Authentication Bypass Added to KEV",
+   "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": null,
-   "cvss": null,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月30日にMicrosoftが続報 ／ 12月17日以降を調査",
-   "action": "☐ 連携アプリを無効化する ☐ Entra監査ログで追加された資格情報を調べる ☐ 所有者とロールを確認する",
-   "what": "無効化する → 監査ログを調べる",
-   "sourceLabel": "Microsoft Security Blog",
-   "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+   "cve": "CVE-2026-160777",
+   "cvss": 9.8,
+   "kev": true,
+   "kevAdded": "2026-12-31",
+   "deadlineLabel": "12月31日にKEV入り ／ 対応期限は1月3日 ／ 自前運用が対象",
+   "action": "☐ 2.250.115または2.264.9へ更新する ☐ 侵害の痕跡を調べる ☐ 不審な管理用APIキーを確認する",
+   "what": "更新する → 痕跡を調べる",
+   "sourceLabel": "SecurityReview",
+   "sourceUrl": "https://securityreview.com/news/cisa-flags-halopsa-flaw-exploited-on-self-hosted-servers",
    "deadline": null,
-   "overview": "Ivanti ITSMの連携用シークレットが盗まれ、顧客のEntra IDテナントへの侵入に使われた。",
-   "detail": "元のシークレットを替えるだけでは、追加された資格情報が残る可能性がある。",
+   "overview": "HaloPSAの認証回避が悪用され、12月31日にKEVへ入った。",
+   "detail": "ログインなしで管理者権限を得られる。自前運用が対象で、更新しても既に入られた痕跡は消えない。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "Microsoft Security Blog",
-     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/"
+     "label": "SecurityReview",
+     "url": "https://securityreview.com/news/cisa-flags-halopsa-flaw-exploited-on-self-hosted-servers"
     }
    ]
   },
   {
-   "id": "vmware-vcenter-kev",
-   "rank": 6,
-   "product": "Broadcom VMware vCenter",
-   "title": "Exploited Command Injection Added to KEV",
+   "id": "glibc-public-exploit-containers",
+   "rank": 3,
+   "product": "glibc / Linux containers",
+   "title": "Public Exploit Gives Local Users Root",
    "category": "サーバー技術",
    "severity": "high",
    "severityLabel": "High",
-   "cve": "CVE-2026-149566",
-   "cvss": 7.2,
-   "kev": true,
-   "kevAdded": "2026-12-30",
-   "deadlineLabel": "12月30日にKEV入り ／ 対応期限は1月2日 ／ 回避策なし",
-   "action": "☐ 系統に応じた修正版へ更新する ☐ 管理者ログイン履歴を確認する",
-   "what": "更新する → ログイン履歴を確認する",
-   "sourceLabel": "CISA",
-   "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4",
+   "cve": "CVE-2026-136270",
+   "cvss": 7.8,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日に攻撃コード公開 ／ 悪用の報告なし ／ コンテナ内も確認",
+   "action": "☐ 配布元の修正版へ更新する ☐ 古いコンテナイメージを作り直す ☐ 再配置後に稼働中の版を確認する",
+   "what": "更新する → イメージを作り直す",
+   "sourceLabel": "cybersecurity.guru",
+   "sourceUrl": "https://cybersecurity.guru/news/glibc-root-exploit-container-images",
    "deadline": null,
-   "overview": "管理者権限を持つ攻撃者がvCenter上で任意コマンドを実行できる問題が悪用されている。",
-   "detail": "欠陥はsendmail処理にある。修正版は12月17日に公開されていた。",
+   "overview": "一般ユーザーがrootになれるglibcの問題で、攻撃コードが公開された。",
+   "detail": "ホストを更新してもコンテナ内のglibcは変わらない。古いPostgreSQLイメージなどに修正版が入っていない例が報告されている。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "CISA",
-     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4"
+     "label": "cybersecurity.guru",
+     "url": "https://cybersecurity.guru/news/glibc-root-exploit-container-images"
     }
    ]
   },
   {
-   "id": "linux-confusedtcp",
-   "rank": 7,
-   "product": "Linux kernel",
-   "title": "ConfusedTCP Lets Forged ICMP Errors Crash Linux",
-   "category": "サーバー技術",
-   "severity": "critical",
-   "severityLabel": "Critical",
-   "cve": "CVE-2026-157840",
+   "id": "amazon-q-business-extension",
+   "rank": 4,
+   "product": "Amazon Q Business",
+   "title": "Extension Flaw Could Steal Session Credentials",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-156608",
+   "cvss": 8.4,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日にAWSが公表 ／ 修正版は1.0.2003.0 ／ 悪用の報告なし",
+   "action": "☐ 拡張機能を1.0.2003.0以上へ更新する ☐ 候補URLからログインした場合はサインアウトする ☐ 正しいURLを入力し直す",
+   "what": "更新する → 保存URLを確認する",
+   "sourceLabel": "Zyel",
+   "sourceUrl": "https://zyel.io/updates/amazon-q-business-extension-discovery-security-update/",
+   "deadline": null,
+   "overview": "偽のページへ誘導してAmazon Q Businessのセッションを盗める問題があった。",
+   "detail": "更新しても、前に保存された候補URLは消えない。候補として表示されたURLからログインした場合は入力し直しが要る。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Zyel",
+     "url": "https://zyel.io/updates/amazon-q-business-extension-discovery-security-update/"
+    }
+   ]
+  },
+  {
+   "id": "vim-modeline-rce-poc",
+   "rank": 5,
+   "product": "Vim",
+   "title": "Crafted Text File Runs Commands in Terminal Vim",
+   "category": "OS・アプリ",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-160591",
+   "cvss": 8.5,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月31日に実証コードを報道 ／ 攻撃の報告なし ／ 修正版は9.2.1608",
+   "action": "☐ Vimを9.2.1608以上へ更新する ☐ 配布元の修正版が入っているか確認する",
+   "what": "更新する → 版を確認する",
+   "sourceLabel": "BleepingComputer",
+   "sourceUrl": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+   "deadline": null,
+   "overview": "細工したテキストファイルをターミナル版Vimで開くと、コマンドを実行される問題の実証コードが公開された。",
+   "detail": "GUI版は対象外とされている。攻撃の報告はまだない。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+    }
+   ]
+  },
+  {
+   "id": "nist-p256-ed25519-deprecation",
+   "rank": 6,
+   "product": "NIST / P-256・Ed25519",
+   "title": "P-256 and Ed25519 Deprecated, New Use Ends After 2027",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月30日に修正版情報 ／ 悪用確認なし ／ CVSS評価は割れている",
-   "action": "☐ 配布元の修正済みカーネルへ更新する ☐ 再起動後に稼働中バージョンを確認する",
-   "what": "更新する → 再起動して確認する",
-   "sourceLabel": "Uptycs",
-   "sourceUrl": "https://www.uptycs.com/resources/threat-bulletins/20261230/cve-2026-157840-confusedtcp-linux-kernel-remote-memory-corruption-via-icmp-error-handling",
+   "deadlineLabel": "12月30日に新しい期限を公表 ／ 単独利用は2027年末まで",
+   "action": "☐ SSH鍵や証明書で使う場所を洗い出す ☐ ML-KEMやML-DSAへの移行先を決める",
+   "what": "洗い出す → 移行先を決める",
+   "sourceLabel": "PostQuantum.com",
+   "sourceUrl": "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/",
    "deadline": null,
-   "overview": "IPv4とIPv6の両方を使うLinuxが、偽造したICMPエラーでカーネルパニックを起こされる可能性がある。",
-   "detail": "実証済みは遠隔クラッシュで、既定設定でのコード実行ではない。",
+   "overview": "NISTはP-256とEd25519を非推奨とし、2027年末の後は単独での新しい署名や鍵の作成を認めないとした。",
+   "detail": "承認済み方式と組み合わせた利用は残る。期限は米連邦システム向けで、他では参照基準になる。",
    "impact": "",
-   "tags": [
-    "critical"
-   ],
+   "tags": [],
    "sources": [
     {
-     "label": "Uptycs",
-     "url": "https://www.uptycs.com/resources/threat-bulletins/20261230/cve-2026-157840-confusedtcp-linux-kernel-remote-memory-corruption-via-icmp-error-handling"
+     "label": "PostQuantum.com",
+     "url": "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
+    }
+   ]
+  },
+  {
+   "id": "opensearch-document-restrictions",
+   "rank": 7,
+   "product": "OpenSearch",
+   "title": "Authenticated Users Could Read Restricted Documents",
+   "category": "サーバー技術",
+   "severity": "medium",
+   "severityLabel": "Medium",
+   "cve": "CVE-2026-156607",
+   "cvss": 6.5,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日にAWSが公表 ／ 認証済みユーザーが対象 ／ 悪用の報告なし",
+   "action": "☐ 自前運用を2.19.8.0または3.10.0.0へ更新する ☐ 管理サービスの版を確認する",
+   "what": "更新する → 版を確認する",
+   "sourceLabel": "Pronetsys",
+   "sourceUrl": "https://pronetsys.com.co/en/news/aws-opensearch-amazon-q-cve-2026-156607-flaws/",
+   "deadline": null,
+   "overview": "文書単位の制限を回避して、制限された文書を読める問題が修正された。",
+   "detail": "認証済みユーザーが対象で、文書の変更はできないとされている。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Pronetsys",
+     "url": "https://pronetsys.com.co/en/news/aws-opensearch-amazon-q-cve-2026-156607-flaws/"
     }
    ]
   }
