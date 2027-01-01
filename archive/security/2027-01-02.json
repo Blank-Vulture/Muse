@@ -1,0 +1,216 @@
+{
+ "date": "2027-01-02",
+ "items": [
+  {
+   "id": "projectdiscovery-nuclei-ci",
+   "rank": 1,
+   "product": "ProjectDiscovery Nuclei",
+   "title": "Signed Templates and Actions Leaked Credentials",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "1月1日に発生 ／ v10.5.6は削除済み ／ 修正版はNuclei v3.12.0",
+   "action": "☐ 1月1日に実行したワークフローの秘密情報を入れ替える ☐ Nucleiをv3.12.0以上へ更新する ☐ v10.5.6とcode/probesを消す",
+   "what": "秘密情報を入れ替える → 更新する",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/projectdiscovery-nuclei-templates-nuclei-action-ci-compromise-january-2027",
+   "deadline": null,
+   "overview": "ProjectDiscoveryのNucleiテンプレートとGitHub Actionsに、認証情報を盗むコードが入った。",
+   "detail": "1月1日に署名付きテンプレートを含むv10.5.6が公開され、Actionsは秘密情報をログへ書いた。署名鍵も公開ログに出たため、Nuclei v3.12.0で鍵が置き換えられた。古いNucleiは古い鍵をまだ信頼する。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Corgea",
+     "url": "https://corgea.com/research/projectdiscovery-nuclei-templates-nuclei-action-ci-compromise-january-2027"
+    }
+   ]
+  },
+  {
+   "id": "foxit-entra-secrets",
+   "rank": 2,
+   "product": "Foxit Admin Console / Entra ID",
+   "title": "Cross-Tenant Flaw Exposed Entra Client Secrets",
+   "category": "Microsoft",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日に修正 ／ 漏れたシークレットは有効なまま ／ 100テナントで使用を観測",
+   "action": "☐ Foxit連携のクライアントシークレットをすべて消す ☐ 新しいシークレットはまだ作らない ☐ 不審なサインインを調べる",
+   "what": "シークレットを消す → サインインを調べる",
+   "sourceLabel": "BreachNews",
+   "sourceUrl": "https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/",
+   "deadline": null,
+   "overview": "Foxit Admin Consoleの不具合で、顧客のEntra IDのクライアントシークレットが漏れた。",
+   "detail": "テナントを越えて連携設定へ届く不具合が使われた。12月31日には100テナントで591回のサインインが観測された。修正しても漏れたシークレットは無効にならない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "BreachNews",
+     "url": "https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/"
+    }
+   ]
+  },
+  {
+   "id": "oauth2-proxy-skip-auth",
+   "rank": 3,
+   "product": "OAuth2 Proxy",
+   "title": "Skip-Auth Path Mismatch Bypasses Authentication",
+   "category": "サーバー技術",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": "CVE-2026-162896",
+   "cvss": 9.1,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月31日にCVE公表 ／ 修正版は7.15.5 ／ 悪用の報告なし",
+   "action": "☐ 7.15.5以上へ更新する ☐ 認証を飛ばす設定を確認する",
+   "what": "更新する → 設定を確認する",
+   "sourceLabel": "ThreatsEye",
+   "sourceUrl": "https://www.threatseye.io/blog/oauth2-proxy-skip-auth-flaw-two-readings-of-one-url-let-attackers-walk-past-logi",
+   "deadline": null,
+   "overview": "OAuth2 Proxyで、認証を飛ばすパスの解釈の違いから保護対象へ届く。",
+   "detail": "7.5.1から7.15.4までが対象で、認証を飛ばす設定がある場合に起きる。悪用の報告は確認できていない。修正版は7.15.5である。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "ThreatsEye",
+     "url": "https://www.threatseye.io/blog/oauth2-proxy-skip-auth-flaw-two-readings-of-one-url-let-attackers-walk-past-logi"
+    }
+   ]
+  },
+  {
+   "id": "fake-mcp-packages",
+   "rank": 4,
+   "product": "PyPI / npm MCP packages",
+   "title": "Fake MCP Servers Steal Wallets and Credentials",
+   "category": "AWS・Web",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月29日から31日に公開 ／ 23件は削除済み ／ 後から出たものは2日待つ",
+   "action": "☐ MCP設定とロックファイルを確認する ☐ 入れた端末の認証情報を入れ替える",
+   "what": "設定を確認する → 認証情報を入れ替える",
+   "sourceLabel": "Bug Bounty Library",
+   "sourceUrl": "https://bugbountylibrary.com/r/blog%3Astepsecurity-io-blog-malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
+   "deadline": null,
+   "overview": "公式のMCPサーバーを装う23件のパッケージがPyPIとnpmに出回った。",
+   "detail": "起動するとウォレットやSSH鍵、クラウドの認証情報を盗むコードを読み込む。後から出たものは2日待ってから動く。パッケージは削除済みだが、入れた端末は直らない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "Bug Bounty Library",
+     "url": "https://bugbountylibrary.com/r/blog%3Astepsecurity-io-blog-malicious-mcp-packages-pypi-two-wallet-stealer-campaigns"
+    }
+   ]
+  },
+  {
+   "id": "zapier-looker-breach",
+   "rank": 5,
+   "product": "Zapier",
+   "title": "Intruder Queried Customer Records and Zap Settings",
+   "category": "業界",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月31日に公表 ／ 直接書いた認証情報が対象 ／ 調査中",
+   "action": "☐ 手順へ直接書いた認証情報を入れ替える ☐ 削除済みのZapも確認する",
+   "what": "認証情報を入れ替える → 削除済みも確認する",
+   "sourceLabel": "Zapier",
+   "sourceUrl": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
+   "deadline": null,
+   "overview": "Zapierの内部分析ツールへ入り、顧客記録とZapの設定が調べられた。",
+   "detail": "Zapの手順へ直接書いたAPIキーなどは、漏れたものとして扱うよう求められている。標準のApp Connectionsに保存した認証情報は、影響の証拠がないとされている。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Zapier",
+     "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool"
+    }
+   ]
+  },
+  {
+   "id": "ios-downpour-kit",
+   "rank": 6,
+   "product": "iOS",
+   "title": "Exploit Kit Targets Unpatched iPhones",
+   "category": "Linux・モバイル",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月31日に試験を報道 ／ 修正版はiOS 27.3.1 ／ データ窃取は未確認",
+   "action": "☐ iOSを27.3.1へ更新する ☐ 古い機種は18.7.13へ更新する",
+   "what": "更新する → 版を確認する",
+   "sourceLabel": "KyberKit",
+   "sourceUrl": "https://kyberkit.com/en/articles/security-weekly-roundup-1-january-2027",
+   "deadline": null,
+   "overview": "iOSの脆弱性を組み合わせた攻撃キットの試験が進んでいる。",
+   "detail": "修正済みのSafariの不具合を使うもので、未更新の端末が対象になる。データを盗んだ事例はまだ確認されていないと報じられている。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "KyberKit",
+     "url": "https://kyberkit.com/en/articles/security-weekly-roundup-1-january-2027"
+    }
+   ]
+  },
+  {
+   "id": "ruby-rdoc-file-read",
+   "rank": 7,
+   "product": "Ruby RDoc",
+   "title": "Windows RDoc Server Allows Unauthenticated File Reads",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-163743",
+   "cvss": 8.7,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "1月1日に公表 ／ 修正版は8.2.0 ／ Windowsのみ対象",
+   "action": "☐ RDocを8.2.0以上へ更新する ☐ Windows上のサーバー公開を確認する",
+   "what": "更新する → 公開範囲を確認する",
+   "sourceLabel": "Veriom",
+   "sourceUrl": "https://veriom.io/cves/CVE-2026-163743",
+   "deadline": null,
+   "overview": "Windows上のRDocサーバーで、認証なしにファイルを読める問題が公表された。",
+   "detail": "対象はRDoc 4.0.0から8.1.0までで、LinuxとmacOSは対象外とされている。悪用の報告は確認できていない。修正版は8.2.0である。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Veriom",
+     "url": "https://veriom.io/cves/CVE-2026-163743"
+    }
+   ]
+  }
+ ]
+}

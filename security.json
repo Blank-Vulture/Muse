@@ -1,11 +1,11 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "items": [
   {
-   "id": "github-actions-control-plane",
+   "id": "projectdiscovery-nuclei-ci",
    "rank": 1,
-   "product": "GitHub Actions",
-   "title": "Control-Plane Flaw Could Compromise Some Workflows",
+   "product": "ProjectDiscovery Nuclei",
+   "title": "Signed Templates and Actions Leaked Credentials",
    "category": "AWS・Web",
    "severity": "critical",
    "severityLabel": "Critical",
@@ -13,148 +13,123 @@
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月31日に修正完了を公表 ／ 利用者の更新は不要 ／ 悪用は未公表",
-   "action": "☐ 12月30日から31日の実行が完了しているか確認する ☐ 後日の詳細報告を確認する",
-   "what": "実行結果を確認する → 報告を待つ",
-   "sourceLabel": "The Hacker News",
-   "sourceUrl": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+   "deadlineLabel": "1月1日に発生 ／ v10.5.6は削除済み ／ 修正版はNuclei v3.12.0",
+   "action": "☐ 1月1日に実行したワークフローの秘密情報を入れ替える ☐ Nucleiをv3.12.0以上へ更新する ☐ v10.5.6とcode/probesを消す",
+   "what": "秘密情報を入れ替える → 更新する",
+   "sourceLabel": "Corgea",
+   "sourceUrl": "https://corgea.com/research/projectdiscovery-nuclei-templates-nuclei-action-ci-compromise-january-2027",
    "deadline": null,
-   "overview": "GitHub Actionsの制御側に、一部のワークフローを乗っ取れる可能性のある問題があった。",
-   "detail": "GitHubは修正を終え、利用者側の更新は不要としている。悪用されたかどうかはまだ公表されていない。詳細な報告は後日出すとしている。",
+   "overview": "ProjectDiscoveryのNucleiテンプレートとGitHub Actionsに、認証情報を盗むコードが入った。",
+   "detail": "1月1日に署名付きテンプレートを含むv10.5.6が公開され、Actionsは秘密情報をログへ書いた。署名鍵も公開ログに出たため、Nuclei v3.12.0で鍵が置き換えられた。古いNucleiは古い鍵をまだ信頼する。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "The Hacker News",
-     "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+     "label": "Corgea",
+     "url": "https://corgea.com/research/projectdiscovery-nuclei-templates-nuclei-action-ci-compromise-january-2027"
     }
    ]
   },
   {
-   "id": "halopsa-kev-jan3",
+   "id": "foxit-entra-secrets",
    "rank": 2,
-   "product": "HaloPSA",
-   "title": "Exploited Authentication Bypass Added to KEV",
+   "product": "Foxit Admin Console / Entra ID",
+   "title": "Cross-Tenant Flaw Exposed Entra Client Secrets",
+   "category": "Microsoft",
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月30日に修正 ／ 漏れたシークレットは有効なまま ／ 100テナントで使用を観測",
+   "action": "☐ Foxit連携のクライアントシークレットをすべて消す ☐ 新しいシークレットはまだ作らない ☐ 不審なサインインを調べる",
+   "what": "シークレットを消す → サインインを調べる",
+   "sourceLabel": "BreachNews",
+   "sourceUrl": "https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/",
+   "deadline": null,
+   "overview": "Foxit Admin Consoleの不具合で、顧客のEntra IDのクライアントシークレットが漏れた。",
+   "detail": "テナントを越えて連携設定へ届く不具合が使われた。12月31日には100テナントで591回のサインインが観測された。修正しても漏れたシークレットは無効にならない。",
+   "impact": "",
+   "tags": [
+    "critical"
+   ],
+   "sources": [
+    {
+     "label": "BreachNews",
+     "url": "https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/"
+    }
+   ]
+  },
+  {
+   "id": "oauth2-proxy-skip-auth",
+   "rank": 3,
+   "product": "OAuth2 Proxy",
+   "title": "Skip-Auth Path Mismatch Bypasses Authentication",
    "category": "サーバー技術",
    "severity": "critical",
    "severityLabel": "Critical",
-   "cve": "CVE-2026-160777",
-   "cvss": 9.8,
-   "kev": true,
-   "kevAdded": "2026-12-31",
-   "deadlineLabel": "12月31日にKEV入り ／ 対応期限は1月3日 ／ 自前運用が対象",
-   "action": "☐ 2.250.115または2.264.9へ更新する ☐ 侵害の痕跡を調べる ☐ 不審な管理用APIキーを確認する",
-   "what": "更新する → 痕跡を調べる",
-   "sourceLabel": "SecurityReview",
-   "sourceUrl": "https://securityreview.com/news/cisa-flags-halopsa-flaw-exploited-on-self-hosted-servers",
+   "cve": "CVE-2026-162896",
+   "cvss": 9.1,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "12月31日にCVE公表 ／ 修正版は7.15.5 ／ 悪用の報告なし",
+   "action": "☐ 7.15.5以上へ更新する ☐ 認証を飛ばす設定を確認する",
+   "what": "更新する → 設定を確認する",
+   "sourceLabel": "ThreatsEye",
+   "sourceUrl": "https://www.threatseye.io/blog/oauth2-proxy-skip-auth-flaw-two-readings-of-one-url-let-attackers-walk-past-logi",
    "deadline": null,
-   "overview": "HaloPSAの認証回避が悪用され、12月31日にKEVへ入った。",
-   "detail": "ログインなしで管理者権限を得られる。自前運用が対象で、更新しても既に入られた痕跡は消えない。",
+   "overview": "OAuth2 Proxyで、認証を飛ばすパスの解釈の違いから保護対象へ届く。",
+   "detail": "7.5.1から7.15.4までが対象で、認証を飛ばす設定がある場合に起きる。悪用の報告は確認できていない。修正版は7.15.5である。",
    "impact": "",
    "tags": [
     "critical"
    ],
    "sources": [
     {
-     "label": "SecurityReview",
-     "url": "https://securityreview.com/news/cisa-flags-halopsa-flaw-exploited-on-self-hosted-servers"
+     "label": "ThreatsEye",
+     "url": "https://www.threatseye.io/blog/oauth2-proxy-skip-auth-flaw-two-readings-of-one-url-let-attackers-walk-past-logi"
     }
    ]
   },
   {
-   "id": "glibc-public-exploit-containers",
-   "rank": 3,
-   "product": "glibc / Linux containers",
-   "title": "Public Exploit Gives Local Users Root",
-   "category": "サーバー技術",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": "CVE-2026-136270",
-   "cvss": 7.8,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月30日に攻撃コード公開 ／ 悪用の報告なし ／ コンテナ内も確認",
-   "action": "☐ 配布元の修正版へ更新する ☐ 古いコンテナイメージを作り直す ☐ 再配置後に稼働中の版を確認する",
-   "what": "更新する → イメージを作り直す",
-   "sourceLabel": "cybersecurity.guru",
-   "sourceUrl": "https://cybersecurity.guru/news/glibc-root-exploit-container-images",
-   "deadline": null,
-   "overview": "一般ユーザーがrootになれるglibcの問題で、攻撃コードが公開された。",
-   "detail": "ホストを更新してもコンテナ内のglibcは変わらない。古いPostgreSQLイメージなどに修正版が入っていない例が報告されている。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "cybersecurity.guru",
-     "url": "https://cybersecurity.guru/news/glibc-root-exploit-container-images"
-    }
-   ]
-  },
-  {
-   "id": "amazon-q-business-extension",
+   "id": "fake-mcp-packages",
    "rank": 4,
-   "product": "Amazon Q Business",
-   "title": "Extension Flaw Could Steal Session Credentials",
+   "product": "PyPI / npm MCP packages",
+   "title": "Fake MCP Servers Steal Wallets and Credentials",
    "category": "AWS・Web",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": "CVE-2026-156608",
-   "cvss": 8.4,
+   "severity": "critical",
+   "severityLabel": "Critical",
+   "cve": null,
+   "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月30日にAWSが公表 ／ 修正版は1.0.2003.0 ／ 悪用の報告なし",
-   "action": "☐ 拡張機能を1.0.2003.0以上へ更新する ☐ 候補URLからログインした場合はサインアウトする ☐ 正しいURLを入力し直す",
-   "what": "更新する → 保存URLを確認する",
-   "sourceLabel": "Zyel",
-   "sourceUrl": "https://zyel.io/updates/amazon-q-business-extension-discovery-security-update/",
+   "deadlineLabel": "12月29日から31日に公開 ／ 23件は削除済み ／ 後から出たものは2日待つ",
+   "action": "☐ MCP設定とロックファイルを確認する ☐ 入れた端末の認証情報を入れ替える",
+   "what": "設定を確認する → 認証情報を入れ替える",
+   "sourceLabel": "Bug Bounty Library",
+   "sourceUrl": "https://bugbountylibrary.com/r/blog%3Astepsecurity-io-blog-malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
    "deadline": null,
-   "overview": "偽のページへ誘導してAmazon Q Businessのセッションを盗める問題があった。",
-   "detail": "更新しても、前に保存された候補URLは消えない。候補として表示されたURLからログインした場合は入力し直しが要る。",
+   "overview": "公式のMCPサーバーを装う23件のパッケージがPyPIとnpmに出回った。",
+   "detail": "起動するとウォレットやSSH鍵、クラウドの認証情報を盗むコードを読み込む。後から出たものは2日待ってから動く。パッケージは削除済みだが、入れた端末は直らない。",
    "impact": "",
-   "tags": [],
+   "tags": [
+    "critical"
+   ],
    "sources": [
     {
-     "label": "Zyel",
-     "url": "https://zyel.io/updates/amazon-q-business-extension-discovery-security-update/"
+     "label": "Bug Bounty Library",
+     "url": "https://bugbountylibrary.com/r/blog%3Astepsecurity-io-blog-malicious-mcp-packages-pypi-two-wallet-stealer-campaigns"
     }
    ]
   },
   {
-   "id": "vim-modeline-rce-poc",
+   "id": "zapier-looker-breach",
    "rank": 5,
-   "product": "Vim",
-   "title": "Crafted Text File Runs Commands in Terminal Vim",
-   "category": "OS・アプリ",
-   "severity": "high",
-   "severityLabel": "High",
-   "cve": "CVE-2026-160591",
-   "cvss": 8.5,
-   "kev": false,
-   "kevAdded": null,
-   "deadlineLabel": "12月31日に実証コードを報道 ／ 攻撃の報告なし ／ 修正版は9.2.1608",
-   "action": "☐ Vimを9.2.1608以上へ更新する ☐ 配布元の修正版が入っているか確認する",
-   "what": "更新する → 版を確認する",
-   "sourceLabel": "BleepingComputer",
-   "sourceUrl": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
-   "deadline": null,
-   "overview": "細工したテキストファイルをターミナル版Vimで開くと、コマンドを実行される問題の実証コードが公開された。",
-   "detail": "GUI版は対象外とされている。攻撃の報告はまだない。",
-   "impact": "",
-   "tags": [],
-   "sources": [
-    {
-     "label": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
-    }
-   ]
-  },
-  {
-   "id": "nist-p256-ed25519-deprecation",
-   "rank": 6,
-   "product": "NIST / P-256・Ed25519",
-   "title": "P-256 and Ed25519 Deprecated, New Use Ends After 2027",
+   "product": "Zapier",
+   "title": "Intruder Queried Customer Records and Zap Settings",
    "category": "業界",
    "severity": "high",
    "severityLabel": "High",
@@ -162,49 +137,78 @@
    "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月30日に新しい期限を公表 ／ 単独利用は2027年末まで",
-   "action": "☐ SSH鍵や証明書で使う場所を洗い出す ☐ ML-KEMやML-DSAへの移行先を決める",
-   "what": "洗い出す → 移行先を決める",
-   "sourceLabel": "PostQuantum.com",
-   "sourceUrl": "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/",
+   "deadlineLabel": "12月31日に公表 ／ 直接書いた認証情報が対象 ／ 調査中",
+   "action": "☐ 手順へ直接書いた認証情報を入れ替える ☐ 削除済みのZapも確認する",
+   "what": "認証情報を入れ替える → 削除済みも確認する",
+   "sourceLabel": "Zapier",
+   "sourceUrl": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
    "deadline": null,
-   "overview": "NISTはP-256とEd25519を非推奨とし、2027年末の後は単独での新しい署名や鍵の作成を認めないとした。",
-   "detail": "承認済み方式と組み合わせた利用は残る。期限は米連邦システム向けで、他では参照基準になる。",
+   "overview": "Zapierの内部分析ツールへ入り、顧客記録とZapの設定が調べられた。",
+   "detail": "Zapの手順へ直接書いたAPIキーなどは、漏れたものとして扱うよう求められている。標準のApp Connectionsに保存した認証情報は、影響の証拠がないとされている。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "PostQuantum.com",
-     "url": "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
+     "label": "Zapier",
+     "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool"
     }
    ]
   },
   {
-   "id": "opensearch-document-restrictions",
-   "rank": 7,
-   "product": "OpenSearch",
-   "title": "Authenticated Users Could Read Restricted Documents",
-   "category": "サーバー技術",
-   "severity": "medium",
-   "severityLabel": "Medium",
-   "cve": "CVE-2026-156607",
-   "cvss": 6.5,
+   "id": "ios-downpour-kit",
+   "rank": 6,
+   "product": "iOS",
+   "title": "Exploit Kit Targets Unpatched iPhones",
+   "category": "Linux・モバイル",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": null,
+   "cvss": null,
    "kev": false,
    "kevAdded": null,
-   "deadlineLabel": "12月30日にAWSが公表 ／ 認証済みユーザーが対象 ／ 悪用の報告なし",
-   "action": "☐ 自前運用を2.19.8.0または3.10.0.0へ更新する ☐ 管理サービスの版を確認する",
+   "deadlineLabel": "12月31日に試験を報道 ／ 修正版はiOS 27.3.1 ／ データ窃取は未確認",
+   "action": "☐ iOSを27.3.1へ更新する ☐ 古い機種は18.7.13へ更新する",
    "what": "更新する → 版を確認する",
-   "sourceLabel": "Pronetsys",
-   "sourceUrl": "https://pronetsys.com.co/en/news/aws-opensearch-amazon-q-cve-2026-156607-flaws/",
+   "sourceLabel": "KyberKit",
+   "sourceUrl": "https://kyberkit.com/en/articles/security-weekly-roundup-1-january-2027",
    "deadline": null,
-   "overview": "文書単位の制限を回避して、制限された文書を読める問題が修正された。",
-   "detail": "認証済みユーザーが対象で、文書の変更はできないとされている。",
+   "overview": "iOSの脆弱性を組み合わせた攻撃キットの試験が進んでいる。",
+   "detail": "修正済みのSafariの不具合を使うもので、未更新の端末が対象になる。データを盗んだ事例はまだ確認されていないと報じられている。",
    "impact": "",
    "tags": [],
    "sources": [
     {
-     "label": "Pronetsys",
-     "url": "https://pronetsys.com.co/en/news/aws-opensearch-amazon-q-cve-2026-156607-flaws/"
+     "label": "KyberKit",
+     "url": "https://kyberkit.com/en/articles/security-weekly-roundup-1-january-2027"
+    }
+   ]
+  },
+  {
+   "id": "ruby-rdoc-file-read",
+   "rank": 7,
+   "product": "Ruby RDoc",
+   "title": "Windows RDoc Server Allows Unauthenticated File Reads",
+   "category": "AWS・Web",
+   "severity": "high",
+   "severityLabel": "High",
+   "cve": "CVE-2026-163743",
+   "cvss": 8.7,
+   "kev": false,
+   "kevAdded": null,
+   "deadlineLabel": "1月1日に公表 ／ 修正版は8.2.0 ／ Windowsのみ対象",
+   "action": "☐ RDocを8.2.0以上へ更新する ☐ Windows上のサーバー公開を確認する",
+   "what": "更新する → 公開範囲を確認する",
+   "sourceLabel": "Veriom",
+   "sourceUrl": "https://veriom.io/cves/CVE-2026-163743",
+   "deadline": null,
+   "overview": "Windows上のRDocサーバーで、認証なしにファイルを読める問題が公表された。",
+   "detail": "対象はRDoc 4.0.0から8.1.0までで、LinuxとmacOSは対象外とされている。悪用の報告は確認できていない。修正版は8.2.0である。",
+   "impact": "",
+   "tags": [],
+   "sources": [
+    {
+     "label": "Veriom",
+     "url": "https://veriom.io/cves/CVE-2026-163743"
     }
    ]
   }

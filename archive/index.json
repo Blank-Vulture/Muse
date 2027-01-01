@@ -1,6 +1,15 @@
 {
  "ai": [
   {
+   "date": "2027-01-02",
+   "count": 7,
+   "top": [
+    "Claudeの題名をSiftへ送信",
+    "ARD 1.0とBanyan",
+    "ChatGPTアプリのコード送信"
+   ]
+  },
+  {
    "date": "2027-01-01",
    "count": 7,
    "top": [
@@ -263,6 +272,15 @@
   }
  ],
  "security": [
+  {
+   "date": "2027-01-02",
+   "count": 7,
+   "top": [
+    "ProjectDiscovery Nuclei",
+    "Foxit Admin Console / Entra ID",
+    "OAuth2 Proxy"
+   ]
+  },
   {
    "date": "2027-01-01",
    "count": 7,
